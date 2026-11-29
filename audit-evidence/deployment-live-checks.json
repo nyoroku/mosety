@@ -1,0 +1,136 @@
+{
+  "checked_at_utc": "2026-11-29T21:26:00.247411+00:00",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "final_url": "https://www.mosetyboatridesnaivasha.co.ke/",
+      "title": "Lake Naivasha Boat Rides, Prices & Crescent Island | Mosety",
+      "robots": [
+        "index, follow, max-image-preview:large"
+      ],
+      "canonical": [
+        "https://www.mosetyboatridesnaivasha.co.ke/"
+      ],
+      "invalid_json_ld": [],
+      "redesign_live": true
+    },
+    {
+      "path": "/boat-rides/",
+      "status": 200,
+      "final_url": "https://www.mosetyboatridesnaivasha.co.ke/boat-rides/",
+      "title": "Boat Rides & Tours in Lake Naivasha \u2014 Mosety",
+      "robots": [
+        "index, follow, max-image-preview:large"
+      ],
+      "canonical": [
+        "https://www.mosetyboatridesnaivasha.co.ke/boat-rides/"
+      ],
+      "invalid_json_ld": []
+    },
+    {
+      "path": "/prices/",
+      "status": 200,
+      "final_url": "https://www.mosetyboatridesnaivasha.co.ke/prices/",
+      "title": "Lake Naivasha Boat Ride Prices & Calculator | Mosety",
+      "robots": [
+        "index, follow, max-image-preview:large"
+      ],
+      "canonical": [
+        "https://www.mosetyboatridesnaivasha.co.ke/prices/"
+      ],
+      "invalid_json_ld": []
+    },
+    {
+      "path": "/journal/",
+      "status": 200,
+      "final_url": "https://www.mosetyboatridesnaivasha.co.ke/journal/",
+      "title": "Lake Naivasha Guides & Field Journal | Mosety",
+      "robots": [
+        "index, follow, max-image-preview:large"
+      ],
+      "canonical": [
+        "https://www.mosetyboatridesnaivasha.co.ke/journal/"
+      ],
+      "invalid_json_ld": []
+    },
+    {
+      "path": "/journal/?q=hippo",
+      "status": 200,
+      "final_url": "https://www.mosetyboatridesnaivasha.co.ke/journal/?q=hippo",
+      "title": "Lake Naivasha Guides & Field Journal | Mosety",
+      "robots": [
+        "index, follow, max-image-preview:large"
+      ],
+      "canonical": [
+        "https://www.mosetyboatridesnaivasha.co.ke/journal/"
+      ],
+      "invalid_json_ld": []
+    },
+    {
+      "path": "/book/?tour=sunset-cruise&trip_date=2026-12-10&adults=5",
+      "status": 200,
+      "final_url": "https://www.mosetyboatridesnaivasha.co.ke/book/?tour=sunset-cruise&trip_date=2026-12-10&adults=5",
+      "title": "Mosety Boat Rides Naivasha \u2014 See Naivasha from the water.",
+      "robots": [
+        "index, follow, max-image-preview:large"
+      ],
+      "canonical": [
+        "https://www.mosetyboatridesnaivasha.co.ke/book/"
+      ],
+      "invalid_json_ld": [],
+      "prefilled_date": "2026-12-10",
+      "prefilled_adults": "5",
+      "prefilled_tour": "Lake Naivasha Sunset Cruise"
+    },
+    {
+      "path": "/best-boat-rides-naivasha-near-ahero/",
+      "status": 200,
+      "final_url": "https://www.mosetyboatridesnaivasha.co.ke/best-boat-rides-naivasha-near-ahero/",
+      "title": "Best Boat Rides Naivasha near Ahero | 5-Star Mosety Boat Rides Naivasha Safaris | Mosety",
+      "robots": [
+        "noindex, follow, max-image-preview:large"
+      ],
+      "canonical": [
+        "https://www.mosetyboatridesnaivasha.co.ke/best-boat-rides-naivasha-near-ahero/"
+      ],
+      "invalid_json_ld": []
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "final_url": "https://www.mosetyboatridesnaivasha.co.ke/sitemap.xml",
+      "url_count": 328,
+      "unique_urls": 328
+    },
+    {
+      "path": "/static/css/lake-editorial.css?v=1",
+      "status": 200,
+      "final_url": "https://www.mosetyboatridesnaivasha.co.ke/static/css/lake-editorial.css?v=1"
+    },
+    {
+      "path": "/prices/estimate/?adults=8&children=0&booking_type=PRIVATE",
+      "status": 200,
+      "final_url": "https://www.mosetyboatridesnaivasha.co.ke/prices/estimate/?adults=8&children=0&booking_type=PRIVATE",
+      "title": null,
+      "robots": [],
+      "canonical": [],
+      "invalid_json_ld": [],
+      "two_boat_quote": true,
+      "two_boats_label": true
+    },
+    {
+      "path": "/seo/private-boat-hire-lake-naivasha/",
+      "status": 200,
+      "final_url": "https://www.mosetyboatridesnaivasha.co.ke/boat-rides/private-boat/",
+      "title": "Private Boat Ride Charter \u2014 Mosety Boat Rides Naivasha",
+      "robots": [
+        "index, follow, max-image-preview:large"
+      ],
+      "canonical": [
+        "https://www.mosetyboatridesnaivasha.co.ke/boat-rides/private-boat/"
+      ],
+      "invalid_json_ld": []
+    }
+  ]
+}

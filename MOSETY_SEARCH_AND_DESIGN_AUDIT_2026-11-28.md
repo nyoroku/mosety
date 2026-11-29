@@ -1,6 +1,6 @@
 # Mosety search visibility and design audit
 
-Audit date: 28 November 2026, Africa/Nairobi. Implementation is in the local Django checkout; production has not been deployed.
+Audit date: 28 November 2026, Africa/Nairobi. This document records the audit and local implementation. The release was subsequently deployed; see the [deployment verification](MOSETY_DEPLOYMENT_REPORT.md) for current production status.
 
 Mosety's most urgent problems are the quantity of repetitive generated pages, broken contextual links, duplicate sitemap entries and inconsistent technical controls. A design refresh helps visitors choose a ride, but the evidence does not establish the cause of any particular Google ranking. Search Console performance, indexing reports, manual actions, Business Profile statistics and backlink data were not available.
 
