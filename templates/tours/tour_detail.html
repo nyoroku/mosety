@@ -1,8 +1,10 @@
 {% extends 'base.html' %}
 {% load static humanize %}
+{% block robots %}{% if tour.noindex %}noindex{% else %}index{% endif %}, {% if tour.nofollow %}nofollow{% else %}follow{% endif %}, max-image-preview:large{% endblock %}
 
 {% block meta_title %}{{ tour.seo_title|default:tour.name }} — {{ site.business_name }}{% endblock %}
 {% block meta_description %}{{ tour.meta_description|default:tour.summary }}{% endblock %}
+{% block extra_schema %}<script type="application/ld+json">{{ tour_schema|safe }}</script>{% endblock %}
 
 {% block content %}
 <!-- GetYourGuide Styled Activity Header -->
@@ -25,11 +27,11 @@
       <div style="display: inline-flex; align-items: center; gap: 0.6rem;">
         <span class="gyg-card-category">BOAT TOUR • LAKE NAIVASHA</span>
         {% if tour.slug == 'hippo-bird-safari' %}
-        <span class="gyg-badge gyg-badge-sellout" style="position: static;">Likely to sell out</span>
+        <span class="gyg-badge gyg-badge-sellout" style="position: static;">Wildlife safari</span>
         {% elif tour.slug == 'crescent-island' %}
-        <span class="gyg-badge gyg-badge-bestseller" style="position: static;">Bestseller</span>
+        <span class="gyg-badge gyg-badge-bestseller" style="position: static;">Island experience</span>
         {% elif tour.slug == 'sunset-cruise' %}
-        <span class="gyg-badge gyg-badge-top" style="position: static;">Top rated</span>
+        <span class="gyg-badge gyg-badge-top" style="position: static;">Sunset experience</span>
         {% endif %}
       </div>
 
@@ -197,7 +199,7 @@
         {% endif %}
 
         <!-- Includes & Excludes -->
-        <div style="display: grid; grid-template-columns: 1fr; @media(min-width: 600px){ grid-template-columns: 1fr 1fr; } gap: 1.5rem; margin-bottom: 2.5rem;">
+        <div class="lake-inclusions-grid">
           <div style="background: #ffffff; border-radius: 16px; border: 1px solid rgba(16, 39, 33, 0.08); padding: 1.5rem; box-shadow: var(--shadow-sm);">
             <h3 style="color: var(--ink-forest); font-size: 1.125rem; font-weight: 800; margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.5rem;">
               <i data-lucide="check" style="color: #1b8755; width: 18px; height: 18px;"></i>
@@ -226,7 +228,7 @@
           </h2>
           <p style="font-size: 0.9375rem; color: var(--body-muted); line-height: 1.6; margin-bottom: 1.25rem;">
             <strong>Departure Pier:</strong> {{ tour.departure_location }}<br>
-            Our captain meets you directly at the Karagita Beach boat staging area with life vests ready. Free secure vehicle parking is available.
+            Our captain meets you directly at the Karagita Beach boat staging area with life vests ready. Ask our team about parking and current boarding arrangements before you travel.
           </p>
           <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
             <a href="/contact/" class="btn btn-sm btn-forest">
@@ -259,7 +261,7 @@
               <span class="gyg-price-main" style="font-size: 2rem;" x-show="cur === 'USD'">$ {{ tour.starting_price_usd|floatformat:0 }}</span>
             </div>
             <span style="font-size: 0.8125rem; color: var(--lake-sage); font-weight: 700; display: block; margin-top: 0.2rem;">
-              Official pier fare • {{ tour.pricing_mode_display }}
+              Boat ride estimate • {{ tour.pricing_mode_display }}
             </span>
           </div>
 
@@ -280,44 +282,14 @@
             </div>
           </div>
 
-          <!-- Booking Selectors -->
-          <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem;">
-            <div>
-              <label style="display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--lake-sage); margin-bottom: 0.35rem;">
-                Departure Date
-              </label>
-              <select x-model="dateChoice" class="form-select" style="width: 100%; padding: 0.75rem 1rem; border-radius: 10px; border: 1.5px solid var(--border-papyrus); font-weight: 700; font-size: 0.9375rem;">
-                <option value="today">Today (Immediate Pier Departure)</option>
-                <option value="tomorrow">Tomorrow Morning (Calm Waters)</option>
-                <option value="weekend">This Weekend</option>
-                <option value="custom">Custom Date</option>
-              </select>
-            </div>
-
-            <div>
-              <label style="display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--lake-sage); margin-bottom: 0.35rem;">
-                Number of Passengers
-              </label>
-              <select x-model="guests" class="form-select" style="width: 100%; padding: 0.75rem 1rem; border-radius: 10px; border: 1.5px solid var(--border-papyrus); font-weight: 700; font-size: 0.9375rem;">
-                <option value="1">1 Passenger</option>
-                <option value="2">2 Passengers</option>
-                <option value="4">3 – 4 Passengers</option>
-                <option value="7">5 – 7 Passengers (Full Private Boat)</option>
-                <option value="8">8+ Passengers (Multiple Vessels)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Primary Booking Action -->
-          <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem;">
-            <a href="{{ tour_whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%; font-size: 1rem; justify-content: center;">
-              <i data-lucide="message-circle" style="width: 18px; height: 18px;"></i>
-              <span>Book via WhatsApp</span>
-            </a>
-            <a href="/book/{{ tour.slug }}/" class="btn btn-outline" style="width: 100%; font-size: 0.875rem; justify-content: center;">
-              <span>Submit Booking Request</span>
-            </a>
-          </div>
+          <form action="/book/" method="get" class="lake-tour-planner">
+            <input type="hidden" name="tour" value="{{ tour.slug }}">
+            <div class="lake-field"><label for="tour-trip-date">Preferred date</label><input id="tour-trip-date" type="date" name="trip_date" min="{% now 'Y-m-d' %}" required></div>
+            <div class="lake-field"><label for="tour-adults">Adults</label><input id="tour-adults" type="number" name="adults" min="1" max="100" value="2" required></div>
+            <button type="submit" class="btn btn-primary">Request this ride</button>
+            <a href="{{ tour_whatsapp_url }}" target="_blank" rel="noopener" class="lake-text-link">Ask about this ride on WhatsApp</a>
+            <p class="lake-section-note">Our team confirms your departure and final quote.</p>
+          </form>
 
           <!-- GetYourGuide Guarantees -->
           <div style="border-top: 1px solid rgba(16, 39, 33, 0.08); padding-top: 1.25rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.8125rem; color: var(--body-muted);">

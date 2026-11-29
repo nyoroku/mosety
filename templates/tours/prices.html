@@ -1,5 +1,8 @@
 {% extends 'base.html' %}
+{% block meta_title %}Lake Naivasha Boat Ride Prices & Calculator | Mosety{% endblock %}
+{% block meta_description %}Compare Mosety boat ride prices on Lake Naivasha. See per-boat and per-person rates, trip durations and what is included, then request a quote.{% endblock %}
 {% load static %}
+{% block extra_schema %}<script type="application/ld+json">{{ prices_schema|safe }}</script>{% endblock %}
 
 {% block content %}
 <section class="section-spacing" style="background: var(--ivory);">

@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% load static humanize %}
+{% block robots %}{% if article.noindex %}noindex{% else %}index{% endif %}, {% if article.nofollow %}nofollow{% else %}follow{% endif %}, max-image-preview:large{% endblock %}
 
 {% block meta_title %}{{ article.seo_title|default:article.title }} — {{ site.business_name }}{% endblock %}
 {% block meta_description %}{{ article.meta_description|default:article.excerpt }}{% endblock %}

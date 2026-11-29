@@ -1,4 +1,5 @@
 import json
+from django.db.models import Q
 from django.shortcuts import render, get_object_or_404
 from django.views.generic import TemplateView, ListView, DetailView
 from core.models import SiteSettings
@@ -316,9 +317,17 @@ class JournalListView(ListView):
     model = GuideArticle
     template_name = 'content/journal_list.html'
     context_object_name = 'articles'
+    paginate_by = 12
 
     def get_queryset(self):
-        return GuideArticle.objects.filter(is_active=True).order_by('-is_featured', '-published_at')
+        queryset = GuideArticle.objects.filter(is_active=True, noindex=False)
+        query = self.request.GET.get('q', '').strip()[:100]
+        if query:
+            queryset = queryset.filter(Q(title__icontains=query) | Q(excerpt__icontains=query))
+        category = self.request.GET.get('category', '')
+        if category in dict(GuideArticle.CONTENT_TYPES):
+            queryset = queryset.filter(content_type=category)
+        return queryset.order_by('-is_featured', '-published_at', '-pk')
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -363,6 +372,8 @@ class JournalDetailView(DetailView):
         context = super().get_context_data(**kwargs)
         site = SiteSettings.get_solo()
         article = self.object
+        from seo.utils import clean_canonical_url
+        context['canonical_url'] = clean_canonical_url(self.request, article.canonical_override or None)
         breadcrumbs = [
             {'name': 'Home', 'url': '/'},
             {'name': 'Field Journal & Guides', 'url': '/journal/'},

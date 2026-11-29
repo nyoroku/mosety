@@ -80,11 +80,16 @@ class Tour(OptimizedImageMixin, SEOMixin, models.Model):
 
     @property
     def primary_price_tier(self):
-        # Prioritize standard per-boat charter rate if present, else lowest tier
-        boat_tier = self.price_tiers.filter(is_active=True, pricing_mode='PER_BOAT').order_by('amount_kes').first()
+        # Use the prefetch cache on catalog pages instead of repeated queries.
+        today = timezone.localdate()
+        active = [tier for tier in self.price_tiers.all() if tier.is_active
+                  and tier.resident_type == 'ALL'
+                  and (not tier.valid_from or tier.valid_from <= today)
+                  and (not tier.valid_until or tier.valid_until >= today)]
+        boat_tier = min((t for t in active if t.pricing_mode == 'PER_BOAT'), key=lambda t: t.amount_kes, default=None)
         if boat_tier:
             return boat_tier
-        return self.price_tiers.filter(is_active=True).order_by('amount_kes').first()
+        return min(active, key=lambda t: t.amount_kes, default=None)
 
     @property
     def starting_price_kes(self):

@@ -47,7 +47,8 @@ def render_json_ld(data):
     """
     Safely serializes a Python dictionary to JSON for embedding in <script type="application/ld+json">.
     """
-    return mark_safe(json.dumps(data, indent=2, ensure_ascii=False))
+    return mark_safe(json.dumps(data, indent=2, ensure_ascii=False)
+                     .replace('<', '\\u003C').replace('>', '\\u003E').replace('&', '\\u0026'))
 
 
 def build_local_business_schema(site):
@@ -152,7 +153,8 @@ def build_article_schema(article, site):
     Builds Article JSON-LD structured data optimized for SEO and GEO/AEO citation.
     """
     base_url = (site.base_url or "https://www.mosetyboatridesnaivasha.co.ke").rstrip('/')
-    article_url = f"{base_url}{article.get_absolute_url()}"
+    override = article.canonical_override
+    article_url = (override if override.startswith('http') else f'{base_url}{override}') if override else f'{base_url}{article.get_absolute_url()}'
     schema = {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -182,3 +184,27 @@ def build_article_schema(article, site):
     if article.hero_image:
         schema["image"] = f"{base_url}{article.hero_image.url}"
     return schema
+
+
+def build_tour_schema(tour, site):
+    base = site.base_url.rstrip('/')
+    data = {
+        '@context': 'https://schema.org', '@type': 'Service',
+        '@id': f'{base}{tour.get_absolute_url()}#experience',
+        'name': tour.name, 'description': tour.summary,
+        'url': f'{base}{tour.get_absolute_url()}',
+        'serviceType': 'Lake Naivasha boat ride',
+        'provider': {'@id': f'{base}/#business'},
+        'areaServed': {'@type': 'Place', 'name': 'Lake Naivasha, Kenya'},
+    }
+    tier = tour.primary_price_tier
+    if tier:
+        data['offers'] = {
+            '@type': 'Offer', 'url': f'{base}{tour.get_absolute_url()}',
+            'price': str(tier.amount_kes), 'priceCurrency': 'KES',
+            'description': f'{tier.label}: {tour.pricing_mode_display.lower()}. Availability confirmed by Mosety.',
+            'priceSpecification': {'@type': 'UnitPriceSpecification',
+                'price': str(tier.amount_kes), 'priceCurrency': 'KES',
+                'unitText': tour.pricing_mode_display.lower()},
+        }
+    return data

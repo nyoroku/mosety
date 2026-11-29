@@ -140,10 +140,19 @@ class BrandAndFactualIntegrityRegressionTests(TestCase):
         resp = self.client.get('/')
         self.assertEqual(resp.status_code, 200)
         html = resp.content.decode('utf-8')
-        self.assertIn('How much is a boat ride at Lake Naivasha?', html)
         self.assertIn('Is there an entry fee for Lake Naivasha?', html)
-        self.assertIn('How much does it cost to go to Naivasha?', html)
         self.assertIn('"@type": "FAQPage"', html)
+        # Every schema answer must also be visible in the redesigned FAQ.
+        import json
+        from bs4 import BeautifulSoup
+        soup = BeautifulSoup(html, 'html.parser')
+        visible = soup.select_one('.lake-faqs').get_text(' ', strip=True)
+        for script in soup.select('script[type="application/ld+json"]'):
+            schema = json.loads(script.get_text())
+            if schema.get('@type') == 'FAQPage':
+                for item in schema['mainEntity']:
+                    self.assertIn(item['name'], visible)
+                    self.assertIn(item['acceptedAnswer']['text'], visible)
 
     def test_journal_article_schema_and_safe_auto_linking(self):
         from content.models import GuideArticle

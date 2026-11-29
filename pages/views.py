@@ -31,7 +31,7 @@ class HomeView(TemplateView):
         site = SiteSettings.get_solo()
 
         # Mosety database-backed data
-        all_tours = list(MosetyTour.objects.filter(is_active=True).prefetch_related('price_tiers').order_by('sort_order'))
+        all_tours = list(MosetyTour.objects.filter(is_active=True, noindex=False).prefetch_related('price_tiers').order_by('sort_order'))
         featured_tours = [t for t in all_tours if t.is_featured]
         if not featured_tours:
             featured_tours = all_tours[:4]
@@ -45,7 +45,7 @@ class HomeView(TemplateView):
         captains = Captain.objects.filter(is_active=True).order_by('-years_on_lake')[:2]
         testimonials = list(ContentTestimonial.objects.filter(is_active=True).order_by('-is_featured', '-review_date')[:6])
         faqs = list(QuestionAnswer.objects.filter(is_active=True).order_by('sort_order', 'id')[:10])
-        journal_articles = list(GuideArticle.objects.filter(is_active=True).order_by('-is_featured', '-published_at')[:6])
+        journal_articles = list(GuideArticle.objects.filter(is_active=True, noindex=False).order_by('-is_featured', '-published_at')[:3])
         popular_guides = list(GuideArticle.objects.filter(is_active=True).order_by('-is_featured', '-published_at')[6:18])
 
         context.update({
@@ -97,19 +97,19 @@ def llms_txt(request):
         f'# {site.business_name}', '',
         f'> {site.tagline}',
         '> Direct Lake Naivasha boat rides, Crescent Island transfers, hippo safaris, and sunset cruises departing Karagita Public Pier.', '',
-        '## Verified 2026 Quick Facts (GEO / Answer Engine Reference)',
-        '- Departure Pier: Karagita Public Beach Pier, South Lake Road, Lake Naivasha (GPS: -0.763400, 36.425800)',
-        '- Operating Hours: Daily 06:30 AM – 06:30 PM (morning 06:30–10:30 AM offers the calmest water)',
-        '- Lake Naivasha Entry Fee: None. There is no KWS park fee to access Lake Naivasha or take a boat ride from Karagita Pier.',
-        '- Typical Boat Ride Prices (2026 Direct Pier Rates): Hippo & Bird Safari from KES 3,500/boat (1 hr, up to 7 guests); Family Boat Ride KES 4,000/boat; Private Boat Charter KES 4,500/boat; Crescent Island Boat Transfer + Waiting KES 5,000/boat (2.5–3 hrs total); Sunset Cruise KES 6,000/boat (1.5 hrs); Photography & Birding KES 7,000/boat; Group/Shared Rides from KES 1,000/person.',
-        '- Crescent Island Sanctuary Gate Fees (2026, paid separately at island gate): Kenya Citizens KES 800 adult / KES 400 child; Kenya Residents KES 1,100 adult / KES 550 child; Non-Residents USD 33 adult / USD 22 student / USD 16 child; Under 5 free.',
-        '- Licensed Local Captains: Captain Moses Kamau and Captain Joseph Njuguna.',
-        '- Cancellation Policy: Free cancellation or rescheduling up to 2 hours before departure.',
+        '## Planning essentials',
+        f'- Departure and contact details: {base_url}/contact/',
+        f'- Operating hours: {site.opening_hours}',
+        f'- Current boat prices, units, inclusions and quote calculator: {base_url}/prices/',
+        f'- Crescent Island transfer and separate sanctuary entry information: {base_url}/crescent-island/',
+        f'- Safety and weather guidance: {base_url}/safety/',
+        f'- Booking and cancellation terms: {base_url}/terms/',
         '',
         '## Boat Rides & Experiences',
     ]
     for tour in MosetyTour.objects.filter(is_active=True).order_by('sort_order'):
-        lines.append(f'- {tour.name} (From KES {int(tour.starting_price_kes):,}, {tour.duration_display}): {base_url}{tour.get_absolute_url()}')
+        price = f'From KES {int(tour.starting_price_kes):,} {tour.pricing_mode_display.lower()}' if tour.starting_price_kes else 'Quote on request'
+        lines.append(f'- {tour.name} ({price}, {tour.duration_display}): {base_url}{tour.get_absolute_url()}')
     for tour in Tour.objects.filter(is_active=True, allow_indexing=True):
         lines.append(f'- {tour.name}: {base_url}{tour.get_absolute_url()}')
     lines.extend([

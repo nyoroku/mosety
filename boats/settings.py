@@ -18,6 +18,8 @@ DEBUG = config('DEBUG', default=True, cast=bool)
 ALLOWED_HOSTS = ['*']
 
 CSRF_TRUSTED_ORIGINS = [
+    'https://www.mosetyboatridesnaivasha.co.ke',
+    'https://mosetyboatridesnaivasha.co.ke',
     'https://mosety.co.ke',
     'https://www.mosety.co.ke',
     'https://mosety.pythonanywhere.com',
@@ -198,7 +200,7 @@ ADMIN_NAME = "Mosety Boat Rides Naivasha"
 # Launch-sensitive business details
 SITE_WHATSAPP_NUMBER = config('SITE_WHATSAPP_NUMBER', default='+254 114 182706')
 SITE_PHONE_NUMBER = config('SITE_PHONE_NUMBER', default='+254 114 182706')
-SITE_BASE_URL = config('SITE_BASE_URL', default='https://mosety.co.ke').rstrip('/')
+SITE_BASE_URL = config('SITE_BASE_URL', default='https://www.mosetyboatridesnaivasha.co.ke').rstrip('/')
 SITE_LAUNCH_POINT = config('SITE_LAUNCH_POINT', default='Karagita Public Beach / South Lake Road, Lake Naivasha')
 SITE_LATITUDE = config('SITE_LATITUDE', default='-0.763400')
 SITE_LONGITUDE = config('SITE_LONGITUDE', default='36.425800')

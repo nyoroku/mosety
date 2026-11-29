@@ -5,6 +5,17 @@ from core.models import SiteSettings
 
 
 class ToursAndCalculatorTests(TestCase):
+    def test_private_group_requires_enough_boats(self):
+        from tours.pricing import estimate_boat_price
+        quote = estimate_boat_price(self.tour, 8)
+        self.assertEqual(quote['boat_count'], 2)
+        self.assertEqual(quote['total_kes'], 7000)
+
+    def test_estimator_rejects_malformed_or_negative_guest_counts(self):
+        for adults in ('bad', '-2', '101'):
+            response = self.client.post('/prices/estimate/', {'adults': adults})
+            self.assertEqual(response.status_code, 400)
+
     def setUp(self):
         self.factory = RequestFactory()
         self.site = SiteSettings.get_solo()

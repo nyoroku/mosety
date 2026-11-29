@@ -119,7 +119,7 @@ class LocalPage(OptimizedImageMixin, models.Model):
 
     @property
     def linked_content(self):
-        result = auto_link(self.content)
+        result = auto_link(self.content, exclude_url=self.get_absolute_url())
         return mark_safe(html.unescape(result))
 
     @property

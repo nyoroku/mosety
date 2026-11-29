@@ -28,7 +28,7 @@
     <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.875rem; color: var(--body-muted);">
       <li style="display: flex; align-items: center; gap: 0.5rem;">
         <i data-lucide="check" style="width: 15px; height: 15px; color: var(--rift-gold);"></i>
-        <span>Full private boat charter with licensed local captain</span>
+        <span>{% if tier.pricing_mode == 'PER_PERSON' %}Shared boat seats with a local captain{% else %}{{ boat_count }} private boat{{ boat_count|pluralize }} with a local captain{% endif %}</span>
       </li>
       <li style="display: flex; align-items: center; gap: 0.5rem;">
         <i data-lucide="check" style="width: 15px; height: 15px; color: var(--rift-gold);"></i>
@@ -51,7 +51,7 @@
   <div style="display: flex; flex-direction: column; gap: 0.75rem;">
     <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%; font-size: 1rem;">
       <i data-lucide="message-circle" style="width: 18px; height: 18px;"></i>
-      <span>Lock in This Quote on WhatsApp</span>
+      <span>Confirm This Estimate on WhatsApp</span>
     </a>
     
     <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--lake-sage);">

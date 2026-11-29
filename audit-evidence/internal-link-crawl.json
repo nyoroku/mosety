@@ -1,0 +1,21 @@
+{
+  "sitemap_unique_pages": 328,
+  "crawled_urls": 399,
+  "broken_links": [],
+  "redirected_links": [],
+  "sitemap_pages_without_html_inlinks": [],
+  "important_page_inlinks": {
+    "/boat-rides/": 396,
+    "/boat-rides/crescent-island/": 396,
+    "/boat-rides/family-boat-ride/": 396,
+    "/boat-rides/groups-corporate/": 396,
+    "/boat-rides/hippo-bird-safari/": 396,
+    "/boat-rides/photography-birding/": 396,
+    "/boat-rides/private-boat/": 396,
+    "/boat-rides/sunset-cruise/": 396,
+    "/contact/": 396,
+    "/crescent-island/": 396,
+    "/journal/": 396,
+    "/prices/": 396
+  }
+}

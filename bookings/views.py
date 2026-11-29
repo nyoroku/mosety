@@ -307,6 +307,20 @@ class BookLeadView(View):
             if selected_tour:
                 initial['tour'] = selected_tour
 
+        from datetime import date
+        from django.utils import timezone
+        try:
+            trip_date = date.fromisoformat(request.GET.get('trip_date', ''))
+            if trip_date >= timezone.localdate():
+                initial['trip_date'] = trip_date
+        except ValueError:
+            pass
+        try:
+            adults = int(request.GET.get('adults', '2'))
+            if 1 <= adults <= 100:
+                initial['adults'] = adults
+        except ValueError:
+            pass
         form = BookingLeadForm(initial=initial)
         site = SiteSettings.get_solo()
         return render(request, 'bookings/book.html', {
@@ -335,12 +349,12 @@ class BookLeadView(View):
 
             # Compute estimate total
             if lead.tour:
-                tiers = lead.tour.price_tiers.filter(is_active=True)
-                tier = tiers.filter(pricing_mode='PER_PERSON').first() if lead.booking_type == 'SHARED' else tiers.filter(pricing_mode='PER_BOAT').first()
-                if not tier:
-                    tier = tiers.first()
-                if tier:
-                    lead.estimated_total = tier.amount_kes * (lead.party_size if tier.pricing_mode == 'PER_PERSON' else 1)
+                from tours.pricing import estimate_boat_price
+                try:
+                    lead.estimated_total = estimate_boat_price(lead.tour, lead.party_size, lead.booking_type)['total_kes']
+                except ValueError:
+                    # Keep the inquiry, but leave the amount unset for a team quote.
+                    lead.estimated_total = None
 
             lead.save()
             wa_url = lead.build_whatsapp_continuation_url(site)

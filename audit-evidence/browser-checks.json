@@ -1,0 +1,14 @@
+{
+  "desktop_overflow": false,
+  "broken_images": [],
+  "mobile_overflow": false,
+  "mobile_menu_opens": true,
+  "planner_prefills": {
+    "date": "2026-12-10",
+    "adults": "5",
+    "tour": "Lake Naivasha Sunset Cruise"
+  },
+  "journal_search_works": true,
+  "tour_mobile_overflow": false,
+  "javascript_errors": []
+}

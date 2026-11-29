@@ -11,7 +11,6 @@ sitemaps = {
     'static': StaticViewSitemap,
     'blog': BlogSitemap,
     'local': LocalPageSitemap,
-    'faq': FAQSitemap,
     'tours': TourSitemap,
     'journal': GuideArticleSitemap,
     'resources': ResourceGuideSitemap,
@@ -21,10 +20,21 @@ sitemaps = {
 from bookings.views import BookLeadView
 
 def sitemap_clean_view(request, *args, **kwargs):
-    response = sitemap(request, *args, **kwargs)
-    if response.has_header('X-Robots-Tag'):
-        del response['X-Robots-Tag']
-    return response
+    from types import SimpleNamespace
+    from urllib.parse import urlsplit
+    from django.http import HttpResponse
+    from django.template.loader import render_to_string
+    from core.models import SiteSettings
+    domain = urlsplit(SiteSettings.get_solo().base_url).netloc
+    public_site = SimpleNamespace(domain=domain, name=domain)
+    urls, seen = [], set()
+    for cls in kwargs['sitemaps'].values():
+        instance = cls() if isinstance(cls, type) else cls
+        for entry in instance.get_urls(site=public_site, protocol='https'):
+            if entry['location'] not in seen:
+                seen.add(entry['location'])
+                urls.append(entry)
+    return HttpResponse(render_to_string('sitemap.xml', {'urlset': urls}), content_type='application/xml')
 
 urlpatterns = [
     path('admin/', admin.site.urls),

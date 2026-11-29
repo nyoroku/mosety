@@ -134,7 +134,7 @@ class TestHomepageShellAndZeroResidue(TestCase):
         self.assertIn("Boat Rides on Lake Naivasha", h1_matches[0])
 
         # Verify page title and meta description
-        self.assertIn("<title>Boat Rides on Lake Naivasha", content)
+        self.assertIn("<title>Lake Naivasha Boat Rides", content)
         self.assertIn('<meta name="description"', content)
         self.assertIn('<link rel="canonical" href="https://mosety.co.ke/"', content)
 

@@ -7,7 +7,7 @@ from .models import Tour, PriceTier
 from core.models import SiteSettings
 from content.models import GuideArticle
 from django.db.models import Q
-from seo.utils import build_faq_schema, render_json_ld
+from seo.utils import build_faq_schema, render_json_ld, clean_canonical_url, build_tour_schema
 
 
 class TourListView(ListView):
@@ -53,6 +53,8 @@ class TourDetailView(DetailView):
         context['related_tours'] = Tour.objects.filter(is_active=True).exclude(id=tour.id).order_by('sort_order')[:3]
         context['faqs'] = tour.faqs.filter(is_active=True)
         context['related_articles'] = tour.guide_articles.filter(is_active=True).order_by('-is_featured', '-published_at')[:4]
+        context['canonical_url'] = clean_canonical_url(self.request, tour.canonical_override or None)
+        context['tour_schema'] = render_json_ld(build_tour_schema(tour, site))
 
         return context
 
@@ -131,41 +133,33 @@ class PriceEstimateView(View):
     def calculate(self, request, params):
         site = SiteSettings.get_solo()
         tour_id = params.get('tour_id')
-        adults = int(params.get('adults', 2) or 2)
-        children = int(params.get('children', 0) or 0)
-        party_size = max(1, adults + children)
+        try:
+            adults = int(params.get('adults', 2) or 2)
+            children = int(params.get('children', 0) or 0)
+            if adults < 1 or children < 0 or adults + children > 100:
+                raise ValueError
+        except (ValueError, TypeError):
+            return HttpResponse('Enter a valid group size from 1 to 100.', status=400)
+        party_size = adults + children
         booking_type = params.get('booking_type', 'PRIVATE')
 
         tour = None
         if tour_id:
-            tour = Tour.objects.filter(id=tour_id, is_active=True).first()
+            try:
+                tour = Tour.objects.filter(id=int(tour_id), is_active=True).first()
+            except (ValueError, TypeError):
+                return HttpResponse('Choose a valid experience.', status=400)
         if not tour:
             tour = Tour.objects.filter(is_active=True).order_by('sort_order').first()
 
-        # Find applicable tier
-        tiers = tour.price_tiers.filter(is_active=True)
-        chosen_tier = None
-
-        if booking_type == 'SHARED':
-            chosen_tier = tiers.filter(pricing_mode='PER_PERSON').first()
-
-        if not chosen_tier:
-            # Fall back to per-boat charter
-            chosen_tier = tiers.filter(pricing_mode='PER_BOAT').first()
-
-        if not chosen_tier:
-            chosen_tier = tiers.first()
-
-        if chosen_tier:
-            if chosen_tier.pricing_mode == 'PER_PERSON':
-                total_kes = chosen_tier.amount_kes * party_size
-                per_person_kes = chosen_tier.amount_kes
-            else:
-                total_kes = chosen_tier.amount_kes
-                per_person_kes = round(total_kes / Decimal(party_size), 0)
-        else:
-            total_kes = Decimal(3500)
-            per_person_kes = round(total_kes / Decimal(party_size), 0)
+        from .pricing import estimate_boat_price
+        try:
+            quote = estimate_boat_price(tour, party_size, booking_type)
+        except ValueError as exc:
+            return HttpResponse(str(exc), status=400)
+        chosen_tier = quote['tier']
+        total_kes = quote['total_kes']
+        per_person_kes = quote['per_person_kes']
 
         # Build contextual WhatsApp booking URL
         wa_message = (
@@ -178,6 +172,7 @@ class PriceEstimateView(View):
         context = {
             'tour': tour,
             'tier': chosen_tier,
+            'boat_count': quote['boat_count'],
             'party_size': party_size,
             'adults': adults,
             'children': children,
@@ -208,6 +203,12 @@ class PricesPageView(TemplateView):
         context.update({
             'site': site,
             'tours': tours,
+            'prices_schema': render_json_ld({
+                '@context': 'https://schema.org', '@type': 'ItemList',
+                'name': 'Mosety Lake Naivasha boat ride prices',
+                'itemListElement': [{'@type': 'ListItem', 'position': n,
+                    'item': build_tour_schema(tour, site)} for n, tour in enumerate(tours, 1)],
+            }),
             'pricing_articles': pricing_articles,
             'meta_title': f"Lake Naivasha Boat Ride Prices & Calculator — {site.business_name}",
             'meta_description': (

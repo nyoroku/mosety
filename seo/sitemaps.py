@@ -52,7 +52,7 @@ class TourSitemap(Sitemap):
     priority = 1.0
 
     def items(self):
-        return MosetyTour.objects.filter(is_active=True)
+        return MosetyTour.objects.filter(is_active=True, noindex=False)
 
     def location(self, obj):
         return obj.get_absolute_url()
@@ -65,7 +65,7 @@ class GuideArticleSitemap(Sitemap):
     priority = 0.8
 
     def items(self):
-        return GuideArticle.objects.filter(is_active=True)
+        return GuideArticle.objects.filter(is_active=True, noindex=False)
 
     def location(self, obj):
         return obj.get_absolute_url()
