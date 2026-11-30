@@ -60,8 +60,8 @@
     <div style="background: #ffffff; border: 1px solid var(--border-subtle); border-left: 4px solid var(--rift-gold); border-radius: var(--radius-card); padding: 1.5rem; margin-bottom: 2.5rem;">
       <h2 style="font-size: 1.15rem; color: var(--ink-forest); margin-bottom: 0.75rem;">Plan Your Lake Naivasha Boat Ride</h2>
       <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
-        <a href="/prices/" class="btn btn-sm btn-forest">2026 Boat Ride Prices</a>
-        <a href="/boat-rides/" class="btn btn-sm btn-outline">Compare All 7 Boat Rides</a>
+        <a href="/prices/" class="btn btn-sm btn-forest">Current Boat Ride Prices</a>
+        <a href="/boat-rides/" class="btn btn-sm btn-outline">Compare Boat Rides</a>
         <a href="/crescent-island/" class="btn btn-sm btn-outline">Crescent Island Guide</a>
         <a href="/reviews/" class="btn btn-sm btn-outline">Guest Reviews</a>
         <a href="/plan-your-visit/best-time-to-go/" class="btn btn-sm btn-outline">Best Departure Times</a>
@@ -80,7 +80,7 @@
             <strong style="color: var(--ink-forest); font-size: 1.05rem; display: block;">
               <a href="{{ tour.get_absolute_url }}" style="color: var(--ink-forest); text-decoration: none;">{{ tour.name }}</a>
             </strong>
-            <span style="font-size: 0.8125rem; color: var(--lake-sage);">{{ tour.duration_display }} &bull; Starting KES {{ tour.starting_price_kes|floatformat:0|intcomma }} ({{ tour.pricing_mode_display }})</span>
+            <span style="font-size: 0.8125rem; color: var(--lake-sage);">{{ tour.duration_display }} &bull; {% if tour.starting_price_kes %}Starting KES {{ tour.starting_price_kes|floatformat:0|intcomma }} ({{ tour.pricing_mode_display }}){% else %}Ask for a quote{% endif %}</span>
           </div>
           <a href="{{ tour.get_absolute_url }}" class="btn btn-sm btn-forest">
             <span>View Experience</span>

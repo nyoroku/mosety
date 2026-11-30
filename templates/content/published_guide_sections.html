@@ -1,0 +1,9 @@
+{% if revisions %}
+<div class="site-container-narrow section-spacing">
+  {% for revision in revisions %}
+  <section class="article-content growth-guide" aria-label="{{ revision.title }}">
+    {{ revision.published_html|safe }}
+  </section>
+  {% endfor %}
+</div>
+{% endif %}

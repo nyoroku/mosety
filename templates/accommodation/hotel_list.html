@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load published_guides %}
 {% load static %}
 
 {% block meta_title %}Where to Stay | Accommodation near Lake Naivasha | Mosety Boat Rides{% endblock %}
@@ -67,4 +68,5 @@
         </div>
     </div>
 </section>
+{% growth_guides request.path_info %}
 {% endblock %}

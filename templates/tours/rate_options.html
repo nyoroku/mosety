@@ -1,0 +1,12 @@
+{% load humanize %}
+{% if tour.public_rate_options %}
+<section class="card growth-guide" aria-label="Current rate options">
+  <h2>Rate options</h2>
+  <ul>
+  {% for rate in tour.public_rate_options %}
+    <li><strong>{{ rate.label }}</strong> · KES {{ rate.amount_kes|floatformat:"-2"|intcomma }} {{ rate.get_pricing_mode_display|lower }} · {{ rate.min_guests }}–{{ rate.max_guests }} guests{% if rate.resident_type != 'ALL' %} · {{ rate.get_resident_type_display }}{% endif %}</li>
+  {% endfor %}
+  </ul>
+  <p>Ask Mosety to confirm the rate option, party size and any separate charges for your date.</p>
+</section>
+{% endif %}

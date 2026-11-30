@@ -1,0 +1,12 @@
+{% load humanize %}
+<section class="site-container-narrow section-spacing article-content growth-guide" id="planning-estimates" aria-labelledby="planning-title">
+  <h2 id="planning-title">Budget estimates for custom outings</h2>
+  <p>These examples use the closest current Mosety boat rate. Figures labelled as estimates cover only the boat leg. Ask for a complete quote for transport, admission, equipment, permissions or extra time.</p>
+  <dl>
+  {% for option in planning_options %}
+    <dt id="{{ option.id }}"><strong>{{ option.title }}</strong></dt>
+    <dd><p>{% if option.rate %}{% if option.kind == 'estimate' %}Boat-only planning estimate{% else %}Current boat option{% endif %} · KES {{ option.rate.amount_kes|floatformat:"-2"|intcomma }} {{ option.rate.get_pricing_mode_display|lower }}. {% else %}Quote required. {% endif %}{{ option.terms }} {% if option.tour %}<a href="{{ option.tour.get_absolute_url }}">See the comparable ride</a>.{% endif %}</p></dd>
+  {% endfor %}
+  </dl>
+  <a class="btn btn-forest" href="/book/">Request a complete quote</a>
+</section>

@@ -39,3 +39,11 @@
 .tour-gallery figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
 .tour-gallery figure img { max-width: 100%; height: auto; display: block; }
 .tour-gallery nav { display: flex; gap: 1rem; padding: .75rem 0; }
+
+.growth-guide { padding-block: 1.5rem; overflow-wrap: anywhere; }
+.growth-guide + .growth-guide { border-top: 1px solid var(--border-subtle); }
+.growth-guide h2, .growth-guide h3 { margin-top: 1.35em; margin-bottom: .55em; }
+.growth-guide p { margin-bottom: 1em; }
+.article-content table { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; margin-block: 1.1rem; }
+.article-content th, .article-content td { padding: .65rem .85rem; border: 1px solid var(--border-subtle); text-align: left; }
+.article-content th { background: var(--papyrus-light); }

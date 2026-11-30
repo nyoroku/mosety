@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load published_guides %}
 {% block meta_title %}Karagita boarding directions from Nairobi and Naivasha | Mosety{% endblock %}
 {% block meta_description %}Plan the road journey to Mosety’s meeting point, check the map pin and arrange the final connection from town or your hotel.{% endblock %}
 {% block content %}<article class="site-container section-spacing">
@@ -9,4 +10,5 @@
 <h2>From Nairobi or Naivasha town</h2><p>Plan the trip in two legs. First reach Naivasha, then follow the directions for the agreed landing near Karagita. Give your driver the boarding pin and your latest arrival time. If you are using public transport, check the current stage and fare before boarding and arrange the lakeside connection separately.</p>
 <h2>From a hotel on Moi South Lake Road</h2><p>Ask reception which entrance your driver should use. Confirm whether you are meeting on land or at a jetty with written permission. Arrange the return pickup before leaving the property. <a data-hotel-enquiry href="/book/?request=hotel">Ask about hotel pickup</a>.</p>
 <h2>Parking and arrival</h2><p>Ask for the day’s landmark, parking instructions and the name of the person meeting you. Confirm the parking charge and whether assistance is available if a passenger needs help boarding. Allow time for the briefing before the boat leaves.</p>
-<p><a href="{{ whatsapp_book_url }}" class="btn btn-primary">Confirm arrival with Mosety</a> · <a href="/boat-rides/">Choose a boat ride</a></p></article>{% endblock %}
+<p><a href="{{ whatsapp_book_url }}" class="btn btn-primary">Confirm arrival with Mosety</a> · <a href="/boat-rides/">Choose a boat ride</a></p></article>{% growth_guides request.path_info %}
+{% endblock %}

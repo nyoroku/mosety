@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load published_guides %}
 {% load static humanize %}
 
 {% block meta_title %}{{ meta_title }}{% endblock %}
@@ -252,4 +253,5 @@
     </div>
   </div>
 </section>
+{% growth_guides request.path_info %}
 {% endblock %}

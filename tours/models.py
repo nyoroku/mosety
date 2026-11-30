@@ -86,16 +86,22 @@ class Tour(OptimizedImageMixin, SEOMixin, models.Model):
         return [line.strip() for line in self.highlights.splitlines() if line.strip()]
 
     @property
-    def current_price_tiers(self):
-        # Use the prefetch cache on catalog pages instead of repeated queries.
+    def active_rate_options(self):
+        # Use the prefetch cache on catalog pages.
         today = timezone.localdate()
-        active = [tier for tier in self.price_tiers.all() if tier.is_active
-                  and tier.resident_type == 'ALL'
-                  and (not tier.valid_from or tier.valid_from <= today)
-                  and (not tier.valid_until or tier.valid_until >= today)]
-        return [tier for tier in active if tier.amount_kes > 0 and
-                ((self.is_private and tier.pricing_mode == 'PER_BOAT') or
-                 (self.is_shared and tier.pricing_mode == 'PER_PERSON'))]
+        return [tier for tier in self.price_tiers.all() if tier.is_active and tier.amount_kes > 0
+                and (not tier.valid_from or tier.valid_from <= today)
+                and (not tier.valid_until or tier.valid_until >= today)
+                and ((self.is_private and tier.pricing_mode == "PER_BOAT")
+                     or (self.is_shared and tier.pricing_mode == "PER_PERSON"))]
+
+    @property
+    def current_price_tiers(self):
+        return [tier for tier in self.active_rate_options if tier.resident_type == "ALL"]
+
+    @property
+    def public_rate_options(self):
+        return [tier for tier in self.active_rate_options if tier.verified_on and tier.source_record.strip()]
 
     @property
     def primary_price_tier(self):

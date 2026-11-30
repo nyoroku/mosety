@@ -7,3 +7,4 @@ beautifulsoup4
 qrcode[pil]
 whitenoise
 requests
+Markdown>=3.7,<4

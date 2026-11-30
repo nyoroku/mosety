@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
+{% load published_guides %}
 {% block meta_title %}Lake Naivasha Boat Ride Prices & Calculator | Mosety{% endblock %}
 {% block meta_description %}Compare Mosety boat ride prices on Lake Naivasha. See per-boat and per-person rates, trip durations and what is included, then request a quote.{% endblock %}
-{% load static %}
+{% load static humanize %}
 {% block extra_js %}<script defer src="{% static 'js/price-estimate.js' %}"></script>{% endblock %}
 {% block extra_schema %}<script type="application/ld+json">{{ prices_schema|safe }}</script>{% endblock %}
 
@@ -132,9 +133,11 @@
                 </a>
               </td>
               <td style="padding: 1.25rem; color: var(--body-muted);">{{ tour.duration_display }}</td>
-              <td style="padding: 1.25rem; color: var(--body-muted);">1 – {{ tour.max_guests }} Guests</td>
+              <td style="padding: 1.25rem; color: var(--body-muted);">{{ tour.min_guests }}–{{ tour.max_guests }} guests</td>
               <td style="padding: 1.25rem; font-weight: 700; color: var(--ink-forest); font-family: var(--font-display); font-size: 1.1rem;">
-                {% if tour.starting_price_kes %}KES {{ tour.starting_price_kes|floatformat:0 }} {{ tour.pricing_mode_display|lower }}{% else %}Request a quote{% endif %}
+                {% if tour.public_rate_options %}<ul>{% for rate in tour.public_rate_options %}
+                    <li>KES {{ rate.amount_kes|floatformat:"-2"|intcomma }} {{ rate.get_pricing_mode_display|lower }} · {{ rate.label }}{% if rate.resident_type != 'ALL' %} · {{ rate.get_resident_type_display }}{% endif %}</li>
+                  {% endfor %}</ul>{% elif tour.starting_price_kes %}KES {{ tour.starting_price_kes|floatformat:0 }} {{ tour.pricing_mode_display|lower }}{% else %}Request a quote{% endif %}
               </td>
               <td style="padding: 1.25rem; color: var(--body-muted); font-size: 0.8125rem; max-width: 280px;">
                 {{ tour.primary_price_tier.mandatory_fees|default:"Ask for inclusions and additional fees." }}
@@ -184,4 +187,6 @@
 
   </div>
 </section>
+{% growth_guides request.path_info %}
+{% include 'tours/planning_options.html' %}
 {% endblock %}

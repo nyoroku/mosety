@@ -1,0 +1,101 @@
+[
+  [
+    "hippo-bird-safari",
+    "Standard Private Boat (1 Hour)",
+    3500,
+    "PER_BOAT",
+    "ALL",
+    1,
+    7
+  ],
+  [
+    "hippo-bird-safari",
+    "Extended Private Boat (2 Hours)",
+    6000,
+    "PER_BOAT",
+    "ALL",
+    1,
+    7
+  ],
+  [
+    "hippo-bird-safari",
+    "Shared Boat Ride (Per Person)",
+    1200,
+    "PER_PERSON",
+    "RESIDENT",
+    1,
+    7
+  ],
+  [
+    "crescent-island",
+    "Boat Charter (Transfer + 2hr Waiting)",
+    5000,
+    "PER_BOAT",
+    "ALL",
+    1,
+    7
+  ],
+  [
+    "crescent-island",
+    "Shared Return Boat Transfer",
+    1500,
+    "PER_PERSON",
+    "ALL",
+    1,
+    7
+  ],
+  [
+    "sunset-cruise",
+    "Private Sunset Charter (1.5 Hours)",
+    6000,
+    "PER_BOAT",
+    "ALL",
+    1,
+    7
+  ],
+  [
+    "private-boat",
+    "Private Charter (1 Hour)",
+    4500,
+    "PER_BOAT",
+    "ALL",
+    1,
+    7
+  ],
+  [
+    "private-boat",
+    "Private Charter (2 Hours)",
+    8000,
+    "PER_BOAT",
+    "ALL",
+    1,
+    7
+  ],
+  [
+    "family-boat-ride",
+    "Private Family Boat (Up to 7 Guests)",
+    4000,
+    "PER_BOAT",
+    "ALL",
+    2,
+    7
+  ],
+  [
+    "photography-birding",
+    "Dedicated Birding Charter (2 Hours)",
+    7000,
+    "PER_BOAT",
+    "ALL",
+    1,
+    4
+  ],
+  [
+    "groups-corporate",
+    "Group Rate (Per Person, Min 8 Guests)",
+    1000,
+    "PER_PERSON",
+    "ALL",
+    8,
+    40
+  ]
+]

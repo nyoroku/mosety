@@ -17,11 +17,12 @@ class EditorialRevision(models.Model):
     title = models.CharField(max_length=220)
     manuscript = models.TextField()
     source_notes = models.TextField(blank=True)
+    published_html = models.TextField(blank=True, editable=False)
     reviewer = models.CharField(max_length=120, blank=True)
     reviewed_on = models.DateField(null=True, blank=True)
     status = models.CharField(
         max_length=16,
-        choices=[("draft", "Draft"), ("review", "In review"), ("approved", "Editorially approved")],
+        choices=[("draft", "Draft"), ("review", "In review"), ("approved", "Editorially approved"), ("published", "Published")],
         default="draft",
     )
     updated_at = models.DateTimeField(auto_now=True)
@@ -30,7 +31,7 @@ class EditorialRevision(models.Model):
         return f"{self.asset_id} · {self.title}"
 
     def clean(self):
-        if self.status == "approved" and not (
+        if self.status in ("approved", "published") and not (
             self.reviewer.strip() and self.reviewed_on and self.source_notes.strip()
         ):
             raise ValidationError(

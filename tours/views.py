@@ -216,6 +216,8 @@ class PricesPageView(TemplateView):
             Q(slug__icontains='price') | Q(slug__icontains='cost') | Q(slug__icontains='fee') | Q(slug__icontains='budget') | Q(slug__icontains='mpesa')
         ).order_by('-is_featured', '-published_at')[:6]
 
+        from .planning_options import planned_prices
+        context["planning_options"] = planned_prices(tours)
         context.update({
             'site': site,
             'tours': tours,
