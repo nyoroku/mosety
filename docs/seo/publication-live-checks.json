@@ -1,0 +1,191 @@
+{
+  "published_editorial_pages": 39,
+  "tour_pages": 7,
+  "price_rows": 11,
+  "planning_options": 13,
+  "unique_sitemap_urls": 331,
+  "routes_checked": 45,
+  "booking_and_calculator": "passed",
+  "checks": {
+    "/accommodation/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/accommodation/"
+    },
+    "/boat-rides/crescent-island/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/boat-rides/crescent-island/"
+    },
+    "/boat-rides/family-boat-ride/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/boat-rides/family-boat-ride/"
+    },
+    "/boat-rides/groups-corporate/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/boat-rides/groups-corporate/"
+    },
+    "/boat-rides/hippo-bird-safari/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/boat-rides/hippo-bird-safari/"
+    },
+    "/boat-rides/photography-birding/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/boat-rides/photography-birding/"
+    },
+    "/boat-rides/private-boat/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/boat-rides/private-boat/"
+    },
+    "/boat-rides/sunset-cruise/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/boat-rides/sunset-cruise/"
+    },
+    "/crescent-island/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/crescent-island/"
+    },
+    "/journal/african-fish-eagle-feeding-sightings-lake-naivasha/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/african-fish-eagle-feeding-sightings-lake-naivasha/"
+    },
+    "/journal/afternoon-wind-and-weather-lake-naivasha-boating/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/afternoon-wind-and-weather-lake-naivasha-boating/"
+    },
+    "/journal/animals-you-see-on-crescent-island-walking-safari/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/animals-you-see-on-crescent-island-walking-safari/"
+    },
+    "/journal/best-boat-rides-naivasha-how-to-choose/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/best-boat-rides-naivasha-how-to-choose/"
+    },
+    "/journal/best-months-and-seasons-to-visit-lake-naivasha/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/best-months-and-seasons-to-visit-lake-naivasha/"
+    },
+    "/journal/best-time-of-day-for-lake-naivasha-boat-ride/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/best-time-of-day-for-lake-naivasha-boat-ride/"
+    },
+    "/journal/birthday-boat-ride-planning/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/birthday-boat-ride-planning/"
+    },
+    "/journal/boat-rides-naivasha-prices-private-vs-shared/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/boat-rides-naivasha-prices-private-vs-shared/"
+    },
+    "/journal/budget-lake-naivasha-boat-ride-tips/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/budget-lake-naivasha-boat-ride-tips/"
+    },
+    "/journal/combining-hells-gate-and-crescent-island-boat-ride-in-one-day/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/combining-hells-gate-and-crescent-island-boat-ride-in-one-day/"
+    },
+    "/journal/crescent-island-boat-ride-price-2026/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/crescent-island-boat-ride-price-2026/"
+    },
+    "/journal/crescent-island-with-kids-and-seniors-accessibility/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/crescent-island-with-kids-and-seniors-accessibility/"
+    },
+    "/journal/crocodiles-lake-naivasha-evidence/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/crocodiles-lake-naivasha-evidence/"
+    },
+    "/journal/ethical-wildlife-viewing-lake-naivasha-conservation/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/ethical-wildlife-viewing-lake-naivasha-conservation/"
+    },
+    "/journal/family-boat-rides-lake-naivasha-kids-safety-guide/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/family-boat-rides-lake-naivasha-kids-safety-guide/"
+    },
+    "/journal/family-weekend-lake-naivasha/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/family-weekend-lake-naivasha/"
+    },
+    "/journal/group-and-corporate-boat-ride-prices-naivasha/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/group-and-corporate-boat-ride-prices-naivasha/"
+    },
+    "/journal/hippo-viewing-guide-naivasha/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/hippo-viewing-guide-naivasha/"
+    },
+    "/journal/how-long-do-you-need-at-crescent-island-naivasha/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/how-long-do-you-need-at-crescent-island-naivasha/"
+    },
+    "/journal/how-to-get-to-crescent-island-by-boat-or-road/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/how-to-get-to-crescent-island-by-boat-or-road/"
+    },
+    "/journal/is-there-an-entry-fee-for-lake-naivasha/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/is-there-an-entry-fee-for-lake-naivasha/"
+    },
+    "/journal/lake-naivasha-bird-watching-boat-tour-species-list/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/lake-naivasha-bird-watching-boat-tour-species-list/"
+    },
+    "/journal/nairobi-to-lake-naivasha-day-trip-by-matatu-or-car/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/nairobi-to-lake-naivasha-day-trip-by-matatu-or-car/"
+    },
+    "/journal/nairobi-to-naivasha-day-trip-itinerary/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/nairobi-to-naivasha-day-trip-itinerary/"
+    },
+    "/journal/private-boat-charter-naivasha-review-and-benefits/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/private-boat-charter-naivasha-review-and-benefits/"
+    },
+    "/journal/romantic-sunset-boat-ride-naivasha-couples-guide/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/romantic-sunset-boat-ride-naivasha-couples-guide/"
+    },
+    "/journal/school-trips-and-church-group-boat-rides-naivasha/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/school-trips-and-church-group-boat-rides-naivasha/"
+    },
+    "/journal/sunrise-boat-ride-lake-naivasha-early-morning/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/sunrise-boat-ride-lake-naivasha-early-morning/"
+    },
+    "/journal/weekend-getaway-naivasha-itinerary-from-nairobi/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/weekend-getaway-naivasha-itinerary-from-nairobi/"
+    },
+    "/journal/what-to-expect-on-your-first-lake-naivasha-boat-ride/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/what-to-expect-on-your-first-lake-naivasha-boat-ride/"
+    },
+    "/journal/what-to-wear-and-pack-for-lake-naivasha-boat-ride/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/what-to-wear-and-pack-for-lake-naivasha-boat-ride/"
+    },
+    "/journal/wildlife-photography-settings-lake-naivasha-boat/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/wildlife-photography-settings-lake-naivasha-boat/"
+    },
+    "/naivasha-guide/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/naivasha-guide/"
+    },
+    "/naivasha-guide/wildlife/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/naivasha-guide/wildlife/"
+    },
+    "/plan-your-visit/getting-here/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/plan-your-visit/getting-here/"
+    },
+    "/prices/": {
+      "status": 200,
+      "canonical": "https://www.mosetyboatridesnaivasha.co.ke/prices/"
+    }
+  }
+}

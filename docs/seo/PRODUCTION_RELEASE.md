@@ -2,6 +2,8 @@
 
 Deployed 30 November 2026, Africa/Nairobi, to [Mosety Boat Rides Naivasha](https://www.mosetyboatridesnaivasha.co.ke/). The PythonAnywhere application checkout uses [release 6f789cc](https://github.com/nyoroku/mosety/commit/6f789cc044903766e50ace611162d85730736f54).
 
+The code release was followed by the owner-approved [editorial and price publication](PUBLICATION_AND_PRICE_BENCHMARK.md). The record below describes the initial code release.
+
 ## Deployment verification
 
 - Created a verified SQLite online backup at `/home/mosety/deploy-backups/mosety-seo-growth-20261130T150303Z.sqlite3` before migrating. All 76 tests passed on Python 3.10 and Django 5.2.17 against an isolated staging database. All 11 migrations applied successfully on production, database integrity was `ok`, migration drift was empty, and the application reloaded successfully.

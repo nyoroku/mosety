@@ -1,0 +1,50 @@
+[
+  {
+    "path": "/prices/",
+    "width": 390,
+    "status": 200,
+    "content_width": 390
+  },
+  {
+    "path": "/accommodation/",
+    "width": 390,
+    "status": 200,
+    "content_width": 390
+  },
+  {
+    "path": "/journal/birthday-boat-ride-planning/",
+    "width": 390,
+    "status": 200,
+    "content_width": 390
+  },
+  {
+    "path": "/boat-rides/groups-corporate/",
+    "width": 390,
+    "status": 200,
+    "content_width": 390
+  },
+  {
+    "path": "/prices/",
+    "width": 1440,
+    "status": 200,
+    "content_width": 1440
+  },
+  {
+    "path": "/accommodation/",
+    "width": 1440,
+    "status": 200,
+    "content_width": 1440
+  },
+  {
+    "path": "/journal/birthday-boat-ride-planning/",
+    "width": 1440,
+    "status": 200,
+    "content_width": 1440
+  },
+  {
+    "path": "/boat-rides/groups-corporate/",
+    "width": 1440,
+    "status": 200,
+    "content_width": 1440
+  }
+]

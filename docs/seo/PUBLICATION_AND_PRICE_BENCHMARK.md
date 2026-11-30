@@ -26,6 +26,14 @@ Nova’s public price table was checked 30 November 2026. Compare each operator�
 
 Crescent Island Game Sanctuary publishes its own fees and collects admission separately. Its 2026 tariff is time-limited. Visitors should check the official source for their date. [Sanctuary entry fees](https://www.crescentisland.co/entry-fees)
 
+## Live verification
+
+Published on 30 November 2026, Africa/Nairobi. The application publication commit is `2144777`. A follow-up mobile template fix, `c32b8ef`, is also live. PythonAnywhere passed 79 tests. The content migration and publication transaction passed, and SQLite returned an integrity result of `ok`. The backup before the content transaction is `/home/mosety/deploy-backups/mosety-editorial-publication-20261130T152903Z.sqlite3`.
+
+The public test reached 45 distinct editorial and tour URLs with HTTP 200 and the expected canonical. The sitemap lists 331 unique URLs. The booking form and two-boat calculator still produce the expected result for an eight-guest request.
+
+[Deployment evidence](publication-deployment-state.json) · [Live URL and price checks](publication-live-checks.json) · [Browser evidence](publication-browser-checks.json)
+
 ## Release and rollback
 
 Run `python manage.py publish_growth` to check the current approved snapshot without applying changes. The publication command checks the staged manuscripts and all 11 current rate rows before writing anything. The `--apply` operation updates the articles, public guide sections, stored approval records and existing tour copy as a transaction. Reruns leave published edits intact. The migration adds one field and a publication state to the private editorial model.
