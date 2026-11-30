@@ -92,7 +92,7 @@
     </div>
     {% endif %}
 
-    {% if sources %}<section class="site-container"><h2>Sources and review</h2>{% for source in sources %}<p><a href="{{ source }}" rel="external">{{ source }}</a></p>{% endfor %}{% if article.reviewed_on %}<p>Reviewed {{ article.reviewed_on }}</p>{% endif %}</section>{% endif %}
+    {% if sources %}<section class="site-container" style="overflow-wrap: anywhere"><h2>Sources and review</h2>{% for source in sources %}<p><a href="{{ source }}" rel="external">{{ source }}</a></p>{% endfor %}{% if article.reviewed_on %}<p>Reviewed {{ article.reviewed_on }}</p>{% endif %}</section>{% endif %}
 <nav class="site-container" aria-label="Plan a lake visit"><a href="/naivasha-guide/">Lake Naivasha visitor guide</a> · <a href="/boat-rides/">Compare boat rides</a> · <a href="/contact/">Suggest a correction</a></nav>
 <!-- Topic-Matched Related Articles (Cluster Internal Linking) -->
     {% if related_articles %}
