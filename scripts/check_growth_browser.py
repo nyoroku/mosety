@@ -41,6 +41,9 @@ def run(base, executable, output):
             ]:
                 response = page.goto(base + path, wait_until="domcontentloaded", timeout=60000)
                 page.locator("h1").first.wait_for(timeout=20000)
+                if not js:
+                    # DOMContentLoaded can fire before CSS if scripting is disabled.
+                    page.wait_for_load_state("load", timeout=60000)
                 if path == "/" and js:
                     page.locator(".lake-hero-photo").evaluate("(im)=>im.decode()")
                     try:
@@ -66,7 +69,8 @@ def run(base, executable, output):
                         page.locator("select[name=tour] option:checked").inner_text().strip()
                     )
                 if path == "/" and width == 390 and js:
-                    page.screenshot(path=str(output.with_name("staging-mobile.png")))
+                    screenshot = "mobile.png" if base.startswith("https://") else "staging-mobile.png"
+                    page.screenshot(path=str(output.with_name(screenshot)))
                 if path == "/" and width == 390:
                     menu = page.locator("header details summary:visible").first
                     if menu.count():

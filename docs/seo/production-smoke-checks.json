@@ -1,0 +1,87 @@
+{
+  "sitemap": {
+    "groups": 7,
+    "unique_canonical_urls": 328
+  },
+  "/": {
+    "status": 200,
+    "schema_count": 4,
+    "canonical": "https://www.mosetyboatridesnaivasha.co.ke/"
+  },
+  "/prices/": {
+    "status": 200,
+    "schema_count": 4,
+    "canonical": "https://www.mosetyboatridesnaivasha.co.ke/prices/"
+  },
+  "/boat-rides/": {
+    "status": 200,
+    "schema_count": 3,
+    "canonical": "https://www.mosetyboatridesnaivasha.co.ke/boat-rides/"
+  },
+  "/boat-rides/hippo-bird-safari/": {
+    "status": 200,
+    "schema_count": 6,
+    "canonical": "https://www.mosetyboatridesnaivasha.co.ke/boat-rides/hippo-bird-safari/"
+  },
+  "/journal/": {
+    "status": 200,
+    "schema_count": 3,
+    "canonical": "https://www.mosetyboatridesnaivasha.co.ke/journal/"
+  },
+  "/questions/": {
+    "status": 200,
+    "schema_count": 4,
+    "canonical": "https://www.mosetyboatridesnaivasha.co.ke/questions/"
+  },
+  "/accommodation/": {
+    "status": 200,
+    "schema_count": 3,
+    "canonical": "https://www.mosetyboatridesnaivasha.co.ke/accommodation/"
+  },
+  "/plan-your-visit/getting-here/": {
+    "status": 200,
+    "schema_count": 3,
+    "canonical": "https://www.mosetyboatridesnaivasha.co.ke/plan-your-visit/getting-here/"
+  },
+  "/resources/pricing/": {
+    "status": 200,
+    "schema_count": 5,
+    "canonical": "https://www.mosetyboatridesnaivasha.co.ke/resources/pricing/"
+  },
+  "booking_prefill": 200,
+  "pricing": {
+    "quote_status": 200,
+    "boats": 2,
+    "estimate_kes": 7000,
+    "invalid_party_status": 400
+  },
+  "held_route": 200,
+  "private_admin_requires_login": true,
+  "/static/images/gallery/mosety-boat-safari-640.webp": {
+    "status": 200,
+    "content_type": null,
+    "bytes": 39028
+  },
+  "/static/js/vendor/htmx.org-2.0.4.min.js": {
+    "status": 200,
+    "content_type": "text/javascript",
+    "bytes": 50917
+  },
+  "/static/js/price-estimate.js": {
+    "status": 200,
+    "content_type": "text/javascript",
+    "bytes": 340
+  },
+  "/static/fonts/manrope-latin-normal.woff2": {
+    "status": 200,
+    "content_type": "font/woff2",
+    "bytes": 24532
+  },
+  "http_www_redirect": {
+    "status": 302,
+    "location": "https://www.mosetyboatridesnaivasha.co.ke/prices/?utm_source=release-check"
+  },
+  "apex_https": {
+    "status": "TLS verification failed"
+  }
+}
