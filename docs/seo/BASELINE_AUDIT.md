@@ -1,0 +1,11 @@
+# Mosety baseline · 30 November 2026
+
+Starting revision f995916, production application revision 7c416e5. Local SQLite already had uncommitted changes. The baseline command `.venv/Scripts/python manage.py test --verbosity 1` ran 57 tests in 20.524 seconds with zero failures and a clean Django check. Tests use an isolated database.
+
+The primary journey is pages.HomeView → tours.Tour and PriceTier → BookLeadView → BookingLead → a WhatsApp continuation. The older bookings.Tour paths and staff sales system have separate consumers. Preserve both. The main site is server-rendered Django with Alpine, HTMX, WhiteNoise, filesystem media and PythonAnywhere WSGI. The database holds identity in core.SiteSettings, curated content in content.GuideArticle and QuestionAnswer, legacy content in blog.Post, resources.GuidePage and seo.LocalPage. Search discovery uses Django sitemap classes, database redirects and template metadata. No repository AGENTS.md was found.
+
+Starting local catalogue contains seven tours, 56 journal articles, 105 blog posts, 100 resource guides and five hotel records. The preceding deployment verified 328 unique sitemap URLs. Among previously generated destination URLs, 969 remain accessible with indexing held. The 100 resource guides form repeated title families. This is reason for editorial comparison, without establishing lost rankings.
+
+The live crawl records anonymous responses, metadata, HTML inlinks, depth, robots headers, JSON-LD, body words and supplied sitemap modification dates. Repository crawl additionally seeds held pages and configured aliases. Blank depth means unreachable from the home link graph. Sitemap dates are publisher-supplied and may reflect a technical save. Private routes and static assets are outside this HTML inventory. Counts of search-engine indexed URLs, field vitals, backlinks, revenue and competitor conversions require separate evidence.
+
+Earlier local/mobile and post-release evidence is in audit-evidence. The bare domain previously resolved to a different server with an invalid TLS certificate. The owner must configure DNS, hosting and TLS before enforcing its redirect. Keep www as the established primary host pending GSC and backlink evidence.

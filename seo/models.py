@@ -1,3 +1,5 @@
+from .health import AuditRun
+
 from django.db import models
 from tinymce.models import HTMLField
 from utils import auto_link, OptimizedImageMixin
@@ -154,7 +156,7 @@ class LocalPageImage(OptimizedImageMixin, models.Model):
 # ---------------- INTERNAL LINKING ----------------
 class InternalLink(models.Model):
     keyword = models.CharField(
-        max_length=100, 
+        max_length=100,
         unique=True,
         help_text="The exact phrase to turn into a link (case-insensitive)"
     )
@@ -203,4 +205,4 @@ class Redirect(models.Model):
         verbose_name_plural = "SEO Redirects"
 
     def __str__(self):
-        return f"{self.old_path} -> {self.new_path} ({self.status_code})"
+        return f"{self.old_path} -> {self.new_path} ({self.status_code})"

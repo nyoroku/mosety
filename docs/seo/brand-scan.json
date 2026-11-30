@@ -1,0 +1,120 @@
+{
+  "database": {
+    "bookings_tour": {
+      "matches": {},
+      "samples": []
+    },
+    "core_sitesettings": {
+      "matches": {},
+      "samples": []
+    },
+    "content_captain": {
+      "matches": {},
+      "samples": []
+    },
+    "content_testimonial": {
+      "matches": {},
+      "samples": []
+    },
+    "content_guidearticle": {
+      "matches": {},
+      "samples": []
+    },
+    "content_questionanswer": {
+      "matches": {},
+      "samples": []
+    },
+    "blog_post": {
+      "matches": {},
+      "samples": []
+    },
+    "resources_guidepage": {
+      "matches": {},
+      "samples": []
+    },
+    "seo_localpage": {
+      "matches": {},
+      "samples": []
+    },
+    "seo_faq": {
+      "matches": {},
+      "samples": []
+    },
+    "tours_tour": {
+      "matches": {},
+      "samples": []
+    },
+    "accommodation_partnerhotel": {
+      "matches": {},
+      "samples": []
+    },
+    "services_service": {
+      "matches": {},
+      "samples": []
+    },
+    "tours_pricetier": {
+      "matches": {},
+      "samples": []
+    },
+    "seo_redirect": {
+      "matches": {},
+      "samples": []
+    },
+    "seo_internallink": {
+      "matches": {},
+      "samples": []
+    }
+  },
+  "source": {
+    "templates": {},
+    "static": {
+      "Paradise": [
+        "static\\images\\paradise-logo.jpeg"
+      ],
+      "Katrue": [
+        "static\\seed_images\\katrue_wildlife_0.jpg",
+        "static\\seed_images\\katrue_wildlife_1.jpg"
+      ]
+    },
+    "boats": {},
+    "core": {},
+    "seo": {
+      "Katrue": [
+        "seo\\migrations\\0006_replace_katrue_brand_references.py",
+        "seo\\migrations\\0007_clean_legacy_brand_links.py",
+        "seo\\migrations\\0008_rename_blog_image_references.py",
+        "seo\\migrations\\0010_normalize_blog_slugs.py",
+        "seo\\migrations\\0011_normalize_tour_slugs.py"
+      ]
+    },
+    "content": {},
+    "tours": {},
+    "bookings": {
+      "Katrue": [
+        "bookings\\views.py"
+      ]
+    },
+    "resources": {},
+    "blog": {
+      "Katrue": [
+        "blog\\views.py"
+      ]
+    },
+    "media": {
+      "Katrue": {
+        "count": 4410,
+        "examples": [
+          "media\\blog_images\\katrue_wildlife_0.jpg",
+          "media\\blog_images\\katrue_wildlife_1.jpg",
+          "media\\blog_images\\webp\\katrue_wildlife_0.webp",
+          "media\\blog_images\\webp\\katrue_wildlife_0_06ZWzwE.webp",
+          "media\\blog_images\\webp\\katrue_wildlife_0_08MbJ6Z.webp",
+          "media\\blog_images\\webp\\katrue_wildlife_0_09UpDWA.webp",
+          "media\\blog_images\\webp\\katrue_wildlife_0_0d8gKCx.webp",
+          "media\\blog_images\\webp\\katrue_wildlife_0_0e0fitK.webp"
+        ]
+      }
+    }
+  },
+  "media_field_references_to_katrue": {}
+}

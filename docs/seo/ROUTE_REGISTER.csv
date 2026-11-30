@@ -1,0 +1,74 @@
+route_pattern,route_name,coverage
+/admin/,admin,staff or editor surface; excluded from public crawl
+/favicon.ico,,public route family
+/,home,public route family
+/sitemap/,sitemap,public route family
+/privacy/,privacy,public route family
+/terms/,terms,public route family
+/robots.txt,robots,public route family
+/llms.txt,llms,public route family
+/boat-rides/,tour_list,public route family
+/boat-rides/<slug:slug>/,tour_detail,public route family
+/find-your-ride/,find_your_ride,public route family
+/prices/,prices,public route family
+/prices/estimate/,prices_estimate,public route family
+/crescent-island/,crescent_island,public route family
+/safety/,safety,public route family
+/captains/,captains,public route family
+/reviews/,reviews,public route family
+/about/,about,public route family
+/contact/,contact,public route family
+/questions/,questions,public route family
+/plan-your-visit/,plan_hub,public route family
+/plan-your-visit/getting-here/,plan_getting_here,public route family
+/plan-your-visit/best-time-to-go/,plan_best_time,public route family
+/plan-your-visit/what-to-bring/,plan_what_to_bring,public route family
+/plan-your-visit/children/,plan_children,public route family
+/naivasha-guide/,guide_hub,public route family
+/naivasha-guide/hippos/,guide_hippos,public route family
+/naivasha-guide/birds/,guide_birds,public route family
+/naivasha-guide/wildlife/,guide_wildlife,public route family
+/journal/,journal_list,public route family
+/journal/<slug:slug>/,journal_detail,public route family
+/bookings/,tour_list,public route family
+/bookings/booking-success/,booking_success,transaction-specific result
+/bookings/<slug:slug>/,tour_detail,public route family
+/bookings/<slug:slug>/resident/,tour_detail_resident,public route family
+/bookings/<slug:slug>/international/,tour_detail_international,public route family
+/bookings/<slug:slug>/book/,create_booking,public route family
+/book/,book_lead,public route family
+/book/<slug:slug>/,book_tour_lead,public route family
+/tours/,,public route family
+/services/,,public route family
+/blog/,post_list,public route family
+/blog/<slug:slug>/,post_detail,public route family
+/dashboard/,dashboard,staff or editor surface; excluded from public crawl
+/dashboard/add-expense/,add_expense,staff or editor surface; excluded from public crawl
+/dashboard/add-sale/,add_sale,staff or editor surface; excluded from public crawl
+/dashboard/update-status/<int:pk>/,update_booking_status,staff or editor surface; excluded from public crawl
+/careers/,job_list,public route family
+/reviews/,testimonial_list,public route family
+/tinymce/,,staff or editor surface; excluded from public crawl
+/loyalty/signup/,signup,public route family
+/loyalty/success/<str:code>/,signup_success,transaction-specific result
+/loyalty/api/manual-signup/,manual_signup,staff or editor surface; excluded from public crawl
+/loyalty/api/redeem/<int:wallet_id>/,redeem_points,staff or editor surface; excluded from public crawl
+/accommodation/,hotel_list,public route family
+/accommodation/<slug:slug>/,hotel_detail,public route family
+/crew/leaderboard/,leaderboard,public route family
+/crew/dashboard/,management_dashboard,staff or editor surface; excluded from public crawl
+/crew/success/,rating_success,transaction-specific result
+/crew/<slug:slug>/,staff_detail,public route family
+/crew/<slug:slug>/rate/,staff_rate,public route family
+/resources/,landing,public route family
+/resources/pricing/,pricing,public route family
+/resources/faq/,faq,public route family
+/resources/<slug:slug>/,guide_detail,public route family
+/faq/,faq,public route family
+/destinations/,list,public route family
+/<slug:slug>/,detail,public route family
+/sitemap.xml,sitemap,public route family
+/sitemaps/index.xml,sitemap_index,public route family
+/sitemaps/<slug:group>.xml,group_sitemap,public route family
+/^media/(?P<path>.*)$,,development asset serving
+/^static/(?P<path>.*)$,,development asset serving

@@ -4,6 +4,7 @@
 {% block meta_title %}{{ page.effective_meta_title|default:page.meta_title }}{% endblock %}
 {% block meta_description %}{{ page.meta_description }}{% endblock %}
 
+{% block robots %}{% if page.allow_indexing %}index{% else %}noindex{% endif %}, follow, max-image-preview:large{% endblock %}
 {% block content %}
 
 <!-- Hero Section -->
@@ -80,8 +81,8 @@
                         <ul class="space-y-3 mb-4">
                             {% for tier in pricing_tiers|slice:":3" %}
                             <li class="flex justify-between items-center text-sm">
-                                <span class="text-gray">{{ tier.tour_type }}</span>
-                                <span class="font-bold text-primary">{{ tier.price_kes }}</span>
+                                <span class="text-gray">{{ tier.name }}</span>
+                                <span class="font-bold text-primary">{% if tier.starting_price_kes %}KES {{ tier.starting_price_kes|floatformat:0 }}{% else %}Request a quote{% endif %}</span>
                             </li>
                             {% endfor %}
                         </ul>

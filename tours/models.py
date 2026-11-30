@@ -38,6 +38,10 @@ class Tour(OptimizedImageMixin, SEOMixin, models.Model):
     weather_policy = models.TextField(default="Tours operate in calm conditions and light drizzle. In case of high afternoon winds, rides are rescheduled at zero fee.")
     cancellation_policy = models.TextField(default="Free cancellation or schedule adjustment via WhatsApp up to 2 hours before departure.")
 
+    schedule = models.TextField(blank=True)
+    accessibility = models.TextField(blank=True)
+    operating_evidence = models.TextField(blank=True)
+    operating_reviewed_on = models.DateField(null=True, blank=True)
     intent_tag = models.CharField(max_length=50, blank=True, help_text="e.g. wildlife, crescent_island, sunset, family, private, birding")
 
     sort_order = models.PositiveIntegerField(default=0)
@@ -47,6 +51,9 @@ class Tour(OptimizedImageMixin, SEOMixin, models.Model):
 
     class Meta:
         ordering = ['sort_order', 'name']
+        constraints = [
+            models.CheckConstraint(condition=models.Q(duration_minutes__gt=0, min_guests__gte=1, max_guests__gte=models.F("min_guests")),name="mosety_tour_capacity_duration")
+        ]
         verbose_name = "Mosety Tour"
         verbose_name_plural = "Mosety Tours"
 
@@ -79,17 +86,29 @@ class Tour(OptimizedImageMixin, SEOMixin, models.Model):
         return [line.strip() for line in self.highlights.splitlines() if line.strip()]
 
     @property
-    def primary_price_tier(self):
+    def current_price_tiers(self):
         # Use the prefetch cache on catalog pages instead of repeated queries.
         today = timezone.localdate()
         active = [tier for tier in self.price_tiers.all() if tier.is_active
                   and tier.resident_type == 'ALL'
                   and (not tier.valid_from or tier.valid_from <= today)
                   and (not tier.valid_until or tier.valid_until >= today)]
+        return [tier for tier in active if tier.amount_kes > 0 and
+                ((self.is_private and tier.pricing_mode == 'PER_BOAT') or
+                 (self.is_shared and tier.pricing_mode == 'PER_PERSON'))]
+
+    @property
+    def primary_price_tier(self):
+        active = self.current_price_tiers
         boat_tier = min((t for t in active if t.pricing_mode == 'PER_BOAT'), key=lambda t: t.amount_kes, default=None)
         if boat_tier:
             return boat_tier
         return min(active, key=lambda t: t.amount_kes, default=None)
+
+    @property
+    def approved_starting_rate(self):
+        tier = self.primary_price_tier
+        return tier if tier and tier.verified_on and tier.source_record.strip() else None
 
     @property
     def starting_price_kes(self):
@@ -110,11 +129,11 @@ class Tour(OptimizedImageMixin, SEOMixin, models.Model):
 
     @property
     def shared_tier(self):
-        return self.price_tiers.filter(is_active=True, pricing_mode='PER_PERSON').order_by('amount_kes').first()
+        return min((t for t in self.current_price_tiers if t.pricing_mode == 'PER_PERSON'), key=lambda t: t.amount_kes, default=None)
 
     @property
     def private_tier(self):
-        return self.price_tiers.filter(is_active=True, pricing_mode='PER_BOAT').order_by('amount_kes').first()
+        return min((t for t in self.current_price_tiers if t.pricing_mode == 'PER_BOAT'), key=lambda t: t.amount_kes, default=None)
 
 
 class PriceTier(models.Model):
@@ -144,14 +163,30 @@ class PriceTier(models.Model):
 
     class Meta:
         ordering = ['sort_order', 'amount_kes']
+        constraints = [
+            models.CheckConstraint(condition=models.Q(amount_kes__gt=0), name="mosety_tier_positive_kes"),
+            models.CheckConstraint(condition=models.Q(max_guests__gte=models.F("min_guests"), min_guests__gte=1), name="mosety_tier_capacity"),
+        ]
         verbose_name = "Price Tier"
         verbose_name_plural = "Price Tiers"
 
-    @property
-    def amount_usd(self):
-        if self.amount_kes:
-            return round(float(self.amount_kes) / 130.0)
-        return None
+    amount_usd = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True,
+        help_text="Separately approved USD rate. Leave empty for KES-only bookings.")
+    mandatory_fees = models.TextField(blank=True, help_text="Specify whether compulsory charges are included.")
+    verified_on = models.DateField(null=True, blank=True)
+    source_record = models.CharField(max_length=255, blank=True)
+
+    def clean(self):
+        super().clean()
+        from django.core.exceptions import ValidationError
+        if self.amount_kes is not None and self.amount_kes <= 0:
+            raise ValidationError({"amount_kes":"Enter a positive rate."})
+        if self.amount_usd is not None and self.amount_usd <= 0:
+            raise ValidationError({"amount_usd":"Enter a positive rate."})
+        if self.min_guests is not None and self.max_guests is not None and not 1 <= self.min_guests <= self.max_guests:
+            raise ValidationError({"max_guests":"Capacity must be at least the positive minimum."})
+        if self.valid_from and self.valid_until and self.valid_until < self.valid_from:
+            raise ValidationError({"valid_until":"End date precedes start date."})
 
     def __str__(self):
         return f"{self.tour.name} - {self.label} (KES {self.amount_kes:,.0f} {self.get_pricing_mode_display()})"
@@ -176,3 +211,6 @@ class AddOn(models.Model):
 
     def __str__(self):
         return f"{self.name} (+KES {self.price_kes:,.0f})"
+
+
+from .listings import ActivityListing, TourPhoto  # Register related catalogue models.

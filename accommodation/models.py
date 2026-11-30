@@ -13,6 +13,8 @@ class PartnerHotel(OptimizedImageMixin, models.Model):
     website_url = models.URLField(blank=True, null=True, help_text="Link to the hotel's official website.")
     location = models.CharField(max_length=200, help_text="General location, e.g., 'North Lake Naivasha'.")
     is_active = models.BooleanField(default=True)
+    logistics_reviewed_on = models.DateField(null=True, blank=True)
+    logistics_evidence = models.TextField(blank=True, help_text="Record verified location, access, identity and any partnership evidence.")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

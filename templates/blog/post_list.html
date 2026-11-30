@@ -86,27 +86,10 @@ best times to visit and more.{% endblock %}
 
         <!-- Pagination -->
         {% if is_paginated %}
-        <nav class="mt-12 flex justify-center" aria-label="Pagination">
-            <div class="inline-flex flex-wrap items-center gap-3 bg-white rounded-2xl shadow-card p-3 border border-gray-200">
-                {% if page_obj.has_previous %}
-                <a href="?page={{ page_obj.previous_page_number }}"
-                    class="px-5 py-2.5 bg-[#062B33] text-white hover:bg-[#10B8C7] font-bold rounded-xl transition-colors no-underline text-sm flex items-center gap-2">
-                    <i class="fas fa-chevron-left text-xs"></i> Previous
-                </a>
-                {% endif %}
-
-                <span class="px-5 py-2.5 bg-[#EAF7F5] text-[#062B33] font-extrabold rounded-xl text-sm border border-[#10B8C7]/30">
-                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-                </span>
-
-                {% if page_obj.has_next %}
-                <a href="?page={{ page_obj.next_page_number }}"
-                    class="px-5 py-2.5 bg-[#062B33] text-white hover:bg-[#10B8C7] font-bold rounded-xl transition-colors no-underline text-sm flex items-center gap-2">
-                    Next <i class="fas fa-chevron-right text-xs"></i>
-                </a>
-                {% endif %}
-            </div>
-        </nav>
+<nav class="site-container section-spacing" aria-label="Article archive pages"><p>Archive pages</p>
+<div style="display:flex;flex-wrap:wrap;gap:.75rem">{% for number in paginator.page_range %}
+{% if number == page_obj.number %}<strong aria-current="page">{{ number }}</strong>{% elif number == 1 %}<a href="/blog/" aria-label="Archive page 1">1</a>{% else %}<a href="?page={{ number }}" aria-label="Archive page {{ number }}">{{ number }}</a>{% endif %}
+{% endfor %}</div></nav>
         {% endif %}
     </div>
 </section>

@@ -44,6 +44,7 @@ class ContentAppViewsTests(TestCase):
             rating=5,
             review_text="Walking among giraffes after a smooth boat ride was magical.",
             source="Google Review",
+            verified_import=True, publication_evidence="Fixture permission",
             is_active=True
         )
 

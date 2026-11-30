@@ -8,7 +8,7 @@ class ResourceGuideSitemap(Sitemap):
     priority = 0.8
 
     def items(self):
-        return GuidePage.objects.filter(is_active=True, allow_indexing=True)
+        return GuidePage.objects.filter(is_active=True, allow_indexing=True).exclude(slug__in=["pricing","faq"])
 
     def lastmod(self, obj):
         return obj.updated_at

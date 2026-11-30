@@ -1,0 +1,42 @@
+{
+  "host": "https://www.mosetyboatridesnaivasha.co.ke",
+  "robots_status": 200,
+  "sitemaps": [
+    "https://www.mosetyboatridesnaivasha.co.ke/sitemap.xml"
+  ],
+  "rules": {
+    "Googlebot": {
+      "/": true,
+      "/boat-rides/": true,
+      "/prices/": true,
+      "/questions/": true,
+      "/sitemap.xml": true,
+      "/static/css/mosety.css": true
+    },
+    "Bingbot": {
+      "/": true,
+      "/boat-rides/": true,
+      "/prices/": true,
+      "/questions/": true,
+      "/sitemap.xml": true,
+      "/static/css/mosety.css": true
+    },
+    "OAI-SearchBot": {
+      "/": true,
+      "/boat-rides/": true,
+      "/prices/": true,
+      "/questions/": true,
+      "/sitemap.xml": true,
+      "/static/css/mosety.css": true
+    },
+    "GPTBot": {
+      "/": true,
+      "/boat-rides/": true,
+      "/prices/": true,
+      "/questions/": true,
+      "/sitemap.xml": true,
+      "/static/css/mosety.css": true
+    }
+  },
+  "scope": "Public robots policy only. No authenticated crawler or WAF check."
+}

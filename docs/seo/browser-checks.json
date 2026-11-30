@@ -1,0 +1,205 @@
+[
+  {
+    "path": "/",
+    "width": 390,
+    "javascript": true,
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "lab": {
+      "lcp": 1608,
+      "cls": 0.00036248221992905675
+    },
+    "keyboard_menu_open": true,
+    "js_errors": []
+  },
+  {
+    "path": "/prices/",
+    "width": 390,
+    "javascript": true,
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "lab": {
+      "lcp": 360,
+      "cls": 0
+    },
+    "js_errors": []
+  },
+  {
+    "path": "/boat-rides/hippo-bird-safari/",
+    "width": 390,
+    "javascript": true,
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "lab": {
+      "lcp": 364,
+      "cls": 0
+    },
+    "js_errors": []
+  },
+  {
+    "path": "/questions/",
+    "width": 390,
+    "javascript": true,
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "lab": {
+      "lcp": 296,
+      "cls": 0
+    },
+    "js_errors": []
+  },
+  {
+    "path": "/book/?tour=hippo-bird-safari&adults=8",
+    "width": 390,
+    "javascript": true,
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "lab": {
+      "lcp": 196,
+      "cls": 0
+    },
+    "adults": "8",
+    "selected_tour": "Hippo & Bird Safari",
+    "js_errors": []
+  },
+  {
+    "path": "/",
+    "width": 390,
+    "javascript": false,
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "lab": {
+      "lcp": null,
+      "cls": 0
+    },
+    "keyboard_menu_open": true,
+    "js_errors": []
+  },
+  {
+    "path": "/prices/",
+    "width": 390,
+    "javascript": false,
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "lab": {
+      "lcp": null,
+      "cls": 0
+    },
+    "js_errors": []
+  },
+  {
+    "path": "/boat-rides/hippo-bird-safari/",
+    "width": 390,
+    "javascript": false,
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "lab": {
+      "lcp": null,
+      "cls": 0
+    },
+    "js_errors": []
+  },
+  {
+    "path": "/questions/",
+    "width": 390,
+    "javascript": false,
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "lab": {
+      "lcp": null,
+      "cls": 0
+    },
+    "js_errors": []
+  },
+  {
+    "path": "/book/?tour=hippo-bird-safari&adults=8",
+    "width": 390,
+    "javascript": false,
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "lab": {
+      "lcp": null,
+      "cls": 0
+    },
+    "adults": "8",
+    "selected_tour": "Hippo & Bird Safari",
+    "js_errors": []
+  },
+  {
+    "path": "/",
+    "width": 1440,
+    "javascript": true,
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "lab": {
+      "lcp": 500,
+      "cls": 0.0029139512789534694
+    },
+    "js_errors": []
+  },
+  {
+    "path": "/prices/",
+    "width": 1440,
+    "javascript": true,
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "lab": {
+      "lcp": 160,
+      "cls": 0
+    },
+    "js_errors": []
+  },
+  {
+    "path": "/boat-rides/hippo-bird-safari/",
+    "width": 1440,
+    "javascript": true,
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "lab": {
+      "lcp": null,
+      "cls": 0
+    },
+    "js_errors": []
+  },
+  {
+    "path": "/questions/",
+    "width": 1440,
+    "javascript": true,
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "lab": {
+      "lcp": 132,
+      "cls": 0
+    },
+    "js_errors": []
+  },
+  {
+    "path": "/book/?tour=hippo-bird-safari&adults=8",
+    "width": 1440,
+    "javascript": true,
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "lab": {
+      "lcp": 96,
+      "cls": 0
+    },
+    "adults": "8",
+    "selected_tour": "Hippo & Bird Safari",
+    "js_errors": []
+  }
+]

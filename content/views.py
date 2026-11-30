@@ -78,7 +78,7 @@ class ReviewsListView(ListView):
     context_object_name = 'reviews'
 
     def get_queryset(self):
-        return Testimonial.objects.filter(is_active=True).order_by('-review_date', '-id')
+        return Testimonial.objects.filter(is_active=True, verified_import=True).exclude(publication_evidence='').exclude(permission_status='').order_by('-review_date', '-id')
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -143,14 +143,19 @@ class FAQHubView(TemplateView):
                 categories[cat] = []
             categories[cat].append(faq)
 
-        faq_pairs = [(faq.question, faq.answer) for faq in all_faqs]
+        from .visitor_answers import planning_answers
+        decisions = planning_answers(site, Tour.objects.filter(is_active=True, slug="hippo-bird-safari").first())
+        questions = {q.casefold() for q, _, _ in decisions}
+        all_faqs = [f for f in all_faqs if f.question.casefold() not in questions]
+        context["planning_answers"] = decisions
+        faq_pairs = [(q,a) for q,a,_ in decisions] + [(faq.question, faq.answer) for faq in all_faqs]
         faq_schema = build_faq_schema(faq_pairs) if faq_pairs else ""
 
         context.update({
             'site': site,
             'categories': categories,
             'all_faqs': all_faqs,
-            'faq_schema': json.dumps(faq_schema) if faq_schema else "",
+            'faq_schema': render_json_ld(faq_schema) if faq_schema else "",
             'meta_title': f"Lake Naivasha Boat Rides FAQ — Questions Answered — {site.business_name}",
             'meta_description': (
                 "Answers to common questions about Lake Naivasha boat rides: Prices, hippo safety distances, "
@@ -372,6 +377,8 @@ class JournalDetailView(DetailView):
         context = super().get_context_data(**kwargs)
         site = SiteSettings.get_solo()
         article = self.object
+        context["meta_title"] = article.seo_title or article.title
+        context["meta_description"] = article.meta_description or article.excerpt
         from seo.utils import clean_canonical_url
         context['canonical_url'] = clean_canonical_url(self.request, article.canonical_override or None)
         breadcrumbs = [
@@ -385,4 +392,9 @@ class JournalDetailView(DetailView):
             'article_schema': render_json_ld(build_article_schema(article, site)),
             'breadcrumb_schema': render_json_ld(build_breadcrumb_schema(breadcrumbs, site)),
         })
+        curated = article.editorial_related.filter(is_active=True, noindex=False)
+        if curated.exists():
+            context["related_articles"] = curated.exclude(pk=article.pk)[:5]
+        context["published_tours"] = article.related_tours.filter(is_active=True, noindex=False)
+        context["sources"] = [url.strip() for url in article.source_notes.splitlines() if url.strip().startswith("https://")]
         return context

@@ -32,8 +32,8 @@
       <div style="font-size: 0.875rem; color: var(--lake-sage); display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center;">
         <span>Updated {{ article.last_verified_at|date:"d F Y" }}</span>
         <span>&bull;</span>
-        <span>By {{ article.author_name }}</span>
-        {% if article.reviewer_name %}
+        <span>By {{ article.author_name }}</span>{% if article.author_bio %}<span>{{ article.author_bio }}</span>{% endif %}
+        {% if article.reviewer_name and article.reviewed_on %}
         <span>&bull;</span>
         <span>Reviewed by {{ article.reviewer_name }}</span>
         {% endif %}
@@ -70,11 +70,11 @@
     </div>
 
     <!-- Relevant Tours CTA if linked -->
-    {% if article.related_tours.all %}
+    {% if published_tours %}
     <div style="background: var(--papyrus-light); border-radius: var(--radius-card); padding: 2rem; margin-bottom: 2.75rem; border: 1px solid var(--border-papyrus);">
       <h3 style="font-size: 1.35rem; margin-bottom: 1rem; color: var(--ink-forest);">Bookable Boat Rides Mentioned in This Guide</h3>
       <div style="display: flex; flex-direction: column; gap: 1rem;">
-        {% for tour in article.related_tours.all %}
+        {% for tour in published_tours %}
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; background: #ffffff; padding: 1.25rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
           <div>
             <strong style="color: var(--ink-forest); font-size: 1.05rem; display: block;">
@@ -92,7 +92,9 @@
     </div>
     {% endif %}
 
-    <!-- Topic-Matched Related Articles (Cluster Internal Linking) -->
+    {% if sources %}<section class="site-container"><h2>Sources and review</h2>{% for source in sources %}<p><a href="{{ source }}" rel="external">{{ source }}</a></p>{% endfor %}{% if article.reviewed_on %}<p>Reviewed {{ article.reviewed_on }}</p>{% endif %}</section>{% endif %}
+<nav class="site-container" aria-label="Plan a lake visit"><a href="/naivasha-guide/">Lake Naivasha visitor guide</a> · <a href="/boat-rides/">Compare boat rides</a> · <a href="/contact/">Suggest a correction</a></nav>
+<!-- Topic-Matched Related Articles (Cluster Internal Linking) -->
     {% if related_articles %}
     <div style="margin-bottom: 3rem;">
       <p class="eyebrow eyebrow-gold" style="margin-bottom: 0.35rem;">Continue Reading</p>

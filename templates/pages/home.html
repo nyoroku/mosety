@@ -2,23 +2,23 @@
 {% load static humanize %}
 {% block meta_title %}Lake Naivasha Boat Rides, Prices & Crescent Island | Mosety{% endblock %}
 {% block meta_description %}Discover Lake Naivasha with Mosety. Compare hippo and bird safaris, Crescent Island trips and sunset cruises. View boat prices and request your preferred date.{% endblock %}
-{% block extra_css %}<link rel="preload" as="image" href="{% static 'images/gallery/mosety-boat-safari-hero.jpeg' %}" fetchpriority="high">{% endblock %}
+{% block extra_css %}<link rel="preload" as="image" imagesrcset="{% static 'images/gallery/mosety-boat-safari-640.webp' %} 640w, {% static 'images/gallery/mosety-boat-safari-1200.webp' %} 1200w" imagesizes="100vw" fetchpriority="high">{% endblock %}
 {% block extra_schema %}{% if faq_schema %}<script type="application/ld+json">{{ faq_schema|safe }}</script>{% endif %}{% endblock %}
 {% block content %}
 <div class="lake-home">
   <section class="lake-hero" aria-labelledby="lake-title">
-    <img class="lake-hero-photo" src="{% static 'images/gallery/mosety-boat-safari-hero.jpeg' %}" width="1600" height="1067" alt="A Mosety boat safari on Lake Naivasha" fetchpriority="high">
+    <img class="lake-hero-photo" src="{% static 'images/gallery/mosety-boat-safari-1200.webp' %}" srcset="{% static 'images/gallery/mosety-boat-safari-640.webp' %} 640w, {% static 'images/gallery/mosety-boat-safari-1200.webp' %} 1200w" sizes="100vw" width="1200" height="1600" alt="A Mosety boat safari on Lake Naivasha" fetchpriority="high">
     <div class="lake-hero-shade"></div>
     <div class="site-container lake-hero-content">
       <p class="lake-kicker">Karagita · Lake Naivasha · Kenya</p>
       <h1 id="lake-title">Boat Rides on Lake Naivasha<br><em>A little closer to wild.</em></h1>
-      <p class="lake-hero-intro">Hippos in the shallows. Fish eagles overhead. A lake day at your own pace, with Mosety’s local captains.</p>
+      <p class="lake-hero-intro">Explore Lake Naivasha by boat with a local captain. Look for hippos and fish eagles, take a private cruise or plan a crossing to Crescent Island.</p>
       <div class="lake-actions"><a class="btn btn-primary" href="#experiences">Find your lake experience</a><a class="lake-text-link light-link" href="/prices/">Explore boat ride prices</a></div>
       <div class="lake-hero-caption"><span>See Naivasha from the water.</span><a href="/contact/">Departing from Karagita Pier</a></div>
     </div>
   </section>
   <section class="lake-booking-band" aria-labelledby="plan-ride-title">
-    <div class="site-container"><form action="/book/" method="get" class="lake-booking-form">
+    <div class="site-container">{% if default_tour %}<p>{% if default_tour.operating_reviewed_on and default_tour.operating_evidence %}<strong>{{ default_tour.name }}</strong> takes {{ default_tour.duration_display }} and departs from {{ default_tour.departure_location }}. {% endif %}{% if default_tour.approved_starting_rate %}The listed rate starts at KES {{ default_tour.approved_starting_rate.amount_kes|floatformat:0|intcomma }} {{ default_tour.pricing_mode_display|lower }}. {% else %}Compare private boat and shared-seat options and confirm the full quote for your date. {% endif %}<a href="{{ default_tour.get_absolute_url }}">Check inclusions and request this ride</a>.</p>{% endif %}<form action="/book/" method="get" class="lake-booking-form">
       <div class="lake-booking-intro"><p class="lake-kicker">Make it your lake day</p><h2 id="plan-ride-title">Let’s get you on the water.</h2></div>
       <div class="lake-field"><label for="ride-choice">Your experience</label><select id="ride-choice" name="tour"><option value="">Help me choose</option>{% for tour in all_tours %}<option value="{{ tour.slug }}">{{ tour.short_name|default:tour.name }}</option>{% endfor %}</select></div>
       <div class="lake-field"><label for="ride-date">Preferred date</label><input id="ride-date" name="trip_date" type="date" min="{% now 'Y-m-d' %}" required></div>
@@ -61,6 +61,6 @@
     <div class="lake-journal-grid">{% for article in journal_articles|slice:':3' %}<article><p class="lake-card-label">{{ article.get_content_type_display }}</p><h3><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h3><p>{{ article.excerpt|truncatechars:160 }}</p><a href="{{ article.get_absolute_url }}" class="lake-text-link">Read guide<span class="sr-only">: {{ article.title }}</span></a></article>{% endfor %}</div>
   </div></section>
   <section class="lake-section" aria-labelledby="answers-title"><div class="site-container lake-answer-grid"><div><p class="lake-kicker">Before you set off</p><h2 id="answers-title">Good questions.<br>Clear answers.</h2><p class="lake-lead">The details that make your trip easier.</p><a class="lake-text-link" href="/questions/">Browse all questions</a></div><div class="lake-faqs">{% for faq in faqs %}<details><summary>{{ faq.question }}</summary><p>{{ faq.answer|linebreaksbr }}</p></details>{% endfor %}</div></div></section>
-  <section class="lake-closing"><div class="site-container"><p class="lake-kicker">Your next good day</p><h2>The lake is calling.<br>Make a little time for it.</h2><p>Tell us your date, your group size and what you’d love to see.</p><div class="lake-actions"><a href="/book/" class="btn btn-primary">Plan a boat ride</a><a href="{{ whatsapp_book_url }}" class="lake-text-link light-link" target="_blank" rel="noopener">Talk to Mosety on WhatsApp</a></div><div class="lake-closing-links"><a href="/captains/">Meet your captains</a><a href="/contact/">Directions &amp; contact</a><a href="/reviews/">Guest stories</a></div></div></section>
+  <section class="lake-closing"><div class="site-container"><p class="lake-kicker">Your next good day</p><h2>The lake is calling.<br>Make a little time for it.</h2><p>Tell us your date, your group size and what you’d love to see.</p><div class="lake-actions"><a href="/book/" class="btn btn-primary">Plan a boat ride</a><a href="{{ whatsapp_book_url }}" class="lake-text-link light-link" target="_blank" rel="noopener">Talk to Mosety on WhatsApp</a></div><div class="lake-closing-links"><a href="/accommodation/">Getting to the boat from your hotel</a><a href="/captains/">Meet your captains</a><a href="/contact/">Directions &amp; contact</a><a href="/reviews/">Guest stories</a></div></div></section>
 </div>
 {% endblock %}

@@ -1,0 +1,27 @@
+[
+  {
+    "javascript": true,
+    "htmx": true,
+    "status": 200,
+    "saved_party": 8,
+    "boat_estimate": 7000,
+    "attribution": "activities",
+    "events": [
+      "google_activity_visit",
+      "booking_started",
+      "booking_submitted"
+    ],
+    "whatsapp_link": true,
+    "invalid_estimate_replaces_stale_price": true
+  },
+  {
+    "javascript": false,
+    "htmx": false,
+    "status": 200,
+    "saved_party": 8,
+    "boat_estimate": 7000,
+    "attribution": "activities",
+    "events": [],
+    "whatsapp_link": true
+  }
+]

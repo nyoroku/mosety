@@ -1,0 +1,1 @@
+<section aria-labelledby="decisions"><h2 id="decisions">Before you book</h2>{% for question, answer, link in planning_answers %}<details class="card"><summary>{{ question }}</summary><p>{{ answer }}</p><a href="{{ link }}">Details for this question</a></details>{% endfor %}</section>

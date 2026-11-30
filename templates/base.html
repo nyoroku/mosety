@@ -1,4 +1,4 @@
-{% load static %}
+{% load static search_meta %}
 <!doctype html>
 <html lang="en-KE">
 <head>
@@ -15,16 +15,17 @@
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
   <meta property="og:site_name" content="{{ site.business_name }}">
   <meta property="og:locale" content="en_KE">
-  <meta property="og:title" content="{% block og_title %}{{ site.business_name }} — {{ site.tagline }}{% endblock %}">
-  <meta property="og:description" content="{% block og_description %}Local lake experiences, clearly priced and expertly guided on Lake Naivasha, Kenya.{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{% firstof tour.og_title article.og_title meta_title site.business_name %}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{% firstof tour.og_description article.og_description meta_description site.tagline %}{% endblock %}">
   <meta property="og:url" content="{{ canonical_url }}">
-  {% if site.default_social_image %}
-  <meta property="og:image" content="{{ site.base_url }}{{ site.default_social_image.url }}">
-  <meta name="twitter:image" content="{{ site.base_url }}{{ site.default_social_image.url }}">
+  {% social_image site tour article as share_image %}
+  {% if share_image %}
+  <meta property="og:image" content="{{ share_image }}">
+  <meta name="twitter:image" content="{{ share_image }}">
   {% endif %}
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{% block twitter_title %}{{ site.business_name }}{% endblock %}">
-  <meta name="twitter:description" content="{% block twitter_description %}Local lake experiences, clearly priced and expertly guided on Lake Naivasha.{% endblock %}">
+  <meta name="twitter:title" content="{% block twitter_title %}{% firstof tour.og_title article.og_title meta_title site.business_name %}{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}{% firstof tour.og_description article.og_description meta_description site.tagline %}{% endblock %}">
 
   <!-- Webmaster Verification -->
   {% if analytics.gsc_code %}<meta name="google-site-verification" content="{{ analytics.gsc_code }}">{% endif %}
@@ -40,28 +41,24 @@
   <link rel="icon" type="image/png" href="{{ site.favicon.url }}">
   {% endif %}
 
-  <!-- Google Fonts: Fraunces + Manrope -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <!-- Mosety Rift Gold Stylesheet -->
   <link rel="stylesheet" href="{% static 'css/mosety.css' %}?v=2">
   <link rel="stylesheet" href="{% static 'css/lake-editorial.css' %}?v=1">
   {% block extra_css %}{% endblock %}
 
   <!-- HTMX & Alpine.js -->
-  <script src="https://unpkg.com/htmx.org@2.0.4" integrity="sha384-HGfztofotfshcF7+8n44JQL2oJmowVChPTg48S+jvZoztPfvwD79OC/LTtG6dMp+" crossorigin="anonymous"></script>
+  <script defer src="{% static 'js/vendor/htmx.org-2.0.4.min.js' %}" integrity="sha384-HGfztofotfshcF7+8n44JQL2oJmowVChPTg48S+jvZoztPfvwD79OC/LTtG6dMp+" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
 
   <!-- Google Analytics 4 -->
   {% if analytics.ga4_id %}
+  <script defer src="{% static 'js/visitor-events.js' %}"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ analytics.ga4_id }}"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', '{{ analytics.ga4_id }}', { 'anonymize_ip': true });
+    gtag('config', '{{ analytics.ga4_id }}', { 'anonymize_ip': true, 'page_location': location.origin + location.pathname, 'page_referrer': '', 'allow_google_signals': false });
   </script>
   {% endif %}
 
@@ -69,6 +66,8 @@
   {% if local_business_schema %}
   <script type="application/ld+json">{{ local_business_schema|safe }}</script>
   {% endif %}
+  <script type="application/ld+json">{{ site_schema }}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"{{ canonical_url|escapejs }}#webpage","url":"{{ canonical_url|escapejs }}","isPartOf":{"@id":"{{ site.base_url|escapejs }}/#website"}}</script>
   {% block extra_schema %}{% endblock %}
 </head>
 <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
@@ -101,7 +100,7 @@
   {% include 'includes/footer.html' %}
 
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="https://unpkg.com/lucide@latest"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       if (window.lucide) {
@@ -121,6 +120,7 @@
       }
     }
   </script>
+  <script defer src="{% static 'js/tour-gallery.js' %}"></script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>

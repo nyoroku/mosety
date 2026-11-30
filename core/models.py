@@ -22,12 +22,19 @@ class SiteSettings(models.Model):
     
     google_business_url = models.URLField(blank=True, default="")
     directions_url = models.URLField(blank=True, default="https://maps.google.com/?q=-0.763400,36.425800")
-    base_url = models.URLField(default="https://mosety.co.ke")
+    base_url = models.URLField(default="https://www.mosetyboatridesnaivasha.co.ke")
     
     default_currency = models.CharField(max_length=5, default="KES")
     booking_notice = models.TextField(blank=True, default="Advance booking recommended for morning wildlife tours and weekend sunset cruises.")
     price_verified_at = models.DateField(default=timezone.now)
     
+    approved_departures = models.TextField(blank=True)
+    payment_policy = models.TextField(blank=True)
+    cancellation_policy = models.TextField(blank=True)
+    safety_facts = models.TextField(blank=True)
+    fact_evidence = models.TextField(blank=True, help_text="Operator approval, evidence and scope")
+    facts_reviewed_on = models.DateField(null=True, blank=True)
+
     # Media branding
     logo = models.ImageField(upload_to="branding/", blank=True, null=True)
     favicon = models.ImageField(upload_to="branding/", blank=True, null=True)

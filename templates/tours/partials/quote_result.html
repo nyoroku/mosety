@@ -3,7 +3,7 @@
   
   <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-subtle);">
     <div>
-      <span class="eyebrow eyebrow-gold" style="margin-bottom: 0.25rem;">Estimated Total</span>
+      <span class="eyebrow eyebrow-gold" style="margin-bottom: 0.25rem;">Estimated boat cost</span>
       <div style="font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 700; color: var(--ink-forest); line-height: 1;">
         KES {{ total_kes|floatformat:0|intcomma }}
       </div>
@@ -32,16 +32,16 @@
       </li>
       <li style="display: flex; align-items: center; gap: 0.5rem;">
         <i data-lucide="check" style="width: 15px; height: 15px; color: var(--rift-gold);"></i>
-        <span>Certified, fitted life jackets for all {{ party_size }} guest{{ party_size|pluralize }}</span>
+        <span>Confirm equipment for all {{ party_size }} guest{{ party_size|pluralize }} before booking</span>
       </li>
       <li style="display: flex; align-items: center; gap: 0.5rem;">
         <i data-lucide="check" style="width: 15px; height: 15px; color: var(--rift-gold);"></i>
-        <span>Vessel fuel and guided navigation along hippo bays</span>
+        <span>{{ tier.mandatory_fees|default:"Confirm inclusions and any compulsory charges in the written quote." }}</span>
       </li>
       {% if 'crescent' in tour.slug %}
       <li style="display: flex; align-items: center; gap: 0.5rem; color: #8C5311;">
         <i data-lucide="alert-circle" style="width: 15px; height: 15px; color: var(--rift-gold);"></i>
-        <span>Note: Crescent Island gate entry is paid separately at sanctuary landing (Citizens KES 800 / Residents KES 1,100 / Non-residents $33 USD).</span>
+        <span>Note: Crescent Island admission is paid separately. <a href="https://www.crescentisland.co/entry-fees">Check the sanctuary tariff</a>.</span>
       </li>
       {% endif %}
     </ul>
@@ -55,8 +55,8 @@
     </a>
     
     <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--lake-sage);">
-      <span>Direct dock pricing • No middleman fees</span>
-      <span>Verified {{ site.price_verified_at|date:"M Y" }}</span>
+      <span>{{ tier.get_pricing_mode_display }}</span>
+      <span>{% if tier.verified_on %}Rate reviewed {{ tier.verified_on|date:"j M Y" }}{% endif %}</span>
     </div>
   </div>
 

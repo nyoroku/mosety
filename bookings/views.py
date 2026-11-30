@@ -142,75 +142,8 @@ class CreateBookingView(CreateView):
     form_class = BookingForm
     template_name = 'bookings/partials/booking_form.html'
 
-    def get_form_kwargs(self):
-        kwargs = super().get_form_kwargs()
-        kwargs['tour'] = get_object_or_404(Tour, slug=self.kwargs['slug'], is_active=True)
-        return kwargs
-
-
     def get_initial(self):
         initial = super().get_initial()
-        from .utils import get_client_ip, is_resident_ip
-        ip = get_client_ip(self.request)
-        is_resident = is_resident_ip(ip)
-        
-        # Priority: POST > GET > GeoIP
-        visitor_type = self.request.POST.get('visitor_type') or \
-                       self.request.GET.get('visitor_type') or \
-                       ('RESIDENT' if is_resident else 'INTERNATIONAL')
-        
-        initial['visitor_type'] = visitor_type
-        initial['currency'] = 'KES' if visitor_type == 'RESIDENT' else 'USD'
-        initial['referral_code'] = self.request.POST.get('referral_code') or self.request.GET.get('ref')
-        return initial
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        tour = get_object_or_404(Tour, slug=self.kwargs['slug'], is_active=True)
-        
-        # Determine visitor type from form initial or POST
-        visitor_type = self.request.POST.get('visitor_type') or self.request.GET.get('visitor_type', 'RESIDENT')
-        if visitor_type == 'INTERNATIONAL':
-            price = tour.price_international
-            currency_symbol = "$"
-            currency_code = "USD"
-        else:
-            price = tour.price_resident
-            currency_symbol = "KES"
-            currency_code = "KES"
-
-        context.update({
-            'tour': tour,
-            'display_price': price,
-            'currency_symbol': currency_symbol,
-            'currency_code': currency_code,
-        })
-        return context
-
-    def form_valid(self, form):
-        tour = get_object_or_404(
-            Tour,
-            slug=self.kwargs['slug'],
-            is_active=True
-        )
-
-        form.instance.tour = tour
-
-
-class CreateBookingView(CreateView):
-    model = Booking
-    form_class = BookingForm
-    template_name = 'bookings/partials/booking_form.html'
-
-    def get_form_kwargs(self):
-        kwargs = super().get_form_kwargs()
-        kwargs['tour'] = get_object_or_404(Tour, slug=self.kwargs['slug'], is_active=True)
-        return kwargs
-
-
-    def get_initial(self):
-        initial = super().get_initial()
-        from .utils import get_client_ip, is_resident_ip
         ip = get_client_ip(self.request)
         is_resident = is_resident_ip(ip)
         
@@ -268,6 +201,7 @@ class CreateBookingView(CreateView):
         )
 
         if self.request.headers.get('HX-Request'):
+            self.object = form.save()
             return render(self.request, 'bookings/partials/booking_success_msg.html', {
                 'tour': tour,
                 'total_price': form.instance.total_price,
@@ -321,6 +255,9 @@ class BookLeadView(View):
                 initial['adults'] = adults
         except ValueError:
             pass
+        if request.GET.get("request") == "hotel":
+            property_name = request.GET.get("property", "")[:120].strip()
+            initial["notes"] = "Please confirm pickup options" + (f" from {property_name}." if property_name else " from my accommodation.")
         form = BookingLeadForm(initial=initial)
         site = SiteSettings.get_solo()
         return render(request, 'bookings/book.html', {
@@ -351,7 +288,7 @@ class BookLeadView(View):
             if lead.tour:
                 from tours.pricing import estimate_boat_price
                 try:
-                    lead.estimated_total = estimate_boat_price(lead.tour, lead.party_size, lead.booking_type)['total_kes']
+                    lead.estimated_total = estimate_boat_price(lead.tour, lead.adults + lead.children, lead.booking_type, lead.trip_date)['total_kes']
                 except ValueError:
                     # Keep the inquiry, but leave the amount unset for a team quote.
                     lead.estimated_total = None
@@ -368,4 +305,5 @@ class BookLeadView(View):
                 return render(request, 'bookings/partials/booking_success.html', context)
             return render(request, 'bookings/booking_success.html', context)
 
-        return render(request, 'bookings/book.html', {'form': form, 'site': site})
+        template = 'bookings/partials/enquiry_form.html' if request.headers.get('HX-Request') == 'true' else 'bookings/book.html'
+        return render(request, template, {'form': form, 'site': site})

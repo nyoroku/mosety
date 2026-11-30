@@ -1,3 +1,7 @@
+from django.views.decorators.http import require_POST
+from django.db import transaction
+from django.contrib.admin.views.decorators import staff_member_required
+from django.utils.decorators import method_decorator
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.generic import CreateView, TemplateView
 from django.urls import reverse
@@ -47,6 +51,7 @@ class LoyaltySuccessView(TemplateView):
 from django.http import JsonResponse
 from decimal import Decimal
 
+@staff_member_required
 def manual_signup(request):
     if request.method == 'POST':
         name = request.POST.get('name')
@@ -65,8 +70,11 @@ def manual_signup(request):
         return JsonResponse({'status': 'error', 'message': 'Email already registered.'})
     return JsonResponse({'status': 'error', 'message': 'Invalid request.'})
 
+@staff_member_required
+@require_POST
+@transaction.atomic
 def redeem_points(request, wallet_id):
-    wallet = get_object_or_404(CrewWallet, id=wallet_id)
+    wallet = get_object_or_404(CrewWallet.objects.select_for_update(), id=wallet_id)
     points = wallet.available_points
     if points > 0:
         cash_value = Decimal(points) * Decimal('0.5') # 1 point = 0.5 KES

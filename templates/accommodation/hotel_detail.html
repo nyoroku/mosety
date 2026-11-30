@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block meta_title %}{{ hotel.name }} | Partner Hotels | Mosety Boat Rides{% endblock %}
+{% block meta_title %}{{ hotel.name }} | Lake Naivasha Accommodation | Mosety Boat Rides{% endblock %}
 {% block meta_description %}{{ hotel.description|safe|striptags|truncatewords:30 }}{% endblock %}
 
 {% block content %}
@@ -28,7 +28,7 @@
                         {{ hotel.location }}
                     </span>
                     {% if hotel.website_url %}
-                    <a href="{{ hotel.website_url }}" target="_blank"
+                    <a href="{{ hotel.website_url }}" rel="noopener" target="_blank"
                         class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm hover:bg-white/20 transition-all">
                         <i class="fas fa-external-link-alt text-accent-gold"></i>
                         Official Website
@@ -112,18 +112,18 @@
                     <div class="bg-slate-50 rounded-[2rem] p-8 border border-slate-100">
                         <h3 class="text-2xl font-bold text-primary mb-4">Stay Near the Lake</h3>
                         <p class="text-slate-600 mb-8">
-                            {{ hotel.name }} is a trusted accommodation partner of <strong>Mosety Boat Rides</strong>.
-                            Stay here for easy access to our boat launch points and exclusive integrated tour packages.
+                            Staying at {{ hotel.name }}? Ask reception where a vehicle can collect you.
+                            Confirm the return journey and meeting point with Mosety before booking.
                         </p>
-                        <a href="https://wa.me/254114182706?text=Hi!%20I'm%20interested%20in%20staying%20at%20{{ hotel.name|urlencode }}%20(Mosety%20Boat%20Rides%20Partner)%20and%20booking%20a%20boat%20tour."
-                            target="_blank"
+                        <a data-hotel-enquiry href="/book/?request=hotel&amp;property={{ hotel.name|urlencode }}"
+                            rel="noopener" target="_blank"
                             class="flex items-center justify-center gap-3 w-full py-4 bg-green-500 text-white font-bold rounded-2xl hover:bg-green-600 transition-all shadow-lg shadow-green-200">
                             <i class="fab fa-whatsapp text-2xl"></i>
                             Inquire via WhatsApp
                         </a>
                         <div class="mt-6 flex items-center justify-center gap-4 grayscale opacity-50">
                             <i class="fas fa-handshake"></i>
-                            <span class="text-xs font-bold uppercase tracking-widest">Trusted Partner</span>
+                            <span class="text-xs font-bold uppercase tracking-widest">Accommodation planning</span>
                         </div>
                     </div>
 

@@ -1,0 +1,58 @@
+{
+  "django_6_tests": {
+    "command": "python manage.py test --verbosity 1",
+    "django": "6.0.1",
+    "python": "3.12.3",
+    "exit_code": 0,
+    "result": "Found 76 test(s).\nSystem check identified no issues (0 silenced).\nCreating test database for alias 'default'...\n\n............................................................................\n----------------------------------------------------------------------\nRan 76 tests in 15.971s\n\nOK\nDestroying test database for alias 'default'..."
+  },
+  "django_5_2_tests": {
+    "command": "python manage.py test --verbosity 1",
+    "django": "5.2.17",
+    "python": "3.12.3",
+    "exit_code": 0,
+    "result": "Found 76 test(s).\nSystem check identified no issues (0 silenced).\nCreating test database for alias 'default'...\n\n............................................................................\n----------------------------------------------------------------------\nRan 76 tests in 16.121s\n\nOK\nDestroying test database for alias 'default'..."
+  },
+  "migration_drift": {
+    "command": "python manage.py makemigrations --check --dry-run",
+    "django": "6.0.1",
+    "python": "3.12.3",
+    "exit_code": 0,
+    "result": "No changes detected"
+  },
+  "system_check": {
+    "command": "python manage.py check",
+    "django": "6.0.1",
+    "python": "3.12.3",
+    "exit_code": 0,
+    "result": "System check identified no issues (0 silenced)."
+  },
+  "sitemap": {
+    "command": "python manage.py validate_sitemaps",
+    "django": "6.0.1",
+    "python": "3.12.3",
+    "exit_code": 0,
+    "result": "{\n  \"groups\": 7,\n  \"urls\": 328,\n  \"errors\": []\n}"
+  },
+  "link_graph": {
+    "command": "python manage.py check_internal_links docs/seo/staging-inventory.csv",
+    "django": "6.0.1",
+    "python": "3.12.3",
+    "exit_code": 0,
+    "result": "{\n  \"broken_links\": [],\n  \"unreachable_sitemap_pages\": [],\n  \"request_errors\": []\n}"
+  },
+  "health": {
+    "command": "python manage.py seo_audit docs/seo/staging-inventory.csv --strict",
+    "django": "6.0.1",
+    "python": "3.12.3",
+    "exit_code": 0,
+    "result": "{\n  \"metrics\": {\n    \"inventory_rows\": 404,\n    \"in_sitemap\": 328,\n    \"missing_title\": 0,\n    \"duplicate_title\": 0,\n    \"missing_description\": 0,\n    \"duplicate_description\": 0,\n    \"sitemap_errors\": 0,\n    \"broken_links\": 0,\n    \"unreachable_sitemap_pages\": 0,\n    \"missing_alt\": 0,\n    \"invalid_json_ld\": 0,\n    \"missing_schema\": 0,\n    \"request_errors\": 0,\n    \"missing_required_schema\": 0,\n    \"rates_needing_approval\": 11,\n    \"expired_active_tiers\": 0,\n    \"articles_due_for_review\": 0,\n    \"activities_ready\": 0,\n    \"field_vitals\": \"unavailable\",\n    \"gsc\": \"unavailable\"\n  },\n  \"findings\": {\n    \"missing_title\": [],\n    \"duplicate_title\": {},\n    \"missing_description\": [],\n    \"duplicate_description\": {},\n    \"sitemap_errors\": [],\n    \"broken_links\": [],\n    \"unreachable_sitemap_pages\": [],\n    \"missing_alt\": [],\n    \"invalid_json_ld\": [],\n    \"missing_schema\": [],\n    \"request_errors\": [],\n    \"missing_required_schema\": []\n  }\n}"
+  },
+  "export": {
+    "command": "python manage.py export_google_activities --format json",
+    "django": "6.0.1",
+    "python": "3.12.3",
+    "exit_code": 0,
+    "result": "[]"
+  }
+}

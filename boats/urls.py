@@ -4,37 +4,8 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from django.views.generic import RedirectView
-from django.contrib.sitemaps.views import sitemap
-from seo.sitemaps import StaticViewSitemap, BlogSitemap, LocalPageSitemap, FAQSitemap, TourSitemap, GuideArticleSitemap
-from resources.sitemaps import ResourceGuideSitemap, ResourceStaticSitemap
-sitemaps = {
-    'static': StaticViewSitemap,
-    'blog': BlogSitemap,
-    'local': LocalPageSitemap,
-    'tours': TourSitemap,
-    'journal': GuideArticleSitemap,
-    'resources': ResourceGuideSitemap,
-    'resources_static': ResourceStaticSitemap,
-}
-
+from seo.site_maps import sitemap_view
 from bookings.views import BookLeadView
-
-def sitemap_clean_view(request, *args, **kwargs):
-    from types import SimpleNamespace
-    from urllib.parse import urlsplit
-    from django.http import HttpResponse
-    from django.template.loader import render_to_string
-    from core.models import SiteSettings
-    domain = urlsplit(SiteSettings.get_solo().base_url).netloc
-    public_site = SimpleNamespace(domain=domain, name=domain)
-    urls, seen = [], set()
-    for cls in kwargs['sitemaps'].values():
-        instance = cls() if isinstance(cls, type) else cls
-        for entry in instance.get_urls(site=public_site, protocol='https'):
-            if entry['location'] not in seen:
-                seen.add(entry['location'])
-                urls.append(entry)
-    return HttpResponse(render_to_string('sitemap.xml', {'urlset': urls}), content_type='application/xml')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -57,7 +28,9 @@ urlpatterns = [
     path('crew/', include('reputation.urls')),
     path('resources/', include('resources.urls')),
     path('', include('seo.urls')),
-    path('sitemap.xml', sitemap_clean_view, {'sitemaps': sitemaps}, name='sitemap'),
+    path('sitemap.xml', sitemap_view, name='sitemap'),
+    path('sitemaps/index.xml', sitemap_view, {'index': True}, name='sitemap_index'),
+    path('sitemaps/<slug:group>.xml', sitemap_view, name='group_sitemap'),
 ]
 
 if settings.DEBUG:

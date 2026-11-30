@@ -34,3 +34,8 @@
 @media(min-width:1001px){.lake-experience-card:last-child:nth-child(3n+1){grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr;gap:2.5rem;align-items:center}.lake-experience-card:last-child:nth-child(3n+1) .lake-card-body{padding-block:1rem}.lake-experience-card:last-child:nth-child(3n+1) .lake-card-bottom{margin-top:1.5rem}}
 
 .lake-tour-planner{display:grid;gap:1rem;margin-bottom:1.5rem}.lake-tour-planner .lake-section-note{margin-top:0}.lake-inclusions-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2.5rem}.lake-tour-columns{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:3.5rem;align-items:start}@media(max-width:1000px){.lake-tour-columns{grid-template-columns:1fr}}@media(max-width:600px){.lake-inclusions-grid{grid-template-columns:1fr}}
+
+.tour-gallery-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+.tour-gallery figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
+.tour-gallery figure img { max-width: 100%; height: auto; display: block; }
+.tour-gallery nav { display: flex; gap: 1rem; padding: .75rem 0; }

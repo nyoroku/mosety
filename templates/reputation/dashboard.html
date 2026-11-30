@@ -385,7 +385,7 @@
 
     async function redeemPoints(walletId, name) {
         if (!confirm(`Exchanging points for cash for ${name}. This will reset their available balance to zero. Proceed?`)) return;
-        const res = await fetch(`/loyalty/api/redeem/${walletId}/`);
+        const res = await fetch(`/loyalty/api/redeem/${walletId}/`, {method: 'POST', headers: {'X-CSRFToken': '{{ csrf_token|escapejs }}'}});
         const data = await res.json();
         if (data.status === 'success') {
             alert(`Success! KES ${data.cash} has been logged as redeemed.`);

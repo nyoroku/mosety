@@ -2,6 +2,7 @@
 {% block meta_title %}Lake Naivasha Boat Ride Prices & Calculator | Mosety{% endblock %}
 {% block meta_description %}Compare Mosety boat ride prices on Lake Naivasha. See per-boat and per-person rates, trip durations and what is included, then request a quote.{% endblock %}
 {% load static %}
+{% block extra_js %}<script defer src="{% static 'js/price-estimate.js' %}"></script>{% endblock %}
 {% block extra_schema %}<script type="application/ld+json">{{ prices_schema|safe }}</script>{% endblock %}
 
 {% block content %}
@@ -12,7 +13,7 @@
       <p class="eyebrow eyebrow-gold" style="justify-content: center;">Direct Pier Pricing</p>
       <h1 class="standard-h1" style="margin-bottom: 0.85rem;">Lake Naivasha Boat Ride Prices</h1>
       <p class="lead-text" style="margin-inline: auto;">
-        Clear, dock-direct pricing with zero hidden landing fees or middleman commissions. Calculate your exact trip estimate below.
+        Choose an experience and party size to estimate your boat cost. Confirm the departure, payment terms and any separately payable charges before booking.
       </p>
     </div>
 
@@ -31,12 +32,11 @@
       <div style="display: grid; grid-template-columns: 1fr; @media(min-width: 900px){ grid-template-columns: 1fr 1fr; } gap: 2.5rem; align-items: start;">
         
         <!-- Calculator Inputs Form -->
-        <form hx-post="/prices/estimate/" 
+        <form method="get" action="/prices/estimate/" hx-get="/prices/estimate/"
               hx-target="#quote-result-target" 
-              hx-trigger="change, load" 
+              hx-trigger="change, submit"
               hx-swap="innerHTML" 
               style="display: flex; flex-direction: column; gap: 1.25rem;">
-          {% csrf_token %}
 
           <!-- Tour -->
           <div>
@@ -57,7 +57,7 @@
             <label for="calc-date" style="display: block; font-size: 0.875rem; font-weight: 700; color: var(--ink-forest); margin-bottom: 0.4rem;">
               Target Trip Date
             </label>
-            <input type="date" id="calc-date" name="trip_date" value="{{ site.price_verified_at|date:'Y-m-d' }}" class="form-input" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--ivory);">
+            <input type="date" id="calc-date" name="trip_date" value="{% now 'Y-m-d' %}" min="{% now 'Y-m-d' %}" class="form-input" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--ivory);">
           </div>
 
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
@@ -89,13 +89,13 @@
             </select>
           </div>
 
-        </form>
+        <button class="btn btn-primary" type="submit">Calculate boat estimate</button></form>
 
         <!-- Live Estimate Output (Targeted by HTMX) -->
         <div id="quote-result-target">
           <div style="padding: 2rem; background: var(--papyrus-light); border-radius: var(--radius-card); text-align: center; color: var(--lake-sage);">
             <i data-lucide="loader" style="animation: spin 1s linear infinite; margin-inline: auto; margin-bottom: 0.5rem;"></i>
-            Calculating trip estimate...
+            Select your party size and calculate the boat estimate.
           </div>
         </div>
 
@@ -108,7 +108,7 @@
       <div style="margin-bottom: 2rem;">
         <p class="eyebrow">Price Matrix</p>
         <h2>Transparent Rates for Every Ride</h2>
-        <p class="lead-text">All prices are in Kenyan Shillings (KES). USD and international card payments accepted at prevailing bank rates.</p>
+        <p class="lead-text">All prices are in Kenyan Shillings (KES). Confirm the payment method and any admission charges when requesting your quote.</p>
       </div>
 
       <div style="overflow-x: auto; background: #ffffff; border-radius: var(--radius-card); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm);">
@@ -134,10 +134,10 @@
               <td style="padding: 1.25rem; color: var(--body-muted);">{{ tour.duration_display }}</td>
               <td style="padding: 1.25rem; color: var(--body-muted);">1 – {{ tour.max_guests }} Guests</td>
               <td style="padding: 1.25rem; font-weight: 700; color: var(--ink-forest); font-family: var(--font-display); font-size: 1.1rem;">
-                KES {{ tour.starting_price_kes|floatformat:0 }}
+                {% if tour.starting_price_kes %}KES {{ tour.starting_price_kes|floatformat:0 }} {{ tour.pricing_mode_display|lower }}{% else %}Request a quote{% endif %}
               </td>
               <td style="padding: 1.25rem; color: var(--body-muted); font-size: 0.8125rem; max-width: 280px;">
-                Boat charter, local captain, fuel, certified life jackets.
+                {{ tour.primary_price_tier.mandatory_fees|default:"Ask for inclusions and additional fees." }}
               </td>
               <td style="padding: 1.25rem; text-align: right;">
                 <a href="{{ tour.get_absolute_url }}" class="btn btn-sm btn-outline">

@@ -7,7 +7,7 @@ from .models import Tour, PriceTier
 from core.models import SiteSettings
 from content.models import GuideArticle
 from django.db.models import Q
-from seo.utils import build_faq_schema, render_json_ld, clean_canonical_url, build_tour_schema
+from seo.utils import build_breadcrumb_schema, build_faq_schema, render_json_ld, clean_canonical_url, build_tour_schema
 
 
 class TourListView(ListView):
@@ -16,7 +16,7 @@ class TourListView(ListView):
     context_object_name = 'tours'
 
     def get_queryset(self):
-        return Tour.objects.filter(is_active=True).order_by('sort_order', 'name')
+        return Tour.objects.filter(is_active=True).prefetch_related('price_tiers').order_by('sort_order', 'name')
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -24,7 +24,7 @@ class TourListView(ListView):
         context.update({
             'meta_title': f"Lake Naivasha Boat Rides & Safaris — {site.business_name}",
             'meta_description': (
-                "Explore all 7 guided boat ride experiences on Lake Naivasha. "
+                "Compare guided boat ride experiences on Lake Naivasha. "
                 "Hippo safaris, Crescent Island transfers, sunset cruises and private charters with clear dock pricing."
             ),
         })
@@ -37,7 +37,7 @@ class TourDetailView(DetailView):
     context_object_name = 'tour'
 
     def get_queryset(self):
-        return Tour.objects.filter(is_active=True)
+        return Tour.objects.filter(is_active=True).prefetch_related("price_tiers")
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -48,13 +48,25 @@ class TourDetailView(DetailView):
         starting_price = tour.starting_price_kes
         price_str = f"KES {starting_price:,.0f}" if starting_price else "standard dock rate"
         wa_message = f"Hi Mosety. I'm interested in booking the {tour.name} ({tour.duration_display}). Starting rate: {price_str}. Please let me know availability."
+        context["meta_title"] = tour.seo_title or tour.name
+        context["meta_description"] = tour.meta_description or tour.summary
         context['tour_whatsapp_url'] = site.build_whatsapp_url(wa_message)
 
+        context['gallery'] = tour.gallery.filter(approved=True).exclude(alt="").exclude(rights="")
         context['related_tours'] = Tour.objects.filter(is_active=True).exclude(id=tour.id).order_by('sort_order')[:3]
         context['faqs'] = tour.faqs.filter(is_active=True)
         context['related_articles'] = tour.guide_articles.filter(is_active=True).order_by('-is_featured', '-published_at')[:4]
         context['canonical_url'] = clean_canonical_url(self.request, tour.canonical_override or None)
         context['tour_schema'] = render_json_ld(build_tour_schema(tour, site))
+        context['breadcrumb_schema'] = render_json_ld(build_breadcrumb_schema([
+            {"name":"Home","url":"/"}, {"name":"Boat rides","url":"/boat-rides/"},
+            {"name":tour.name,"url":context["canonical_url"]}],site))
+        context['trip_schema'] = render_json_ld({
+            "@context":"https://schema.org","@type":"TouristTrip","@id":context["canonical_url"]+"#trip",
+            "name":tour.name,"description":tour.summary,"url":context["canonical_url"],
+            "provider":{"@id":site.base_url.rstrip("/")+"/#business"},
+            "image":[{"@type":"ImageObject","contentUrl":site.base_url.rstrip("/")+p.image.url,"caption":p.caption}
+                     for p in context["gallery"] if p.image]})
 
         return context
 
@@ -149,12 +161,16 @@ class PriceEstimateView(View):
                 tour = Tour.objects.filter(id=int(tour_id), is_active=True).first()
             except (ValueError, TypeError):
                 return HttpResponse('Choose a valid experience.', status=400)
+        if tour_id and not tour:
+            return HttpResponse('Choose an available experience.', status=400)
         if not tour:
             tour = Tour.objects.filter(is_active=True).order_by('sort_order').first()
 
         from .pricing import estimate_boat_price
         try:
-            quote = estimate_boat_price(tour, party_size, booking_type)
+            from datetime import date
+            travel_date = date.fromisoformat(params["trip_date"]) if params.get("trip_date") else None
+            quote = estimate_boat_price(tour, party_size, booking_type, travel_date)
         except ValueError as exc:
             return HttpResponse(str(exc), status=400)
         chosen_tier = quote['tier']
@@ -185,7 +201,7 @@ class PriceEstimateView(View):
 
         if request.headers.get('HX-Request'):
             return render(request, 'tours/partials/quote_result.html', context)
-        return render(request, 'tours/partials/quote_result.html', context)
+        return render(request, 'tours/quote_page.html', context)
 
 
 class PricesPageView(TemplateView):
@@ -213,7 +229,7 @@ class PricesPageView(TemplateView):
             'meta_title': f"Lake Naivasha Boat Ride Prices & Calculator — {site.business_name}",
             'meta_description': (
                 "Transparent, dock-direct Lake Naivasha boat ride prices. "
-                "Calculate your exact cost for hippo safaris, Crescent Island transfers, and private charters with zero hidden fees."
+                "Estimate your boat cost and check which admission charges to confirm separately."
             ),
         })
         return context

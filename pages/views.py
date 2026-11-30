@@ -41,7 +41,7 @@ class HomeView(TemplateView):
         if len(pricing_tours) < 3:
             pricing_tours = all_tours[:3]
 
-        default_tour = MosetyTour.objects.filter(slug='hippo-bird-safari', is_active=True).first() or (all_tours[0] if all_tours else None)
+        default_tour = next((t for t in all_tours if t.slug == 'hippo-bird-safari'), all_tours[0] if all_tours else None)
         captains = Captain.objects.filter(is_active=True).order_by('-years_on_lake')[:2]
         testimonials = list(ContentTestimonial.objects.filter(is_active=True).order_by('-is_featured', '-review_date')[:6])
         faqs = list(QuestionAnswer.objects.filter(is_active=True).order_by('sort_order', 'id')[:10])
@@ -50,6 +50,8 @@ class HomeView(TemplateView):
 
         context.update({
             'site': site,
+            'meta_title': 'Lake Naivasha Boat Rides, Prices & Crescent Island | Mosety',
+            'meta_description': 'Compare lake safaris, island crossings and private charters, see the pricing basis and request your preferred date.',
             'all_tours': all_tours,
             'featured_tours': featured_tours,
             'pricing_tours': pricing_tours,
@@ -86,6 +88,7 @@ def robots_txt(request):
         'Disallow: /tinymce/',
         '',
         f'Sitemap: {base_url}/sitemap.xml',
+        f'Sitemap: {base_url}/sitemaps/index.xml',
     ]
     return HttpResponse('\n'.join(lines), content_type='text/plain; charset=utf-8')
 
@@ -170,11 +173,13 @@ class SitemapView(TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         site = SiteSettings.get_solo()
-        all_tours = list(MosetyTour.objects.filter(is_active=True).order_by('sort_order'))
-        articles = list(GuideArticle.objects.filter(is_active=True).order_by('-is_featured', '-published_at'))
+        all_tours = list(MosetyTour.objects.filter(is_active=True,noindex=False).order_by('sort_order'))
+        articles = list(GuideArticle.objects.filter(is_active=True,noindex=False).order_by('-is_featured', '-published_at'))
         faqs = list(QuestionAnswer.objects.filter(is_active=True).order_by('sort_order', 'id')[:12])
         context.update({
             'site': site,
+            'meta_title': 'Site Directory & Sitemap | Mosety Boat Rides Naivasha',
+            'meta_description': 'Explore Mosety tours, pricing, directions and the Lake Naivasha article archive.',
             'all_tours': all_tours,
             'articles': articles,
             'faqs': faqs,

@@ -1,5 +1,5 @@
 from .models import SiteSettings
-from seo.utils import clean_canonical_url
+from seo.utils import clean_canonical_url, render_json_ld, build_local_business_schema
 
 
 def mosety_site_context(request):
@@ -27,6 +27,10 @@ def mosety_site_context(request):
     return {
         'site': site,
         'canonical_url': canonical,
+        'local_business_schema': render_json_ld(build_local_business_schema(site)),
+        'site_schema': render_json_ld({"@context":"https://schema.org","@type":"WebSite",
+            "@id":site.base_url.rstrip("/")+"/#website","url":site.base_url.rstrip("/")+"/","name":site.business_name,
+            "publisher":{"@id":site.base_url.rstrip("/")+"/#business"}}),
         'primary_nav': primary_nav,
         'whatsapp_book_url': whatsapp_book_url,
         'analytics': {

@@ -1,6 +1,8 @@
 from django.views.generic import ListView, DetailView, TemplateView
 from django.urls import reverse
+from seo.utils import clean_canonical_url
 from django.shortcuts import redirect
+from tours.models import Tour
 from .models import ResourceCategory, GuidePage, FAQItem, PricingTier
 
 
@@ -28,7 +30,7 @@ class ResourcesLandingView(ListView):
         context = super().get_context_data(**kwargs)
         context['meta_title'] = 'Resources & Travel Guides | Mosety Boat Rides'
         context['meta_description'] = 'Your complete guide to affordable Lake Naivasha boat rides. Transparent pricing, trip planning, safety information, wildlife guides, and local attractions.'
-        context['canonical_url'] = self.request.build_absolute_uri()
+        context['canonical_url'] = clean_canonical_url(self.request)
         context['featured_guide'] = featured_guide()
         context['breadcrumbs'] = [
             {'name': 'Home', 'url': reverse('pages:home')},
@@ -37,18 +39,19 @@ class ResourcesLandingView(ListView):
         return context
 
 class PricingView(TemplateView):
+    default_description = 'Compare current Lake Naivasha boat rates, pricing units and the costs to confirm separately before booking.'
     template_name = 'resources/pricing.html'
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         guide_page = GuidePage.objects.filter(slug='pricing', is_active=True).first()
-        context['pricing_tiers'] = PricingTier.objects.filter(is_active=True).order_by('sort_order')
+        context['pricing_tiers'] = Tour.objects.filter(is_active=True).prefetch_related('price_tiers')
         context['faq_items'] = FAQItem.objects.filter(is_active=True, category__slug='pricing')[:10]
         context['guide_page'] = guide_page
         context['featured_guide'] = featured_guide()
         context['meta_title'] = guide_page.meta_title if guide_page and guide_page.meta_title else 'Naivasha Boat Ride Prices — No Hidden Fees | Mosety'
-        context['meta_description'] = guide_page.meta_description if guide_page and guide_page.meta_description else ''
-        context['canonical_url'] = self.request.build_absolute_uri()
+        context['meta_description'] = (guide_page.meta_description if guide_page and guide_page.meta_description else self.default_description)
+        context['canonical_url'] = clean_canonical_url(self.request)
         context['breadcrumbs'] = [
             {'name': 'Home', 'url': reverse('pages:home')},
             {'name': 'Resources', 'url': reverse('resources:landing')},
@@ -57,6 +60,7 @@ class PricingView(TemplateView):
         return context
 
 class ResourceFAQView(ListView):
+    default_description = 'Browse visitor questions about Lake Naivasha boat travel, directions, wildlife and planning a day on the water.'
     model = FAQItem
     template_name = 'resources/faq.html'
     context_object_name = 'faq_items'
@@ -71,8 +75,8 @@ class ResourceFAQView(ListView):
         context['guide_page'] = guide_page
         context['featured_guide'] = featured_guide()
         context['meta_title'] = guide_page.meta_title if guide_page and guide_page.meta_title else 'Lake Naivasha Boat Ride FAQ | Mosety Boat Rides'
-        context['meta_description'] = guide_page.meta_description if guide_page and guide_page.meta_description else ''
-        context['canonical_url'] = self.request.build_absolute_uri()
+        context['meta_description'] = (guide_page.meta_description if guide_page and guide_page.meta_description else self.default_description)
+        context['canonical_url'] = clean_canonical_url(self.request)
         context['breadcrumbs'] = [
             {'name': 'Home', 'url': reverse('pages:home')},
             {'name': 'Resources', 'url': reverse('resources:landing')},
@@ -111,10 +115,10 @@ class GuidePageDetailView(DetailView):
         page = self.object
         context['meta_title'] = page.effective_meta_title
         context['meta_description'] = page.meta_description
-        context['canonical_url'] = self.request.build_absolute_uri()
-        context['related_guides'] = GuidePage.objects.filter(is_active=True, allow_indexing=True).exclude(id=page.id)[:6]
+        context['canonical_url'] = clean_canonical_url(self.request)
+        context['related_guides'] = GuidePage.objects.filter(is_active=True, allow_indexing=True, category=page.category).exclude(id=page.id)[:6]
         context['faq_items'] = page.faq_items.filter(is_active=True)
-        context['pricing_tiers'] = PricingTier.objects.filter(is_active=True)[:3]
+        context['pricing_tiers'] = Tour.objects.filter(is_active=True).prefetch_related('price_tiers')[:3]
         context['featured_guide'] = featured_guide()
         context['breadcrumbs'] = [
             {'name': 'Home', 'url': reverse('pages:home')},

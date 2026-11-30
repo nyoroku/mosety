@@ -17,8 +17,12 @@ class SEORedirectMiddleware:
             redirect_obj = Redirect.objects.filter(is_active=True, old_path=f"{path}/").first()
 
         if redirect_obj:
+            destination = redirect_obj.new_path
+            query = request.META.get("QUERY_STRING", "")
+            if query and destination.startswith("/") and not destination.startswith("//"):
+                destination += ("&" if "?" in destination else "?") + query
             if redirect_obj.status_code == 301:
-                return HttpResponsePermanentRedirect(redirect_obj.new_path)
-            return HttpResponseRedirect(redirect_obj.new_path)
+                return HttpResponsePermanentRedirect(destination)
+            return HttpResponseRedirect(destination)
 
         return self.get_response(request)

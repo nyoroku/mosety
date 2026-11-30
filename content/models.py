@@ -60,6 +60,12 @@ class GuideArticle(OptimizedImageMixin, SEOMixin, models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     last_verified_at = models.DateField(default=timezone.now)
 
+    primary_query = models.CharField(max_length=160, blank=True)
+    source_notes = models.TextField(blank=True, help_text="One primary-source URL per line; record checks in the review notes.")
+    review_notes = models.TextField(blank=True)
+    reviewed_on = models.DateField(null=True, blank=True)
+    author_bio = models.TextField(blank=True)
+    editorial_related = models.ManyToManyField("self", symmetrical=False, blank=True)
     content_type = models.CharField(max_length=30, choices=CONTENT_TYPES, default='PLANNING')
     related_tours = models.ManyToManyField('tours.Tour', blank=True, related_name='guide_articles')
 
@@ -129,7 +135,8 @@ class Testimonial(models.Model):
     source = models.CharField(max_length=50, default="Google Review")
     source_url = models.URLField(blank=True)
     review_date = models.DateField(default=timezone.now)
-    verified_import = models.BooleanField(default=True)
+    publication_evidence = models.CharField(max_length=255, blank=True, help_text="Document permission and original source before display.")
+    verified_import = models.BooleanField(default=False)
     permission_status = models.CharField(max_length=50, default="Public Review")
     related_tour = models.ForeignKey('tours.Tour', null=True, blank=True, on_delete=models.SET_NULL, related_name='testimonials')
     is_featured = models.BooleanField(default=False)
@@ -142,3 +149,5 @@ class Testimonial(models.Model):
 
     def __str__(self):
         return f"{self.display_name} ({self.rating}★) - {self.source}"
+
+from .editorial import EditorialRevision

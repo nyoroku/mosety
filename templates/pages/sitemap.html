@@ -265,7 +265,7 @@
             <div style="font-size: 0.75rem; color: var(--body-muted); margin-top: 0.2rem;">Our history, local mission & values</div>
           </li>
           <li style="border-bottom: 1px dashed rgba(16, 39, 33, 0.08); padding-bottom: 0.65rem;">
-            <a href="https://wa.me/254114182706" target="_blank" rel="noopener" style="font-weight: 700; color: #1b8755; text-decoration: none; display: flex; justify-content: space-between; align-items: center;">
+            <a href="{{ whatsapp_book_url }}" target="_blank" rel="noopener" style="font-weight: 700; color: #1b8755; text-decoration: none; display: flex; justify-content: space-between; align-items: center;">
               <span>Direct WhatsApp Dispatch</span>
               <i data-lucide="message-circle" style="width: 15px; height: 15px; flex-shrink: 0;"></i>
             </a>
@@ -341,7 +341,7 @@
           <span style="font-size: 0.6875rem; font-weight: 800; text-transform: uppercase; color: var(--lake-sage); letter-spacing: 0.08em;">Knowledge Hub ({{ articles|length }} Guides)</span>
           <h2 style="font-size: 1.35rem; margin: 0; color: var(--ink-forest);">All Lake Naivasha Boat Ride Guides, Prices &amp; Q&amp;As</h2>
         </div>
-        <a href="/journal/" style="font-weight: 700; font-size: 0.875rem; color: var(--rift-gold); text-decoration: none;">Open Field Journal Hub &rarr;</a>
+        <a href="/journal/" style="font-weight: 700; font-size: 0.875rem; color: var(--rift-gold); text-decoration: none;">Open Field Journal Hub &rarr;</a> <a href="/blog/">Browse the article archive</a> · <a href="/resources/">Visitor resources</a> · <a href="/accommodation/">Hotel-area planning</a>
       </div>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.65rem 1.5rem; font-size: 0.875rem;">
         {% for article in articles %}
@@ -364,7 +364,7 @@
         </p>
       </div>
       <div style="display: flex; gap: 0.75rem; flex-shrink: 0;">
-        <a href="https://wa.me/254114182706" target="_blank" rel="noopener" class="btn btn-sm btn-primary">
+        <a href="{{ whatsapp_book_url }}" target="_blank" rel="noopener" class="btn btn-sm btn-primary">
           <i data-lucide="message-circle" style="width: 15px; height: 15px;"></i>
           <span>WhatsApp Dockmaster</span>
         </a>

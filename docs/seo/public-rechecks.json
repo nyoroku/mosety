@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://www.mosetyboatridesnaivasha.co.ke/resources/top-tips-for-an-unforgettable-hippo-boat-ride-47/",
+    "first_fetch": "ConnectionError",
+    "retry": 200
+  },
+  {
+    "url": "https://www.mosetyboatridesnaivasha.co.ke/resources/wildlife-and-photography-on-your-wildlife-boat-tour-19/",
+    "first_fetch": "ConnectionError",
+    "retry": 200
+  },
+  {
+    "url": "https://mosetyboatridesnaivasha.co.ke/",
+    "error": "SSLError"
+  },
+  {
+    "url": "http://www.mosetyboatridesnaivasha.co.ke/",
+    "status": 302,
+    "location": "https://www.mosetyboatridesnaivasha.co.ke/"
+  }
+]

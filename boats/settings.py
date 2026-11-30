@@ -15,7 +15,19 @@ SECRET_KEY = config('SECRET_KEY', default='a-default-secret-key-for-dev-please-c
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', default=True, cast=bool)
 
-ALLOWED_HOSTS = ['*']
+if DEBUG:
+    ALLOWED_HOSTS = ["*"]
+else:
+    from django.core.exceptions import ImproperlyConfigured
+    if SECRET_KEY == "a-default-secret-key-for-dev-please-change":
+        raise ImproperlyConfigured("Configure a private Django SECRET_KEY for production.")
+    ALLOWED_HOSTS = config("MOSETY_ALLOWED_HOSTS", default="www.mosetyboatridesnaivasha.co.ke,mosetyboatridesnaivasha.co.ke,mosety.pythonanywhere.com,mosety.co.ke,www.mosety.co.ke").split(",")
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+
+# Enable only when the hosting proxy overwrites the incoming header.
+if config("MOSETY_TRUST_HTTPS_PROXY", default=False, cast=bool):
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 CSRF_TRUSTED_ORIGINS = [
     'https://www.mosetyboatridesnaivasha.co.ke',
@@ -60,6 +72,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'seo.http.PublicResponseMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -144,7 +157,7 @@ TINYMCE_DEFAULT_CONFIG = {
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': config('MOSETY_DATABASE_PATH', default=str(BASE_DIR / 'db.sqlite3')),
     }
 }
 
@@ -158,6 +171,10 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # Internationalization
 LANGUAGE_CODE = 'en-us'
+# Catalogues can be prepared privately; English is the only published language.
+LANGUAGES = [('en-us','English'),('sw','Kiswahili'),('fr','French'),('de','German'),
+             ('zh-hans','Simplified Chinese'),('es','Spanish'),('it','Italian'),('nl','Dutch')]
+LOCALE_PATHS = [BASE_DIR / "locale"]
 TIME_ZONE = 'Africa/Nairobi'
 USE_I18N = True
 USE_TZ = True

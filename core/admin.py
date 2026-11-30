@@ -14,6 +14,7 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         ("Location & Arrival", {
             "fields": ("address_text", "latitude", "longitude", "opening_hours", "google_business_url", "directions_url")
         }),
+        ("Approved operating information", {"fields": ("approved_departures","payment_policy","cancellation_policy","safety_facts","fact_evidence","facts_reviewed_on")}),
         ("Branding Assets", {
             "fields": ("logo", "favicon", "default_social_image")
         }),

@@ -1,4 +1,4 @@
-Django>=5.0
+Django>=5.2
 python-decouple
 django-taggit
 django-tinymce

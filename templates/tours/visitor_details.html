@@ -1,0 +1,10 @@
+<section class="card"><h2>Planning this departure</h2>
+<p><strong>Who it suits</strong> {{ tour.best_for }}.</p><p><strong>Meeting point</strong> {{ tour.departure_location }}. Ask for arrival instructions for your date.</p>
+{% if tour.operating_evidence and tour.operating_reviewed_on %}<p>{{ tour.schedule }}</p>
+<h3>Children and boarding access</h3><p>{{ tour.child_policy }} {{ tour.accessibility }}</p>
+<h3>Safety and weather</h3><p>{{ tour.safety_notes }} {{ tour.weather_policy }}</p><h3>Cancellations</h3><p>{{ tour.cancellation_policy }}</p>
+{% else %}<p>Tell us about children, boarding assistance and equipment needs. Ask for the departure window, weather decision and cancellation terms before payment.</p>{% endif %}
+{% if tour.what_to_bring %}<h3>What to bring</h3><p>{{ tour.what_to_bring }}</p>{% endif %}
+{% if tour.primary_price_tier.mandatory_fees %}<h3>Mandatory charges</h3><p>{{ tour.primary_price_tier.mandatory_fees }}</p>{% endif %}
+{% if faqs %}<h3>Questions about this ride</h3>{% for faq in faqs %}<details><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>{% endfor %}{% endif %}
+<a href="/questions/">More questions about riding on Lake Naivasha</a></section>

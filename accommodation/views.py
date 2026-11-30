@@ -13,6 +13,7 @@ class HotelDetailView(DetailView):
     model = PartnerHotel
     template_name = 'accommodation/hotel_detail.html'
     context_object_name = 'hotel'
+    queryset = PartnerHotel.objects.filter(is_active=True)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

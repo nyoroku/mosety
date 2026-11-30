@@ -1,3 +1,5 @@
+from django.contrib.admin.views.decorators import staff_member_required
+from django.utils.decorators import method_decorator
 from django.shortcuts import render, get_object_or_404, redirect
 from django.views.generic import ListView, DetailView, TemplateView, CreateView
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -22,6 +24,7 @@ class LeaderboardView(ListView):
             
         return StaffMember.objects.all().order_by('-average_rating', '-total_reviews')
 
+@method_decorator(staff_member_required, name="dispatch")
 class ReputationDashboardView(LoginRequiredMixin, ListView):
     model = Testimonial
     template_name = 'reputation/dashboard.html'

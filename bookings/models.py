@@ -216,6 +216,7 @@ class BookingLead(models.Model):
     referrer = models.CharField(max_length=255, blank=True)
 
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='NEW')
+    first_confirmed_at = models.DateTimeField(null=True, blank=True, editable=False)
     consent_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -228,6 +229,10 @@ class BookingLead(models.Model):
         return f"{self.reference} - {self.name} ({tour_name}, {self.party_size} guests)"
 
     def save(self, *args, **kwargs):
+        if self.status == "CONFIRMED" and not self.first_confirmed_at:
+            self.first_confirmed_at = timezone.now()
+            if kwargs.get("update_fields") is not None:
+                kwargs["update_fields"] = set(kwargs["update_fields"]) | {"first_confirmed_at"}
         if not self.reference:
             prefix = "MOS"
             date_str = timezone.now().strftime("%y%m")

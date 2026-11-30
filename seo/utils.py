@@ -10,19 +10,23 @@ TRACKING_PARAMS = {
 }
 
 
+def canonical_path(base, path, override=""):
+    parsed = urlparse(override or "")
+    if parsed.netloc and parsed.netloc.lower() != urlparse(base).netloc.lower():
+        return base.rstrip("/") + path
+    target = parsed.path if parsed.path.startswith("/") and not parsed.path.startswith("//") else path
+    return base.rstrip("/") + target
+
 def clean_canonical_url(request, override_url=None):
     """
     Builds a pristine canonical URL by stripping all marketing and click tracking query parameters.
     Only explicit pagination (?page=N where N > 1) is preserved.
     """
     site = SiteSettings.get_solo()
-    base_url = (site.base_url or "https://mosety.co.ke").rstrip('/')
+    base_url = (site.base_url or "https://www.mosetyboatridesnaivasha.co.ke").rstrip('/')
 
     if override_url:
-        if override_url.startswith('http'):
-            parsed = urlparse(override_url)
-            return urlunparse((parsed.scheme, parsed.netloc, parsed.path, '', '', ''))
-        return f"{base_url}{override_url}"
+        return canonical_path(base_url, request.path, override_url)
 
     parsed_path = request.path
     query_params = request.GET.copy()
@@ -34,8 +38,8 @@ def clean_canonical_url(request, override_url=None):
     # Clean query string
     page = query_params.get('page')
     clean_query = {}
-    if page and page.isdigit() and int(page) > 1:
-        clean_query['page'] = page
+    if parsed_path in ('/journal/','/blog/','/faq/','/destinations/','/resources/faq/') and page and page.isascii() and page.isdecimal() and len(page) < 9 and int(page) > 1:
+        clean_query['page'] = str(int(page))
 
     query_str = urlencode(clean_query)
     if query_str:
@@ -55,10 +59,10 @@ def build_local_business_schema(site):
     """
     Generates structured data for Mosety Boat Rides Naivasha LocalBusiness entity.
     """
-    base_url = (site.base_url or "https://mosety.co.ke").rstrip('/')
+    base_url = (site.base_url or "https://www.mosetyboatridesnaivasha.co.ke").rstrip('/')
     schema = {
         "@context": "https://schema.org",
-        "@type": ["TouristAttraction", "LocalBusiness"],
+        "@type": ["Organization", "LocalBusiness"],
         "@id": f"{base_url}/#business",
         "name": site.business_name,
         "legalName": site.legal_name,
@@ -78,15 +82,15 @@ def build_local_business_schema(site):
             "latitude": float(site.latitude),
             "longitude": float(site.longitude)
         },
-        "openingHours": "Mo-Su 06:30-18:30",
-        "priceRange": site.default_currency,
-        "currenciesAccepted": "KES, USD",
-        "paymentAccepted": "Cash, M-PESA, Credit Card",
         "areaServed": {
             "@type": "Place",
             "name": "Lake Naivasha, Nakuru County, Kenya"
         }
     }
+    if site.opening_hours:
+        schema["openingHours"] = site.opening_hours
+    if site.google_business_url:
+        schema["sameAs"] = [site.google_business_url]
     if site.logo:
         schema["logo"] = f"{base_url}{site.logo.url}"
     return schema
@@ -126,7 +130,7 @@ def build_breadcrumb_schema(breadcrumb_list, site):
     """
     Builds BreadcrumbList schema from a list of {'name': ..., 'url': ...}.
     """
-    base_url = (site.base_url or "https://mosety.co.ke").rstrip('/')
+    base_url = (site.base_url or "https://www.mosetyboatridesnaivasha.co.ke").rstrip('/')
     elements = []
     for i, item in enumerate(breadcrumb_list, 1):
         url = item.get('url') or ""
@@ -154,7 +158,7 @@ def build_article_schema(article, site):
     """
     base_url = (site.base_url or "https://www.mosetyboatridesnaivasha.co.ke").rstrip('/')
     override = article.canonical_override
-    article_url = (override if override.startswith('http') else f'{base_url}{override}') if override else f'{base_url}{article.get_absolute_url()}'
+    article_url = canonical_path(base_url, article.get_absolute_url(), override)
     schema = {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -172,11 +176,12 @@ def build_article_schema(article, site):
         },
         "publisher": {
             "@type": "Organization",
+            "@id": base_url + "/#business",
             "name": site.business_name,
             "url": f"{base_url}/",
         },
     }
-    if article.reviewer_name:
+    if article.reviewer_name and article.reviewed_on:
         schema["reviewedBy"] = {
             "@type": "Person",
             "name": article.reviewer_name,
@@ -188,11 +193,12 @@ def build_article_schema(article, site):
 
 def build_tour_schema(tour, site):
     base = site.base_url.rstrip('/')
+    url = canonical_path(base, tour.get_absolute_url(), tour.canonical_override)
     data = {
         '@context': 'https://schema.org', '@type': 'Service',
-        '@id': f'{base}{tour.get_absolute_url()}#experience',
+        '@id': url + '#experience',
         'name': tour.name, 'description': tour.summary,
-        'url': f'{base}{tour.get_absolute_url()}',
+        'url': url,
         'serviceType': 'Lake Naivasha boat ride',
         'provider': {'@id': f'{base}/#business'},
         'areaServed': {'@type': 'Place', 'name': 'Lake Naivasha, Kenya'},
@@ -200,7 +206,7 @@ def build_tour_schema(tour, site):
     tier = tour.primary_price_tier
     if tier:
         data['offers'] = {
-            '@type': 'Offer', 'url': f'{base}{tour.get_absolute_url()}',
+            '@type': 'Offer', 'url': url,
             'price': str(tier.amount_kes), 'priceCurrency': 'KES',
             'description': f'{tier.label}: {tour.pricing_mode_display.lower()}. Availability confirmed by Mosety.',
             'priceSpecification': {'@type': 'UnitPriceSpecification',

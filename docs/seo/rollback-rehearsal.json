@@ -1,0 +1,62 @@
+{
+  "database": "disposable SQLite online backup",
+  "apps": [
+    "accommodation",
+    "bookings",
+    "content",
+    "core",
+    "seo",
+    "tours"
+  ],
+  "original_business_tables": 26,
+  "release_migrations": [
+    [
+      "accommodation",
+      "0004_partnerhotel_logistics_evidence_and_more"
+    ],
+    [
+      "bookings",
+      "0007_bookinglead_first_confirmed_at"
+    ],
+    [
+      "content",
+      "0002_guidearticle_author_bio_and_more"
+    ],
+    [
+      "content",
+      "0003_testimonial_publication_evidence_and_more"
+    ],
+    [
+      "content",
+      "0004_editorialrevision"
+    ],
+    [
+      "core",
+      "0003_alter_sitesettings_base_url"
+    ],
+    [
+      "core",
+      "0004_sitesettings_approved_departures_and_more"
+    ],
+    [
+      "seo",
+      "0016_auditrun"
+    ],
+    [
+      "tours",
+      "0002_activitylisting_tourphoto"
+    ],
+    [
+      "tours",
+      "0003_pricetier_amount_usd_pricetier_mandatory_fees_and_more"
+    ],
+    [
+      "tours",
+      "0004_activitylisting_booking_options_and_more"
+    ]
+  ],
+  "original_columns_equal_after_forward": true,
+  "original_columns_equal_after_reverse": true,
+  "migration_graph_restored": true,
+  "sqlite_integrity": "ok"
+}

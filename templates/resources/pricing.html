@@ -66,11 +66,11 @@
                     <tbody class="divide-y divide-gray-100">
                         {% for tier in pricing_tiers %}
                         <tr class="hover:bg-gray-50 transition-colors">
-                            <td class="py-4 px-6 font-medium text-gray-dark">{{ tier.tour_type }}</td>
-                            <td class="py-4 px-6 text-gray">{{ tier.group_size_label }}</td>
-                            <td class="py-4 px-6 font-bold text-primary">{{ tier.price_kes }}</td>
-                            <td class="py-4 px-6 text-gray">{{ tier.price_usd }}</td>
-                            <td class="py-4 px-6 text-sm text-gray">{{ tier.includes }}</td>
+                            <td class="py-4 px-6 font-medium text-gray-dark">{{ tier.name }}</td>
+                            <td class="py-4 px-6 text-gray">{{ tier.pricing_mode_display }}</td>
+                            <td class="py-4 px-6 font-bold text-primary">{% if tier.starting_price_kes %}KES {{ tier.starting_price_kes|floatformat:0 }}{% else %}Request a quote{% endif %}</td>
+                            <td class="py-4 px-6 text-gray">Confirm on enquiry</td>
+                            <td class="py-4 px-6 text-sm text-gray">{{ tier.included }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -81,23 +81,23 @@
             <div class="lg:hidden space-y-6">
                 {% for tier in pricing_tiers %}
                 <div class="bg-white rounded-2xl shadow-card p-6 border border-gray-100">
-                    <h3 class="text-xl font-bold text-gray-dark mb-2">{{ tier.tour_type }}</h3>
-                    <p class="text-gray mb-4"><i class="fas fa-users text-highlight w-5"></i> {{ tier.group_size_label }}</p>
+                    <h3 class="text-xl font-bold text-gray-dark mb-2">{{ tier.name }}</h3>
+                    <p class="text-gray mb-4"><i class="fas fa-users text-highlight w-5"></i> {{ tier.pricing_mode_display }}</p>
                     
                     <div class="flex items-end gap-4 mb-4">
                         <div>
                             <span class="block text-xs text-gray uppercase tracking-wider font-semibold">KES</span>
-                            <span class="text-2xl font-bold text-primary">{{ tier.price_kes }}</span>
+                            <span class="text-2xl font-bold text-primary">{% if tier.starting_price_kes %}KES {{ tier.starting_price_kes|floatformat:0 }}{% else %}Request a quote{% endif %}</span>
                         </div>
                         <div>
                             <span class="block text-xs text-gray uppercase tracking-wider font-semibold">USD</span>
-                            <span class="text-lg text-gray">{{ tier.price_usd }}</span>
+                            <span class="text-lg text-gray">Confirm on enquiry</span>
                         </div>
                     </div>
                     
                     <div class="pt-4 border-t border-gray-100">
                         <span class="block text-sm font-medium text-gray-dark mb-2">Includes:</span>
-                        <p class="text-sm text-gray">{{ tier.includes }}</p>
+                        <p class="text-sm text-gray">{{ tier.included }}</p>
                     </div>
                 </div>
                 {% endfor %}

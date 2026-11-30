@@ -1,3 +1,5 @@
+from django.contrib.admin.views.decorators import staff_member_required
+from django.utils.decorators import method_decorator
 from django.db.models import Sum
 from django.utils import timezone
 from django.shortcuts import render, get_object_or_404
@@ -11,6 +13,7 @@ from dashboard.forms import ExpenseForm, SaleForm
 from reputation.models import StaffMember
 
 
+@method_decorator(staff_member_required, name="dispatch")
 class DashboardView(LoginRequiredMixin, TemplateView):
     template_name = 'dashboard/dashboard.html'
     login_url = '/admin/login/'
@@ -56,8 +59,9 @@ class DashboardView(LoginRequiredMixin, TemplateView):
         return context
 
 
+@staff_member_required
 def add_expense_view(request):
-    if request.method == 'POST' and request.htmx:
+    if request.method == 'POST' and request.headers.get("HX-Request") == "true":
         form = ExpenseForm(request.POST)
         if form.is_valid():
             form.save()
@@ -66,8 +70,9 @@ def add_expense_view(request):
     return render(request, 'dashboard/partials/expense_form.html', {'expense_form': form})
 
 
+@staff_member_required
 def add_sale_view(request):
-    if request.method == 'POST' and request.htmx:
+    if request.method == 'POST' and request.headers.get("HX-Request") == "true":
         form = SaleForm(request.POST)
         if form.is_valid():
             form.save()
@@ -76,8 +81,9 @@ def add_sale_view(request):
     return render(request, 'dashboard/partials/add_sale_form.html', {'sale_form': form})
 
 
+@staff_member_required
 def update_booking_status_view(request, pk):
-    if request.method == 'POST' and request.htmx:
+    if request.method == 'POST' and request.headers.get("HX-Request") == "true":
         booking = get_object_or_404(Booking, pk=pk)
         new_status = request.POST.get('status')
         if new_status in dict(Booking.STATUS_CHOICES).keys():

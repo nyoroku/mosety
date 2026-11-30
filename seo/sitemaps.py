@@ -46,26 +46,31 @@ class StaticViewSitemap(Sitemap):
 
 
 # ---------------- Tours ----------------
-class TourSitemap(Sitemap):
+class CanonicalObjectSitemap(Sitemap):
+    def items(self):
+        from core.models import SiteSettings
+        from .utils import canonical_path
+        base = SiteSettings.get_solo().base_url.rstrip("/")
+        return [obj for obj in self.model.objects.filter(is_active=True, noindex=False)
+                if canonical_path(base, obj.get_absolute_url(), obj.canonical_override) == base + obj.get_absolute_url()]
+
+
+class TourSitemap(CanonicalObjectSitemap):
+    model = MosetyTour
     protocol = 'https'
     changefreq = 'weekly'
     priority = 1.0
-
-    def items(self):
-        return MosetyTour.objects.filter(is_active=True, noindex=False)
 
     def location(self, obj):
         return obj.get_absolute_url()
 
 
 # ---------------- Guide Articles / Field Journal ----------------
-class GuideArticleSitemap(Sitemap):
+class GuideArticleSitemap(CanonicalObjectSitemap):
+    model = GuideArticle
     protocol = 'https'
     changefreq = 'weekly'
     priority = 0.8
-
-    def items(self):
-        return GuideArticle.objects.filter(is_active=True, noindex=False)
 
     def location(self, obj):
         return obj.get_absolute_url()

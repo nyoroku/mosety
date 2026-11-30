@@ -69,7 +69,7 @@ class TestStructuredData(TestCase):
     def test_local_business_schema_structure(self):
         schema = build_local_business_schema(self.site)
         self.assertEqual(schema["@context"], "https://schema.org")
-        self.assertIn("TouristAttraction", schema["@type"])
+        self.assertIn("Organization", schema["@type"])
         self.assertIn("LocalBusiness", schema["@type"])
         self.assertEqual(schema["@id"], "https://mosety.co.ke/#business")
         self.assertEqual(schema["name"], "Mosety Boat Rides Naivasha")
@@ -136,7 +136,7 @@ class TestHomepageShellAndZeroResidue(TestCase):
         # Verify page title and meta description
         self.assertIn("<title>Lake Naivasha Boat Rides", content)
         self.assertIn('<meta name="description"', content)
-        self.assertIn('<link rel="canonical" href="https://mosety.co.ke/"', content)
+        self.assertIn('<link rel="canonical" href="https://www.mosetyboatridesnaivasha.co.ke/"', content)
 
         # Verify Rift Gold tokens in stylesheet link
         self.assertIn('mosety.css', content)
@@ -162,5 +162,5 @@ class TestHomepageShellAndZeroResidue(TestCase):
         response = self.client.get('/robots.txt')
         self.assertEqual(response.status_code, 200)
         content = response.content.decode('utf-8')
-        self.assertIn("Sitemap: https://mosety.co.ke/sitemap.xml", content)
+        self.assertIn("Sitemap: https://www.mosetyboatridesnaivasha.co.ke/sitemap.xml", content)
         self.assertNotIn(''.join(['par', 'adise', 'boatridesnaivasha.com']), content)

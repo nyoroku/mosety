@@ -1,20 +1,40 @@
+from django import forms
 from django.contrib import admin
+from .listing_admin import TourPhotoInline
 from .models import Tour, PriceTier, AddOn
 
 
 class PriceTierInline(admin.TabularInline):
     model = PriceTier
     extra = 1
-    fields = ('label', 'min_guests', 'max_guests', 'pricing_mode', 'amount_kes', 'resident_type', 'is_active', 'sort_order')
+    fields = ('label', 'min_guests', 'max_guests', 'pricing_mode', 'amount_kes', 'amount_usd', 'resident_type', 'valid_from', 'valid_until', 'is_active', 'sort_order')
+
+
+class TourPublicationForm(forms.ModelForm):
+    class Meta:
+        model = Tour
+        fields = "__all__"
+
+    def clean(self):
+        values = super().clean()
+        publishing = values.get("is_active") and (self.instance._state.adding or not self.instance.is_active)
+        if publishing and not all(values.get(key) for key in ("operating_evidence","operating_reviewed_on","schedule","accessibility")):
+            self.add_error("is_active","Record operational approval, schedule and accessibility before publishing this tour.")
+        return values
 
 
 @admin.register(Tour)
 class TourAdmin(admin.ModelAdmin):
+    form = TourPublicationForm
+
+    def get_changeform_initial_data(self,request):
+        return {**super().get_changeform_initial_data(request),"is_active":False,"noindex":True}
+
     list_display = ('name', 'duration_minutes', 'starting_price_kes', 'intent_tag', 'is_featured', 'is_active', 'last_verified_at')
     list_filter = ('is_featured', 'is_active', 'intent_tag')
     search_fields = ('name', 'summary', 'description')
     prepopulated_fields = {'slug': ('name',)}
-    inlines = [PriceTierInline]
+    inlines = [PriceTierInline, TourPhotoInline]
 
     fieldsets = (
         ("Core Identity", {
@@ -27,7 +47,7 @@ class TourAdmin(admin.ModelAdmin):
             "fields": ("highlights", "itinerary", "included", "excluded", "what_to_bring")
         }),
         ("Safety & Policies", {
-            "fields": ("safety_notes", "child_policy", "weather_policy", "cancellation_policy")
+            "fields": ("schedule", "accessibility", "safety_notes", "child_policy", "weather_policy", "cancellation_policy", "operating_evidence", "operating_reviewed_on")
         }),
         ("SEO & Social Metadata", {
             "fields": ("seo_title", "meta_description", "canonical_override", "og_title", "og_description", "og_image", "noindex", "nofollow")

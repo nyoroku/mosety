@@ -1,3 +1,6 @@
+from urllib.parse import urlsplit
+
+
 class UTMMiddleware:
     """
     Captures marketing attribution parameters on the first landing page and persists
@@ -18,9 +21,12 @@ class UTMMiddleware:
                     utm_data[field] = val[:100]
 
             if 'landing_page' not in utm_data:
-                utm_data['landing_page'] = request.build_absolute_uri()[:255]
+                utm_data['landing_page'] = request.build_absolute_uri(request.path)[:255]
             if 'referrer' not in utm_data:
-                utm_data['referrer'] = request.META.get('HTTP_REFERER', '')[:255]
+                try:
+                    utm_data['referrer'] = (urlsplit(request.META.get('HTTP_REFERER', '')).hostname or '')[:255]
+                except ValueError:
+                    utm_data['referrer'] = ''
 
             request.session['utm_data'] = utm_data
             if hasattr(request.session, 'modified'):
