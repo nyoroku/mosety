@@ -1,8 +1,19 @@
 {% extends 'base.html' %}
 {% load static humanize %}
 
-{% block meta_title %}Boat Rides & Tours in Lake Naivasha — Mosety{% endblock %}
-{% block meta_description %}Explore all 7 Lake Naivasha boat rides and commercial charters. Hippo viewing, Crescent Island walks, sunset cruises, and private charters with official pier rates.{% endblock %}
+{% block meta_title %}{{ meta_title }}{% endblock %}
+{% block meta_description %}{{ meta_description }}{% endblock %}
+{% block extra_css %}
+<style>
+  .activity-plan-card { scroll-margin-top: 7rem; }
+  .activity-plan-price { margin-block: 1rem; padding-left: 0.9rem; border-left: 3px solid var(--rift-gold); }
+  .activity-plan-links { flex-wrap: wrap; gap: .75rem; }
+  .activity-plan-details { margin-block: .5rem 1rem; }
+  .activity-plan-details summary { cursor: pointer; color: var(--ink-forest); font-weight: 700; }
+  .activity-plan-details h3 { margin-top: .9rem; }
+  .activity-plan-details li { margin-bottom: .45rem; }
+</style>
+{% endblock %}
 
 {% block content %}
 <section class="section-spacing" style="background: var(--ivory); padding-top: 2.5rem;">
@@ -23,12 +34,12 @@
           Boat Rides & Safaris in Lake Naivasha
         </h1>
         <p style="font-size: 0.9375rem; color: var(--lake-sage); font-weight: 700;">
-          Showing {{ tours|length }} experiences • All depart from Karagita Public Beach Pier
+          Showing {{ experience_count }} experiences
         </p>
+        <p>Compare current rates and planning estimates. Check each experience for its departure, any separate fees and how to request a quote.</p>
       </div>
 
       <div class="activity-plan-links" style="display: flex; flex-wrap: wrap; gap: .65rem;">
-      <a href="{% url 'tours:activity_plans' %}" class="btn btn-sm btn-outline">Compare activities and estimates</a>
       <a href="{{ whatsapp_book_url }}" target="_blank" rel="noopener" class="btn btn-sm btn-primary" style="white-space: nowrap;">
         <i data-lucide="message-circle" style="width: 16px; height: 16px;"></i>
         <span>Ask a Captain on WhatsApp</span>
@@ -43,7 +54,7 @@
                 @click="activeFilter = 'all'" 
                 class="gyg-pill"
                 :class="{ 'is-active': activeFilter === 'all' }">
-          <span>🌟 All Experiences ({{ tours|length }})</span>
+          <span>🌟 All Experiences ({{ experience_count }})</span>
         </button>
         <button type="button" 
                 @click="activeFilter = 'wildlife'" 
@@ -75,6 +86,12 @@
                 :class="{ 'is-active': activeFilter === 'group' }">
           <span>👨‍👩‍👧 Family & Groups</span>
         </button>
+        {% if activities %}
+        <button type="button" @click="activeFilter = 'adventure'" class="gyg-pill"
+                :class="{ 'is-active': activeFilter === 'adventure' }">
+          <span>Cycling &amp; Fishing</span>
+        </button>
+        {% endif %}
       </div>
 
       <!-- GetYourGuide Product Cards Grid -->
@@ -177,6 +194,9 @@
 
           </div>
         </article>
+        {% endfor %}
+        {% for activity in activities %}
+        {% include 'tours/partials/activity_card.html' %}
         {% endfor %}
       </div>
     </div>

@@ -18,7 +18,6 @@ class StaticViewSitemap(Sitemap):
             'pages:privacy',
             'pages:terms',
             'tours:tour_list',
-            'tours:activity_plans',
             'tours:prices',
             'content:crescent_island',
             'content:safety',

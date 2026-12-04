@@ -78,19 +78,30 @@ class ActivityExpansionTests(TestCase):
         with self.assertRaises(ValidationError):
             prepare_landing(ActivityListing.objects.get(candidate_key="M09"))
 
-    def test_all_thirteen_public_plans_have_prices_without_creating_offers(self):
-        response = self.client.get(reverse('tours:activity_plans'), {'utm_source': 'fixture'})
+    def test_all_twenty_appear_in_the_main_catalogue_without_creating_offers(self):
+        for slug in ('crescent-island', 'sunset-cruise', 'private-boat', 'family-boat-ride',
+                     'photography-birding', 'groups-corporate'):
+            Tour.objects.create(slug=slug, name=slug)
+        response = self.client.get(reverse('tours:tour_list'), {'utm_source': 'fixture'})
         self.assertEqual(response.status_code, 200)
         soup = BeautifulSoup(response.content, 'html.parser')
-        cards = soup.select('[data-activity]')
+        grid = soup.select_one('.gyg-card-grid')
+        self.assertEqual(len(grid.find_all('article', recursive=False)), 20)
+        self.assertContains(response, 'Showing 20 experiences')
+        cards = grid.select('[data-activity]')
         self.assertEqual([card['data-activity'] for card in cards], [f'M{n:02}' for n in range(8, 21)])
         self.assertTrue(all('KES' in card.get_text() for card in cards))
         self.assertIn('Current boat rate', soup.select_one('[data-activity="M09"]').get_text())
         self.assertIn('Planning estimate', soup.select_one('[data-activity="M11"]').get_text())
-        self.assertTrue(soup.select_one('link[rel=canonical]')['href'].endswith('/activities/'))
-        self.assertContains(self.client.get('/sitemap.xml'), '/activities/</loc>')
+        self.assertEqual(soup.select_one('[data-activity="M11"]')['data-filters'], 'adventure')
+        self.assertTrue(soup.select_one('link[rel=canonical]')['href'].endswith('/boat-rides/'))
+        sitemap = self.client.get('/sitemap.xml')
+        self.assertContains(sitemap, '/boat-rides/</loc>', count=1)
+        self.assertNotContains(sitemap, '/activities/</loc>')
+        self.assertRedirects(self.client.get('/activities/?utm_source=fixture'),
+                             '/boat-rides/?utm_source=fixture', status_code=301)
         self.assertEqual(eligible_records(ActivityListing.objects.all()), [])
-        self.assertEqual(Tour.objects.count(), 1)
+        self.assertEqual(Tour.objects.count(), 7)
 
     def test_planning_enquiry_preserves_activity_without_creating_a_numeric_quote(self):
         url = reverse('book_lead')

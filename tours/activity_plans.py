@@ -11,6 +11,15 @@ from django.urls import reverse
 from .listings import ActivityListing
 
 
+PLAN_FILTERS = {
+    'M08': 'wildlife private', 'M09': 'wildlife private', 'M10': 'crescent_island',
+    'M11': 'adventure', 'M12': 'crescent_island wildlife', 'M13': 'wildlife private',
+    'M14': 'wildlife private', 'M15': 'adventure private', 'M16': 'wildlife group',
+    'M17': 'sunset private', 'M18': 'private group', 'M19': 'wildlife group',
+    'M20': 'wildlife private',
+}
+
+
 @lru_cache(maxsize=1)
 def public_estimates():
     path = Path(settings.BASE_DIR) / 'docs/seo/activity-public-estimates.json'
@@ -29,6 +38,10 @@ class ActivityPlan:
     @property
     def title(self):
         return self.profile.get('proposed_title') or self.listing.title
+
+    @property
+    def categories(self):
+        return PLAN_FILTERS.get(self.listing.candidate_key, '')
 
     @property
     def current_option(self):

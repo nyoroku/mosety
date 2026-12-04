@@ -73,7 +73,7 @@ class ActivityAdmin(admin.ModelAdmin):
             if obj.catalogue_scope and obj.status != 'inactive' and obj.candidate_key in public_estimates():
                 return format_html(
                     '<a href="{}">Open private activity brief</a> · <a href="{}#{}">View public planning entry</a>',
-                    preview_url, reverse('tours:activity_plans'), obj.candidate_slug,
+                    preview_url, reverse('tours:tour_list'), obj.candidate_slug,
                 )
             return format_html(
                 '<a href="{}">Open private activity brief</a>',

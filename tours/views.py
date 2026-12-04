@@ -1,6 +1,6 @@
 from decimal import Decimal
 from django.shortcuts import render, get_object_or_404
-from django.views.generic import ListView, DetailView, TemplateView, View
+from django.views.generic import ListView, DetailView, RedirectView, TemplateView, View
 from django.http import HttpResponse, JsonResponse
 from django.utils import timezone
 from .models import AddOn, Tour, PriceTier, TourPhoto
@@ -8,27 +8,13 @@ from core.models import SiteSettings
 from content.models import GuideArticle
 from django.db.models import Prefetch, Q
 from seo.utils import build_breadcrumb_schema, build_faq_schema, render_json_ld, clean_canonical_url, build_tour_schema
+from .activity_plans import get_activity_plans
 
 
-class ActivityPlansView(TemplateView):
-    template_name = 'tours/activity_plans.html'
-
-    def get_context_data(self, **kwargs):
-        from .activity_plans import get_activity_plans
-
-        context = super().get_context_data(**kwargs)
-        site = SiteSettings.get_solo()
-        canonical = clean_canonical_url(self.request)
-        context.update(
-            activities=get_activity_plans(),
-            canonical_url=canonical,
-            meta_title='Lake Naivasha Activities & Planning Prices | Mosety',
-            meta_description='Compare 13 Lake Naivasha activities, from early wildlife cruises to cycling, birding and hotel pickup. See KES planning prices and request a quote.',
-            breadcrumb_schema=render_json_ld(build_breadcrumb_schema([
-                {'name': 'Home', 'url': '/'}, {'name': 'Lake Naivasha activities', 'url': canonical},
-            ], site)),
-        )
-        return context
+class ActivityPlansRedirect(RedirectView):
+    pattern_name = 'tours:tour_list'
+    permanent = True
+    query_string = True
 
 
 class TourListView(ListView):
@@ -45,11 +31,14 @@ class TourListView(ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         site = SiteSettings.get_solo()
+        activities = get_activity_plans()
         context.update({
-            'meta_title': f"Lake Naivasha Boat Rides & Safaris — {site.business_name}",
+            'activities': activities,
+            'experience_count': len(context['tours']) + len(activities),
+            'meta_title': f"Lake Naivasha Boat Rides & Activities — {site.business_name}",
             'meta_description': (
-                "Compare guided boat ride experiences on Lake Naivasha. "
-                "Hippo safaris, Crescent Island transfers, sunset cruises and private charters with clear dock pricing."
+                "Compare Lake Naivasha boat rides and activities, including wildlife safaris, Crescent Island, "
+                "sunset cruises, cycling and group outings. See current rates and planning estimates."
             ),
         })
         return context

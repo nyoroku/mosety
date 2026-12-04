@@ -4,7 +4,7 @@ from . import views
 app_name = 'tours'
 
 urlpatterns = [
-    path('activities/', views.ActivityPlansView.as_view(), name='activity_plans'),
+    path('activities/', views.ActivityPlansRedirect.as_view(), name='activity_plans'),
     path('boat-rides/', views.TourListView.as_view(), name='tour_list'),
     path('boat-rides/<slug:slug>/', views.TourDetailView.as_view(), name='tour_detail'),
     path('find-your-ride/', views.FindYourRideView.as_view(), name='find_your_ride'),

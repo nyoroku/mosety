@@ -1,6 +1,6 @@
 # Mosety activity planning prices
 
-Mosety authorized website publication of the thirteen expansion briefs with estimates on 4 December 2026. The public collection uses `/activities/` and the existing Rift Gold page components. Six overlapping briefs link back to the relevant tour. Three can use an existing published rate and the other ten request a quote through the normal enquiry form. Planning amounts stay separate from verified tour prices, numeric booking totals and Google Activities export. Staff can open the website entry and private brief from Django admin.
+Mosety authorized website publication of the thirteen expansion briefs with estimates on 4 December 2026. The thirteen appear in the same grid as the seven established tours on `/boat-rides/`. The former `/activities/` URL permanently redirects to the main catalogue and preserves query parameters. Six overlapping briefs link back to the relevant tour. Three can use an existing published rate and the other ten request a quote through the normal enquiry form. Planning amounts stay separate from verified tour prices, numeric booking totals and Google Activities export. Staff can open the website entry and private brief from Django admin.
 
 ## Benchmark basis
 
@@ -28,4 +28,4 @@ Park entry and cycling charges depend on visitor category. The bike-based estima
 
 ## Production verification
 
-The release was deployed on 4 December 2026. All 89 tests passed locally and on PythonAnywhere. No migration was needed. The published collection shows 13 activities and provides a canonical URL in the XML sitemap. The seven established tours, their booking pages and the 11 existing price rows passed the server checks. All 13 public enquiry links returned HTTP 200. Keyboard and layout checks passed on desktop and mobile, including mobile with JavaScript turned off. [Published catalogue](https://www.mosetyboatridesnaivasha.co.ke/activities/) · [Application commit](https://github.com/nyoroku/mosety/commit/56b8197b091f8f03a3bb2a7a4bbb3f21565b9712) · [Production evidence](activity-public-estimates-production.json)
+The first release was deployed on 4 December 2026. All 89 tests passed locally and on PythonAnywhere. No migration was needed. The seven established tours, their booking pages and the 11 existing rate rows passed the server checks. All 13 public enquiry links returned HTTP 200. Keyboard and layout checks passed on desktop and mobile, including mobile with JavaScript turned off. [Main catalogue](https://www.mosetyboatridesnaivasha.co.ke/boat-rides/) · [Initial release evidence](activity-public-estimates-production.json)
