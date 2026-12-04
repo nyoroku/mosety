@@ -92,7 +92,9 @@
           
           <!-- Media Container -->
           <a href="{{ tour.get_absolute_url }}" class="gyg-card-media" aria-label="{{ tour.name }}">
-            {% if tour.hero_image %}
+            {% if tour.card_photos.0 %}
+            <img src="{{ tour.card_photos.0.image.url }}" alt="{{ tour.card_photos.0.alt }}" width="{{ tour.card_photos.0.width }}" height="{{ tour.card_photos.0.height }}" loading="lazy">
+            {% elif tour.hero_image %}
             <img src="{{ tour.hero_image.url }}" alt="{{ tour.name }}" loading="lazy">
             {% else %}
             <img src="{% static 'images/gallery/naivasha-boat-passenger.jpeg' %}" alt="{{ tour.name }}" loading="lazy">

@@ -3,10 +3,10 @@ from django.shortcuts import render, get_object_or_404
 from django.views.generic import ListView, DetailView, TemplateView, View
 from django.http import HttpResponse, JsonResponse
 from django.utils import timezone
-from .models import Tour, PriceTier
+from .models import AddOn, Tour, PriceTier, TourPhoto
 from core.models import SiteSettings
 from content.models import GuideArticle
-from django.db.models import Q
+from django.db.models import Prefetch, Q
 from seo.utils import build_breadcrumb_schema, build_faq_schema, render_json_ld, clean_canonical_url, build_tour_schema
 
 
@@ -16,7 +16,10 @@ class TourListView(ListView):
     context_object_name = 'tours'
 
     def get_queryset(self):
-        return Tour.objects.filter(is_active=True).prefetch_related('price_tiers').order_by('sort_order', 'name')
+        images = TourPhoto.objects.filter(approved=True, is_hero=True).exclude(alt="").exclude(rights="")
+        return Tour.objects.filter(is_active=True).prefetch_related(
+            "price_tiers", Prefetch("gallery", queryset=images, to_attr="card_photos"),
+        ).order_by("sort_order", "name")
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -52,7 +55,8 @@ class TourDetailView(DetailView):
         context["meta_description"] = tour.meta_description or tour.summary
         context['tour_whatsapp_url'] = site.build_whatsapp_url(wa_message)
 
-        context['gallery'] = tour.gallery.filter(approved=True).exclude(alt="").exclude(rights="")
+        context['gallery'] = list(tour.gallery.filter(approved=True).exclude(alt="").exclude(rights=""))
+        context['activity_hero'] = next((photo for photo in context["gallery"] if photo.is_hero), None)
         context['related_tours'] = Tour.objects.filter(is_active=True).exclude(id=tour.id).order_by('sort_order')[:3]
         context['faqs'] = tour.faqs.filter(is_active=True)
         context['related_articles'] = tour.guide_articles.filter(is_active=True).order_by('-is_featured', '-published_at')[:4]
@@ -166,11 +170,28 @@ class PriceEstimateView(View):
         if not tour:
             tour = Tour.objects.filter(is_active=True).order_by('sort_order').first()
 
-        from .pricing import estimate_boat_price
+        from .pricing import estimate_boat_price, quote_option
         try:
             from datetime import date
             travel_date = date.fromisoformat(params["trip_date"]) if params.get("trip_date") else None
-            quote = estimate_boat_price(tour, party_size, booking_type, travel_date)
+            option_id = params.get("option")
+            if option_id:
+                if not option_id.isascii() or not option_id.isdecimal() or len(option_id) > 18:
+                    raise ValueError("Choose a valid rate option.")
+                option = PriceTier.objects.filter(pk=int(option_id),tour=tour, tour__is_active=True,
+                    verified_on__isnull=False, is_active=True).exclude(source_record="").first()
+                if not option:
+                    raise ValueError("That rate option is unavailable.")
+                ids = params.getlist("extras")
+                if any(not item.isascii() or not item.isdecimal() or len(item)>18 for item in ids):
+                    raise ValueError("Choose valid extras.")
+                extras = list(AddOn.objects.filter(pk__in={int(i) for i in ids}, eligible_tours=tour, is_active=True))
+                if len(extras) != len(set(ids)):
+                    raise ValueError("An extra is unavailable.")
+                quote = quote_option(option, party_size, travel_date, visitor_type=params.get("visitor_type","ALL"),
+                    selected_time=params.get("preferred_time",""), pickup_zone=params.get("pickup_zone",""), extras=extras)
+            else:
+                quote = estimate_boat_price(tour, party_size, booking_type, travel_date)
         except ValueError as exc:
             return HttpResponse(str(exc), status=400)
         chosen_tier = quote['tier']
@@ -189,6 +210,7 @@ class PriceEstimateView(View):
             'tour': tour,
             'tier': chosen_tier,
             'boat_count': quote['boat_count'],
+            'quote_snapshot': quote['snapshot'],
             'party_size': party_size,
             'adults': adults,
             'children': children,

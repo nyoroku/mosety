@@ -4,7 +4,17 @@
   <h2>Rate options</h2>
   <ul>
   {% for rate in tour.public_rate_options %}
-    <li><strong>{{ rate.label }}</strong> · KES {{ rate.amount_kes|floatformat:"-2"|intcomma }} {{ rate.get_pricing_mode_display|lower }} · {{ rate.min_guests }}–{{ rate.max_guests }} guests{% if rate.resident_type != 'ALL' %} · {{ rate.get_resident_type_display }}{% endif %}</li>
+    <li>
+      <strong>{{ rate.label }}</strong> · KES {{ rate.amount_kes|floatformat:"-2"|intcomma }} {{ rate.get_pricing_mode_display|lower }}
+      · {{ rate.min_guests }}–{{ rate.max_guests }} guests{% if rate.resident_type != 'ALL' %} · {{ rate.get_resident_type_display }}{% endif %}
+      {% if rate.duration_minutes %} · {{ rate.duration_minutes }} minutes{% endif %}
+      {% if rate.charges_confirmed %}<p>Minimum payable for {{ rate.min_guests }} guest{{ rate.min_guests|pluralize }} · <span data-option-price="{{ rate.pk }}">KES {{ rate.minimum_payable|floatformat:"-2"|intcomma }}</span></p>{% endif %}
+      {% if rate.charge_items %}<ul>{% for item in rate.charge_items %}<li>{{ item.name }} · {% if item.included %}Included{% else %}KES {{ item.amount }} per {{ item.basis }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+      {% if rate.included_items %}<p>Included · {{ rate.included_items|linebreaksbr }}</p>{% endif %}
+      {% if rate.excluded_items %}<p>Excluded · {{ rate.excluded_items|linebreaksbr }}</p>{% endif %}
+      {% if rate.cancellation_terms %}<p>{{ rate.cancellation_terms }}</p>{% endif %}
+      <a class="btn btn-sm btn-outline" href="{% url 'book_tour_lead' slug=tour.slug %}?option={{ rate.pk }}">Request {{ rate.label }}</a>
+    </li>
   {% endfor %}
   </ul>
   <p>Ask Mosety to confirm the rate option, party size and any separate charges for your date.</p>

@@ -234,12 +234,21 @@ from tours.models import Tour as MosetyTour
 class BookLeadView(View):
     def get(self, request, *args, **kwargs):
         tour_slug = kwargs.get('slug') or request.GET.get('tour')
-        initial = {}
+        from uuid import uuid4
+        initial = {"request_key": uuid4()}
         selected_tour = None
         if tour_slug:
             selected_tour = MosetyTour.objects.filter(slug=tour_slug, is_active=True).first()
             if selected_tour:
                 initial['tour'] = selected_tour
+                option_id = request.GET.get("option", "")
+                if option_id.isascii() and option_id.isdecimal() and len(option_id) < 19:
+                    option = selected_tour.price_tiers.filter(pk=int(option_id), is_active=True,
+                        verified_on__isnull=False).exclude(source_record="").first()
+                    if option:
+                        initial["option"] = option
+                        initial["booking_type"] = "SHARED" if option.pricing_mode == "PER_PERSON" else "PRIVATE"
+
 
         from datetime import date
         from django.utils import timezone
@@ -284,16 +293,35 @@ class BookLeadView(View):
             lead.landing_page = utm.get('landing_page', '')
             lead.referrer = utm.get('referrer', '')
 
-            # Compute estimate total
-            if lead.tour:
+            # A submitted option was re-priced by the form with no client-supplied amount.
+            quote = getattr(form, "option_quote", None)
+            if quote is None and lead.tour:
                 from tours.pricing import estimate_boat_price
                 try:
-                    lead.estimated_total = estimate_boat_price(lead.tour, lead.adults + lead.children, lead.booking_type, lead.trip_date)['total_kes']
+                    quote = estimate_boat_price(lead.tour, lead.adults + lead.children, lead.booking_type, lead.trip_date)
                 except ValueError:
-                    # Keep the inquiry, but leave the amount unset for a team quote.
-                    lead.estimated_total = None
+                    pass  # An unpriced enquiry is valid.
 
-            lead.save()
+            if quote:
+                lead.estimated_total = quote["total_kes"]
+                lead.quote_snapshot = quote["snapshot"]
+                lead.option = quote["tier"]
+            lead.request_key = form.cleaned_data.get("request_key")
+            from django.db import IntegrityError, transaction
+            try:
+                with transaction.atomic():
+                    lead.save(force_insert=True)
+            except IntegrityError:
+                existing = BookingLead.objects.filter(request_key=lead.request_key).first() if lead.request_key else None
+                if existing is None:
+                    raise
+                fields = ("name", "phone", "email", "tour_id", "trip_date", "preferred_time",
+                          "adults", "children", "notes", "visitor_type", "pickup_zone", "child_ages", "option_id", "booking_type")
+                if (any(getattr(existing, key) != getattr(lead, key) for key in fields)
+                        or existing.quote_snapshot.get("extras") != lead.quote_snapshot.get("extras")):
+                    form.add_error(None, "This request was already used. Open a new enquiry to change the details.")
+                    return self.form_errors(request, form, site)
+                lead = existing
             wa_url = lead.build_whatsapp_continuation_url(site)
 
             context = {
@@ -305,5 +333,8 @@ class BookLeadView(View):
                 return render(request, 'bookings/partials/booking_success.html', context)
             return render(request, 'bookings/booking_success.html', context)
 
+        return self.form_errors(request, form, site)
+
+    def form_errors(self, request, form, site):
         template = 'bookings/partials/enquiry_form.html' if request.headers.get('HX-Request') == 'true' else 'bookings/book.html'
         return render(request, template, {'form': form, 'site': site})

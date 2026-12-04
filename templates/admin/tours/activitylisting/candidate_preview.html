@@ -1,0 +1,21 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p><strong>Private editorial preview</strong> · {{ listing.candidate_key }} · {{ listing.get_status_display }}</p>
+<p>{{ brief.proposed_title|default:listing.title }} · {{ brief.minutes }} planned minutes{% if brief.min %} · {{ brief.min }}–{{ brief.max }} proposed guests{% endif %}</p>
+<p>{% if brief.proposed_kes %}Internal rate proposal · KES {{ brief.proposed_kes }} per boat{% else %}Quote required{% endif %}</p>
+{% if listing.variant_of %}<p>Existing product for overlap review · {{ listing.variant_of.name }}</p>{% endif %}
+{% if listing.selected_rate %}<p>Reconciled option · {{ listing.selected_rate.label }}</p>{% endif %}
+<p>{{ brief.summary }}</p>
+<p>{{ brief.description }}</p>
+<h2>Highlights</h2><ul>{% for line in brief.highlights %}<li>{{ line }}</li>{% endfor %}</ul>
+<h2>Illustrative itinerary</h2>
+<ol>{% for step in brief.steps %}<li><strong>{{ step.heading }}</strong>{% if step.minutes %} · {{ step.minutes }} min{% endif %}{% if step.description %}<p>{{ step.description }}</p>{% endif %}</li>{% endfor %}</ol>
+<h2>Proposed inclusions</h2><ul>{% for line in brief.included %}<li>{{ line }}</li>{% endfor %}</ul>
+<h2>Exclusions</h2><ul>{% for line in brief.excluded %}<li>{{ line }}</li>{% endfor %}</ul>
+<h2>Meeting point</h2><p>{{ brief.meeting }}</p>
+<h2>Before travel</h2><p>{{ brief.important_information }}</p>
+<h2>FAQs</h2>{% for item in brief.faqs %}<p><strong>{{ item.question }}</strong> {{ item.answer }}</p>{% endfor %}
+<h2>Gallery brief</h2><p>{{ brief.gallery_brief }}</p>
+<h2>Search metadata</h2><p>{{ brief.seo_title }}</p><p>{{ brief.meta_description }}</p>
+<h2>Operational approval still required</h2><p>{{ brief.approval_gate|default:listing.blockers }}</p>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% if tour.structured_itinerary %}
+<section class="card growth-guide" aria-label="Itinerary">
+  <h2>Itinerary</h2>
+  <ol>
+  {% for step in tour.structured_itinerary %}
+    <li><strong>{{ step.heading }}</strong>{% if step.minutes %} · {{ step.minutes }} min{% endif %}{% if step.location %} · {{ step.location }}{% endif %}
+    {% if step.description %}<p>{{ step.description }}</p>{% endif %}</li>
+  {% endfor %}
+  </ol>
+</section>
+{% endif %}

@@ -1,0 +1,1053 @@
+[
+  {
+    "key": "M08",
+    "id": "mosety-t03",
+    "slug": "sunrise-wildlife-cruise",
+    "title": "Early Morning Sunrise Wildlife Cruise",
+    "category": "wildlife",
+    "variant": "hippo-bird-safari",
+    "rate": "",
+    "blocker": "Check the earliest lawful launch, visibility, jacket fit and captain coverage.",
+    "profile": {
+      "summary": "Watch the light change over Lake Naivasha on a private cruise planned around safe daylight.",
+      "description": "Begin at the water’s edge as daylight opens up the shoreline. Your captain chooses a sheltered route based on conditions, leaving time to watch feeding birds and frame reflections. If cloud hides the sunrise, use that time to look for movement among the reeds. Bring a warm layer and confirm the meeting time the day before.",
+      "minutes": 90,
+      "min": 1,
+      "max": 7,
+      "proposed_kes": 5000,
+      "basis": "PER_BOAT",
+      "meeting": "Confirm the exact meeting point with Mosety before travel.",
+      "steps": [
+        {
+          "minutes": 10,
+          "heading": "Meet and fit equipment",
+          "description": "Agree on the meeting contact and fit jackets before you move out."
+        },
+        {
+          "minutes": 30,
+          "heading": "Cruise in early daylight",
+          "description": "Follow the skipper’s sheltered early-light route."
+        },
+        {
+          "minutes": 35,
+          "heading": "Watch the wetland from the boat",
+          "description": "Pause where safe and watch the reeds for birds and changing reflections."
+        },
+        {
+          "minutes": 15,
+          "heading": "Return to the landing",
+          "description": "Allow time to disembark before onward plans."
+        }
+      ],
+      "highlights": [
+        "Early light",
+        "Wetland bird activity",
+        "Time for photographs"
+      ],
+      "included": [
+        "Private boat and captain",
+        "Fuel and fitted life jackets"
+      ],
+      "excluded": [
+        "Breakfast",
+        "Hotel transfers",
+        "Camera equipment"
+      ],
+      "faqs": [
+        {
+          "question": "Is sunrise guaranteed?",
+          "answer": "No. Weather, visibility and safe operating hours govern departure."
+        },
+        {
+          "question": "When is my booking confirmed?",
+          "answer": "Mosety confirms the date, approved arrangements and complete price after reviewing your enquiry."
+        }
+      ],
+      "gallery_brief": "Early light at the pier, wide lake view, birds, boat and captain",
+      "seo_title": "Early Morning Sunrise Wildlife Cruise | Mosety",
+      "meta_description": "Watch the light change over Lake Naivasha on a private cruise planned around safe daylight.",
+      "related_guides": [
+        "/plan-your-visit/getting-here/",
+        "/questions/",
+        "/prices/"
+      ],
+      "proposed_title": "Early Morning Sunrise Wildlife Cruise",
+      "important_information": "Bring a warm layer, covered shoes and a protective camera bag. Confirm daylight and weather before meeting.",
+      "attraction": "",
+      "approval_gate": "Check the earliest lawful launch, visibility, jacket fit and captain coverage."
+    }
+  },
+  {
+    "key": "M09",
+    "id": "mosety-t02",
+    "slug": "extended-wildlife-boat-safari",
+    "title": "Two-Hour Extended Wildlife Boat Safari",
+    "category": "wildlife",
+    "variant": "hippo-bird-safari",
+    "rate": "Extended Private Boat (2 Hours)",
+    "blocker": "Reuse the existing two-hour rate. A separate listing requires an approved distinct route.",
+    "profile": {
+      "summary": "Allow two hours for private wildlife viewing and photographs on Lake Naivasha.",
+      "description": "Take more time to scan the reeds and watch what happens between sightings. Ask your captain which permitted sections are suitable for the day’s conditions. The longer circuit can include pauses to observe a habitat or compose a photograph. The trip returns to the original landing without stopping on Crescent Island.",
+      "minutes": 120,
+      "min": 1,
+      "max": 7,
+      "proposed_kes": 6000,
+      "basis": "PER_BOAT",
+      "meeting": "Confirm the exact meeting point with Mosety before travel.",
+      "steps": [
+        {
+          "minutes": 10,
+          "heading": "Safety briefing",
+          "description": "Review the route and agree how much time to reserve for viewing."
+        },
+        {
+          "minutes": 35,
+          "heading": "Observe from open water",
+          "description": "Watch water and shoreline from a safe position."
+        },
+        {
+          "minutes": 35,
+          "heading": "Explore the permitted shoreline",
+          "description": "Follow a different permitted section if conditions allow."
+        },
+        {
+          "minutes": 30,
+          "heading": "Pause for birding and photographs",
+          "description": "Use quiet intervals to watch behaviour or frame photographs."
+        },
+        {
+          "minutes": 10,
+          "heading": "Back to the departure point",
+          "description": "Check belongings and disembark at the original pier."
+        }
+      ],
+      "highlights": [
+        "Two hours aboard",
+        "More observation time",
+        "Private pace"
+      ],
+      "included": [
+        "Private boat and fuel",
+        "Captain and fitted life jackets"
+      ],
+      "excluded": [
+        "Island landing or admission",
+        "Meals",
+        "Additional charter time"
+      ],
+      "faqs": [
+        {
+          "question": "Is there an island stop?",
+          "answer": "This option stays on the lake and returns to the original landing."
+        },
+        {
+          "question": "When is my booking confirmed?",
+          "answer": "Mosety confirms the date, approved arrangements and complete price after reviewing your enquiry."
+        }
+      ],
+      "gallery_brief": "Wide shoreline, wildlife at a distance, reeds, boat and skipper",
+      "seo_title": "Two-Hour Extended Wildlife Boat Safari | Mosety",
+      "meta_description": "Allow two hours for private wildlife viewing and photographs on Lake Naivasha.",
+      "related_guides": [
+        "/plan-your-visit/getting-here/",
+        "/questions/",
+        "/prices/"
+      ],
+      "proposed_title": "Two-Hour Extended Wildlife Boat Safari",
+      "important_information": "Bring water, sun protection and optional binoculars. The skipper can shorten or adjust the route for weather.",
+      "attraction": "",
+      "approval_gate": "Reuse the existing two-hour rate. A separate listing requires an approved distinct route."
+    }
+  },
+  {
+    "key": "M10",
+    "id": "mosety-t07",
+    "slug": "crescent-island-return-boat-transfer",
+    "title": "Crescent Island Scenic Return Boat Transfer",
+    "category": "transfer",
+    "variant": "crescent-island",
+    "rate": "Boat Charter (Transfer + 2hr Waiting)",
+    "blocker": "Reuse the private return option. Verify actual sailing time, wait window, landing access and missed pickup terms.",
+    "profile": {
+      "summary": "Take a return boat to Crescent Island and arrange the collection time before going ashore.",
+      "description": "Use the crossing as transport to the sanctuary. Meet the captain at the agreed landing, check your return contact and ask where the boat will collect you. Pay sanctuary admission directly and explore at the pace permitted by its staff. Allow for changes in sailing time when arranging onward travel.",
+      "minutes": 150,
+      "min": 1,
+      "max": 7,
+      "proposed_kes": 5000,
+      "basis": "PER_BOAT",
+      "meeting": "Confirm the exact meeting point with Mosety before travel.",
+      "steps": [
+        {
+          "minutes": 10,
+          "heading": "Check in and agree the pickup",
+          "description": "Reconfirm the return contact and waiting terms."
+        },
+        {
+          "minutes": null,
+          "heading": "Cross to the sanctuary landing",
+          "description": "Follow the captain to the permitted island landing."
+        },
+        {
+          "minutes": null,
+          "heading": "Explore independently during the agreed window",
+          "description": "Pay the sanctuary and follow instructions on walking routes."
+        },
+        {
+          "minutes": null,
+          "heading": "Meet the captain for the return crossing",
+          "description": "Use the agreed point and time to meet the returning boat."
+        }
+      ],
+      "highlights": [
+        "Return boat",
+        "Agreed collection point",
+        "Independent island visit"
+      ],
+      "included": [
+        "Approved return crossing",
+        "Captain, fuel and booked waiting window"
+      ],
+      "excluded": [
+        "Sanctuary admission",
+        "Island guide",
+        "Extra waiting and transfers"
+      ],
+      "faqs": [
+        {
+          "question": "How do I arrange the return?",
+          "answer": "Confirm the landing, time and captain’s contact before disembarking."
+        },
+        {
+          "question": "When is my booking confirmed?",
+          "answer": "Mosety confirms the date, approved arrangements and complete price after reviewing your enquiry."
+        }
+      ],
+      "gallery_brief": "Departure point, crossing, approved landing, island shoreline and boat",
+      "seo_title": "Crescent Island Scenic Return Boat Transfer | Mosety",
+      "meta_description": "Take a return boat to Crescent Island and arrange the collection time before going ashore.",
+      "related_guides": [
+        "/plan-your-visit/getting-here/",
+        "/questions/",
+        "/prices/"
+      ],
+      "proposed_title": "Crescent Island Scenic Return Boat Transfer",
+      "important_information": "Bring walking shoes and the means to pay the sanctuary directly. Save the boat’s return contact.",
+      "attraction": "Crescent Island Game Sanctuary",
+      "approval_gate": "Reuse the private return option. Verify actual sailing time, wait window, landing access and missed pickup terms."
+    }
+  },
+  {
+    "key": "M11",
+    "id": "mosety-t08",
+    "slug": "hells-gate-cycling-boat-safari",
+    "title": "Hell’s Gate Cycling and Lake Naivasha Boat Safari",
+    "category": "combined",
+    "variant": "",
+    "rate": "",
+    "blocker": "Confirm KWS routes and admission, licensed transport, rental supplier, fitness limits and all mandatory charges.",
+    "profile": {
+      "summary": "Combine a permitted Hell’s Gate cycling route with a guided Lake Naivasha boat ride.",
+      "description": "Start by confirming your bicycle size and the permitted park route. The cycling leg leaves time for breaks and changes in conditions. After lunch, transfer to the lake for a separate briefing and guided boat outing. Review the final quote for park entry, bicycle hire and transport, since each affects the full day and total cost.",
+      "minutes": 420,
+      "min": null,
+      "max": null,
+      "proposed_kes": null,
+      "basis": "QUOTE",
+      "meeting": "Confirm the exact meeting point with Mosety before travel.",
+      "steps": [
+        {
+          "minutes": 30,
+          "heading": "Meet and transfer",
+          "description": "Meet the driver and review the order of stops."
+        },
+        {
+          "minutes": 30,
+          "heading": "Enter the park and fit equipment",
+          "description": "Fit a bicycle and helmet after the park entry check."
+        },
+        {
+          "minutes": 150,
+          "heading": "Cycle an approved route",
+          "description": "Follow the approved cycling section at a pace suitable for the party."
+        },
+        {
+          "minutes": 60,
+          "heading": "Break for lunch",
+          "description": "Leave time to rest and eat before travelling to the lake."
+        },
+        {
+          "minutes": 45,
+          "heading": "Travel to the lake",
+          "description": "Rejoin the driver and travel to the agreed boat landing."
+        },
+        {
+          "minutes": 60,
+          "heading": "Take the wildlife boat ride",
+          "description": "Receive a separate briefing and go out with the captain."
+        },
+        {
+          "minutes": 45,
+          "heading": "Return to the agreed finish",
+          "description": "Complete the agreed drop-off."
+        }
+      ],
+      "highlights": [
+        "Two landscapes in one day",
+        "Equipment fitting",
+        "Separate lake briefing"
+      ],
+      "included": [
+        "Approved transfers and equipment in the agreed package",
+        "Boat, skipper and safety equipment"
+      ],
+      "excluded": [
+        "Meals unless booked",
+        "Personal purchases",
+        "Optional gratuities"
+      ],
+      "faqs": [
+        {
+          "question": "Can I skip cycling?",
+          "answer": "Ask about an approved alternative before requesting the trip."
+        },
+        {
+          "question": "When is my booking confirmed?",
+          "answer": "Mosety confirms the date, approved arrangements and complete price after reviewing your enquiry."
+        }
+      ],
+      "gallery_brief": "Permitted cycling route, bikes and helmets, park landscape, boat and meeting point",
+      "seo_title": "Hell’s Gate Cycling and Lake Naivasha Boat Safari | Mosety",
+      "meta_description": "Combine a permitted Hell’s Gate cycling route with a guided Lake Naivasha boat ride.",
+      "related_guides": [
+        "/plan-your-visit/getting-here/",
+        "/questions/",
+        "/prices/"
+      ],
+      "proposed_title": "Hell’s Gate Cycling and Lake Naivasha Boat Safari",
+      "important_information": "Ask about cycling ability, sizing, water and the current park access rules when booking. Bring suitable shoes.",
+      "attraction": "Hell’s Gate National Park",
+      "approval_gate": "Confirm KWS routes and admission, licensed transport, rental supplier, fitness limits and all mandatory charges."
+    }
+  },
+  {
+    "key": "M12",
+    "id": "mosety-t09",
+    "slug": "half-day-lake-crescent-island-safari",
+    "title": "Half-Day Lake Safari and Crescent Island Visit",
+    "category": "combined",
+    "variant": "",
+    "rate": "",
+    "blocker": "Approve the longer lake circuit, island access and turnaround time. Establish a compulsory all-in listing total.",
+    "profile": {
+      "summary": "Pair a longer guided lake circuit with an independent or separately guided visit to Crescent Island.",
+      "description": "Spend the first part of the outing on the water, watching the shoreline before crossing to Crescent Island. At landing, check the sanctuary’s walking guidance and your scheduled return. This plan gives the island visit its own window while keeping time for an extended lake circuit. Confirm whether your quote covers the boat alone or any separately arranged services.",
+      "minutes": 240,
+      "min": 1,
+      "max": 7,
+      "proposed_kes": 10000,
+      "basis": "PER_BOAT",
+      "meeting": "Confirm the exact meeting point with Mosety before travel.",
+      "steps": [
+        {
+          "minutes": 10,
+          "heading": "Meet and agree the schedule",
+          "description": "Confirm the return plan and sanctuary requirements."
+        },
+        {
+          "minutes": 80,
+          "heading": "Explore the lake and cross",
+          "description": "Take the longer permitted circuit before crossing to the island."
+        },
+        {
+          "minutes": 120,
+          "heading": "Allow time for the sanctuary visit",
+          "description": "Use the agreed period for your sanctuary visit."
+        },
+        {
+          "minutes": 30,
+          "heading": "Return to the mainland",
+          "description": "Meet at the agreed point and cross back to the mainland."
+        }
+      ],
+      "highlights": [
+        "Extended lake circuit",
+        "Separate island window",
+        "One return plan"
+      ],
+      "included": [
+        "Private safari and return transfer",
+        "Agreed waiting window"
+      ],
+      "excluded": [
+        "Admission or island guide unless confirmed",
+        "Meals and road transfers"
+      ],
+      "faqs": [
+        {
+          "question": "How does it differ from the return transfer?",
+          "answer": "The proposed half-day combines a longer lake circuit with time ashore."
+        },
+        {
+          "question": "When is my booking confirmed?",
+          "answer": "Mosety confirms the date, approved arrangements and complete price after reviewing your enquiry."
+        }
+      ],
+      "gallery_brief": "Open water, wetland habitat, permitted trail, landing and boat",
+      "seo_title": "Half-Day Lake Safari and Crescent Island Visit | Mosety",
+      "meta_description": "Pair a longer guided lake circuit with an independent or separately guided visit to Crescent Island.",
+      "related_guides": [
+        "/plan-your-visit/getting-here/",
+        "/questions/",
+        "/prices/"
+      ],
+      "proposed_title": "Half-Day Lake Safari and Crescent Island Visit",
+      "important_information": "Pack water, sun protection and walking shoes. Ask about the actual access and walking terrain.",
+      "attraction": "Crescent Island Game Sanctuary",
+      "approval_gate": "Approve the longer lake circuit, island access and turnaround time. Establish a compulsory all-in listing total."
+    }
+  },
+  {
+    "key": "M13",
+    "id": "mosety-m13",
+    "slug": "fish-eagle-wetland-birding-tour",
+    "title": "African Fish Eagle and Wetland Birding Tour",
+    "category": "birding",
+    "variant": "photography-birding",
+    "rate": "Dedicated Birding Charter (2 Hours)",
+    "blocker": "Retain the existing birding charter until a named specialist programme and checklist differentiate this brief.",
+    "profile": {
+      "summary": "Explore the wetland with a small group and time to identify birds along the shoreline.",
+      "description": "Bring binoculars and choose a few habitats to watch rather than racing to a list of species. The route can pause at a safe distance while you compare flight and feeding behaviour. End by reviewing your observations. Ask who will guide the outing and whether a checklist is available before you book.",
+      "minutes": 120,
+      "min": 1,
+      "max": 4,
+      "proposed_kes": 7000,
+      "basis": "PER_BOAT",
+      "meeting": "Confirm the exact meeting point with Mosety before travel.",
+      "steps": [
+        {
+          "minutes": 10,
+          "heading": "Discuss target habitats",
+          "description": "Discuss species or behaviours the group hopes to observe."
+        },
+        {
+          "minutes": 45,
+          "heading": "Watch the shoreline",
+          "description": "Scan reeds, trees and open water from the boat."
+        },
+        {
+          "minutes": 45,
+          "heading": "Observe wetland birds",
+          "description": "Watch different habitats and compare behaviour where the boat can pause safely."
+        },
+        {
+          "minutes": 20,
+          "heading": "Review the checklist and return",
+          "description": "Review observations and return to the landing."
+        }
+      ],
+      "highlights": [
+        "Small private group",
+        "Bird identification",
+        "Habitat-led route"
+      ],
+      "included": [
+        "Private boat and life jackets",
+        "Bird interpretation if approved"
+      ],
+      "excluded": [
+        "Binoculars, cameras or hire unless confirmed",
+        "Transfers",
+        "Guaranteed sightings"
+      ],
+      "faqs": [
+        {
+          "question": "Will we see an African fish eagle?",
+          "answer": "Sightings vary with wildlife and conditions. Bring binoculars for a wider range of species."
+        },
+        {
+          "question": "When is my booking confirmed?",
+          "answer": "Mosety confirms the date, approved arrangements and complete price after reviewing your enquiry."
+        }
+      ],
+      "gallery_brief": "Original bird photographs, habitat, guide, checklist and boat",
+      "seo_title": "African Fish Eagle and Wetland Birding Tour | Mosety",
+      "meta_description": "Explore the wetland with a small group and time to identify birds along the shoreline.",
+      "related_guides": [
+        "/plan-your-visit/getting-here/",
+        "/questions/",
+        "/prices/"
+      ],
+      "proposed_title": "African Fish Eagle and Wetland Birding Tour",
+      "important_information": "Bring binoculars, water and optional notebook. Observe wildlife without feeding or disturbing it.",
+      "attraction": "",
+      "approval_gate": "Retain the existing birding charter until a named specialist programme and checklist differentiate this brief."
+    }
+  },
+  {
+    "key": "M14",
+    "id": "mosety-t11",
+    "slug": "private-wildlife-photography-charter",
+    "title": "Three-Hour Private Wildlife Photography Charter",
+    "category": "photography",
+    "variant": "photography-birding",
+    "rate": "",
+    "blocker": "Confirm whether the three-hour service differs operationally from the two-hour specialist charter. Verify gear capacity.",
+    "profile": {
+      "summary": "Plan a dedicated three-hour photography charter with room to work safely from the boat.",
+      "description": "Tell the captain what you hope to photograph and how much equipment you plan to bring. Use the extra time to work a composition, change lenses safely and watch how the light shifts across the lake. The captain decides when the boat can pause or reposition. Keep loose cases stowed while moving.",
+      "minutes": 180,
+      "min": 1,
+      "max": 4,
+      "proposed_kes": 10000,
+      "basis": "PER_BOAT",
+      "meeting": "Confirm the exact meeting point with Mosety before travel.",
+      "steps": [
+        {
+          "minutes": 15,
+          "heading": "Plan equipment stowage and priorities",
+          "description": "Check gear, stow loose cases and agree on priorities."
+        },
+        {
+          "minutes": 60,
+          "heading": "Observe wildlife",
+          "description": "Observe subjects before asking the skipper to reposition."
+        },
+        {
+          "minutes": 60,
+          "heading": "Work on birds and shoreline compositions",
+          "description": "Photograph shoreline and birds where conditions permit."
+        },
+        {
+          "minutes": 30,
+          "heading": "Use the remaining light for wider views",
+          "description": "Use the remaining time for wide lake compositions."
+        },
+        {
+          "minutes": 15,
+          "heading": "Return and unload",
+          "description": "Stow equipment before landing and unload with the skipper."
+        }
+      ],
+      "highlights": [
+        "Photography-led pace",
+        "Private boat",
+        "Controlled equipment stowage"
+      ],
+      "included": [
+        "Boat, captain and fuel",
+        "Safe repositioning as conditions permit"
+      ],
+      "excluded": [
+        "Equipment, photographer or editing",
+        "Drones unless separately authorized",
+        "Transfers and meals"
+      ],
+      "faqs": [
+        {
+          "question": "Can I request a particular subject?",
+          "answer": "Yes. Your captain will confirm whether access and conditions allow it."
+        },
+        {
+          "question": "When is my booking confirmed?",
+          "answer": "Mosety confirms the date, approved arrangements and complete price after reviewing your enquiry."
+        }
+      ],
+      "gallery_brief": "Original wildlife imagery, equipment stowage, photographer with consent, boat and landscape",
+      "seo_title": "Three-Hour Private Wildlife Photography Charter | Mosety",
+      "meta_description": "Plan a dedicated three-hour photography charter with room to work safely from the boat.",
+      "related_guides": [
+        "/plan-your-visit/getting-here/",
+        "/questions/",
+        "/prices/"
+      ],
+      "proposed_title": "Three-Hour Private Wildlife Photography Charter",
+      "important_information": "Bring your own equipment, protect it from spray and ask about stowage. Drone use requires separate authorization.",
+      "attraction": "",
+      "approval_gate": "Confirm whether the three-hour service differs operationally from the two-hour specialist charter. Verify gear capacity."
+    }
+  },
+  {
+    "key": "M15",
+    "id": "mosety-t12",
+    "slug": "guided-freshwater-fishing-adventure",
+    "title": "Guided Freshwater Fishing Adventure",
+    "category": "fishing",
+    "variant": "",
+    "rate": "",
+    "blocker": "Written fisheries confirmation required for permits, area, season, approved gear, handling and safety. Quote equipment and permits together.",
+    "profile": {
+      "summary": "A guided freshwater fishing outing planned around current rules for Lake Naivasha.",
+      "description": "The proposed trip starts with a permit and equipment check. A guide would help you understand the allowed fishing conditions and what to do with any catch. Time on the water depends on the permitted area and the weather. Confirm gear, permit arrangements and the catch policy before requesting a date.",
+      "minutes": 180,
+      "min": null,
+      "max": null,
+      "proposed_kes": 9000,
+      "basis": "PER_BOAT",
+      "meeting": "Confirm the exact meeting point with Mosety before travel.",
+      "steps": [
+        {
+          "minutes": 20,
+          "heading": "Check permits and equipment",
+          "description": "Review the current permits, tackle and personal safety gear."
+        },
+        {
+          "minutes": 25,
+          "heading": "Travel to the permitted area",
+          "description": "Go to the specifically authorized area with the guide."
+        },
+        {
+          "minutes": 110,
+          "heading": "Fish within approved conditions",
+          "description": "Fish only in accordance with the confirmed rules and the guide’s instructions."
+        },
+        {
+          "minutes": 25,
+          "heading": "Return and inventory equipment",
+          "description": "Return and check equipment and belongings."
+        }
+      ],
+      "highlights": [
+        "Guided session",
+        "Equipment briefing",
+        "Lake scenery"
+      ],
+      "included": [
+        "Boat and captain",
+        "Confirmed tackle and compulsory permits if in the agreed package"
+      ],
+      "excluded": [
+        "Meals and transfers",
+        "Equipment upgrades",
+        "Guaranteed catch"
+      ],
+      "faqs": [
+        {
+          "question": "Is fishing equipment included?",
+          "answer": "The approved package must state each item and any applicable permit charge."
+        },
+        {
+          "question": "When is my booking confirmed?",
+          "answer": "Mosety confirms the date, approved arrangements and complete price after reviewing your enquiry."
+        }
+      ],
+      "gallery_brief": "Authorized tackle, jacket fitting, fishing boat, local captain and lake",
+      "seo_title": "Guided Freshwater Fishing Adventure | Mosety",
+      "meta_description": "A guided freshwater fishing outing planned around current rules for Lake Naivasha.",
+      "related_guides": [
+        "/plan-your-visit/getting-here/",
+        "/questions/",
+        "/prices/"
+      ],
+      "proposed_title": "Guided Freshwater Fishing Adventure",
+      "important_information": "Confirm age requirements, permitted equipment, licences and the catch policy with the operator before travel.",
+      "attraction": "",
+      "approval_gate": "Written fisheries confirmation required for permits, area, season, approved gear, handling and safety. Quote equipment and permits together."
+    }
+  },
+  {
+    "key": "M16",
+    "id": "mosety-t13",
+    "slug": "nature-freshwater-ecology-tour",
+    "title": "Guided Nature and Freshwater Ecology Tour",
+    "category": "interpretation",
+    "variant": "",
+    "rate": "",
+    "blocker": "Document an ecology programme with a trained reviewer and confirm the age range, route and teaching materials.",
+    "profile": {
+      "summary": "Discover how plants, birds and changing water conditions shape Lake Naivasha’s freshwater habitat.",
+      "description": "Start with a question about how the lake works. From the boat, compare open water with the vegetation along the edge and notice how wildlife uses each place. An approved guide can explain why those habitats matter and how water levels affect what visitors see. Bring a notebook if you want to record observations.",
+      "minutes": 90,
+      "min": 1,
+      "max": 7,
+      "proposed_kes": 5500,
+      "basis": "PER_BOAT",
+      "meeting": "Confirm the exact meeting point with Mosety before travel.",
+      "steps": [
+        {
+          "minutes": 10,
+          "heading": "Agree learning goals",
+          "description": "Choose a few learning questions with the guide."
+        },
+        {
+          "minutes": 25,
+          "heading": "Compare edges and open water",
+          "description": "Compare plant cover and the water’s edge."
+        },
+        {
+          "minutes": 30,
+          "heading": "Discuss observations and ecology",
+          "description": "Discuss how different species use the habitat."
+        },
+        {
+          "minutes": 15,
+          "heading": "Connect the lake to its local context",
+          "description": "Connect what you saw to changing water and local land use."
+        },
+        {
+          "minutes": 10,
+          "heading": "Return and recap",
+          "description": "Return to shore and sum up the observations."
+        }
+      ],
+      "highlights": [
+        "Wetland interpretation",
+        "Observation-led learning",
+        "Introductory discussion"
+      ],
+      "included": [
+        "Boat, captain and safety equipment",
+        "Approved interpretation materials if supplied"
+      ],
+      "excluded": [
+        "Meals and transport",
+        "Formal certification",
+        "Specimen collecting"
+      ],
+      "faqs": [
+        {
+          "question": "Do I need a science background?",
+          "answer": "The proposed programme is introductory. Tell the team what you are curious about."
+        },
+        {
+          "question": "When is my booking confirmed?",
+          "answer": "Mosety confirms the date, approved arrangements and complete price after reviewing your enquiry."
+        }
+      ],
+      "gallery_brief": "Wetland edges, aquatic plants, birds, interpreter and materials",
+      "seo_title": "Guided Nature and Freshwater Ecology Tour | Mosety",
+      "meta_description": "Discover how plants, birds and changing water conditions shape Lake Naivasha’s freshwater habitat.",
+      "related_guides": [
+        "/plan-your-visit/getting-here/",
+        "/questions/",
+        "/prices/"
+      ],
+      "proposed_title": "Guided Nature and Freshwater Ecology Tour",
+      "important_information": "Bring a notebook or binoculars if useful. Avoid touching or collecting plants and wildlife.",
+      "attraction": "",
+      "approval_gate": "Document an ecology programme with a trained reviewer and confirm the age range, route and teaching materials."
+    }
+  },
+  {
+    "key": "M17",
+    "id": "mosety-t15",
+    "slug": "romantic-private-lake-cruise",
+    "title": "Romantic Private Lake Cruise for Two",
+    "category": "private",
+    "variant": "sunset-cruise",
+    "rate": "",
+    "blocker": "Reuse the sunset or charter option unless an approved couples package materially changes what the guest receives.",
+    "profile": {
+      "summary": "Share a private Naivasha cruise for two with time to pause and enjoy the lake.",
+      "description": "Choose an unhurried period on the water and discuss any occasion plans while arranging the trip. The captain selects a suitable route with time for a quiet view or photograph. Ask for any extras in writing. Return to the agreed landing with time to continue the evening ashore.",
+      "minutes": 90,
+      "min": 2,
+      "max": 2,
+      "proposed_kes": 6500,
+      "basis": "PER_BOAT",
+      "meeting": "Confirm the exact meeting point with Mosety before travel.",
+      "steps": [
+        {
+          "minutes": 10,
+          "heading": "Meet and agree the plan",
+          "description": "Review any occasion request and fit safety equipment."
+        },
+        {
+          "minutes": 35,
+          "heading": "Take a scenic cruise",
+          "description": "Cruise as a private party on the confirmed route."
+        },
+        {
+          "minutes": 30,
+          "heading": "Pause for quiet views and photographs",
+          "description": "Pause for views and photographs when the captain can do so safely."
+        },
+        {
+          "minutes": 15,
+          "heading": "Return to shore",
+          "description": "Disembark at the agreed point."
+        }
+      ],
+      "highlights": [
+        "Private time for two",
+        "Scenic cruise",
+        "Occasion requests by arrangement"
+      ],
+      "included": [
+        "Agreed private boat and skipper",
+        "Safety equipment"
+      ],
+      "excluded": [
+        "Flowers or decorations",
+        "Food and drinks",
+        "Transfers or professional photographs"
+      ],
+      "faqs": [
+        {
+          "question": "Can I plan a proposal?",
+          "answer": "Ask about safe arrangements and obtain an itemised quote for extras."
+        },
+        {
+          "question": "When is my booking confirmed?",
+          "answer": "Mosety confirms the date, approved arrangements and complete price after reviewing your enquiry."
+        }
+      ],
+      "gallery_brief": "Consented guests, shoreline light, verified setup, boat and pier",
+      "seo_title": "Romantic Private Lake Cruise for Two | Mosety",
+      "meta_description": "Share a private Naivasha cruise for two with time to pause and enjoy the lake.",
+      "related_guides": [
+        "/plan-your-visit/getting-here/",
+        "/questions/",
+        "/prices/"
+      ],
+      "proposed_title": "Romantic Private Lake Cruise for Two",
+      "important_information": "Confirm preferred timing and each requested extra. Weather may change the view or route.",
+      "attraction": "",
+      "approval_gate": "Reuse the sunset or charter option unless an approved couples package materially changes what the guest receives."
+    }
+  },
+  {
+    "key": "M18",
+    "id": "mosety-t16",
+    "slug": "private-celebration-birthday-cruise",
+    "title": "Private Celebration and Birthday Boat Cruise",
+    "category": "celebration",
+    "variant": "",
+    "rate": "",
+    "blocker": "Confirm safe occupancy with any setup, permitted decorations and food, skipper authority and cleanup arrangements.",
+    "profile": {
+      "summary": "Plan a private lake cruise around a birthday or another small occasion.",
+      "description": "Share your party size, timing and ideas before arranging the cruise. The captain reviews anything brought aboard and selects a route suitable for the day. Keep equipment and loose decorations secure. If the setup you want does not suit the boat, plan that portion for the shore and use the ride for scenery and photographs.",
+      "minutes": 120,
+      "min": 1,
+      "max": 7,
+      "proposed_kes": 8500,
+      "basis": "PER_BOAT",
+      "meeting": "Confirm the exact meeting point with Mosety before travel.",
+      "steps": [
+        {
+          "minutes": 15,
+          "heading": "Board and review the setup",
+          "description": "Review party occupancy and what can remain safely on board."
+        },
+        {
+          "minutes": 45,
+          "heading": "Take a scenic wildlife cruise",
+          "description": "Travel the agreed lake circuit."
+        },
+        {
+          "minutes": 40,
+          "heading": "Make time for the occasion and photographs",
+          "description": "Keep photo and occasion arrangements within the skipper’s instructions."
+        },
+        {
+          "minutes": 20,
+          "heading": "Return and clear the boat",
+          "description": "Collect decorations and belongings at the end."
+        }
+      ],
+      "highlights": [
+        "Private occasion",
+        "Group photographs with consent",
+        "Advance setup review"
+      ],
+      "included": [
+        "Boat and skipper",
+        "Agreed setup coordination only"
+      ],
+      "excluded": [
+        "Catering, cake, decorations and drinks",
+        "Venue, photographer and transport"
+      ],
+      "faqs": [
+        {
+          "question": "Can guests bring a cake?",
+          "answer": "Confirm it first. The operator will explain what is safe aboard or available ashore."
+        },
+        {
+          "question": "When is my booking confirmed?",
+          "answer": "Mosety confirms the date, approved arrangements and complete price after reviewing your enquiry."
+        }
+      ],
+      "gallery_brief": "Approved setup, consented group, skipper, boat and shoreline",
+      "seo_title": "Private Celebration and Birthday Boat Cruise | Mosety",
+      "meta_description": "Plan a private lake cruise around a birthday or another small occasion.",
+      "related_guides": [
+        "/plan-your-visit/getting-here/",
+        "/questions/",
+        "/prices/"
+      ],
+      "proposed_title": "Private Celebration and Birthday Boat Cruise",
+      "important_information": "Get approval for food and decorations, and plan for waste and cleanup. Confirm allowed equipment before boarding.",
+      "attraction": "",
+      "approval_gate": "Confirm safe occupancy with any setup, permitted decorations and food, skipper authority and cleanup arrangements."
+    }
+  },
+  {
+    "key": "M19",
+    "id": "mosety-t18",
+    "slug": "educational-student-wildlife-safari",
+    "title": "Educational Wildlife Safari for Students",
+    "category": "education",
+    "variant": "",
+    "rate": "",
+    "blocker": "Require a written supervision plan, capacity, age and jacket sizing, emergency contacts and an approved quote.",
+    "profile": {
+      "summary": "Bring an age-appropriate lesson about freshwater habitats onto Lake Naivasha.",
+      "description": "Plan learning goals with the teacher before departure. Divide the class using the approved boat and adult-supervision limits, then check attendance at the dock. Students can compare habitats and record observations from their seats. Finish with a recap and a headcount on shore. Share consent and emergency details privately with the operator.",
+      "minutes": 90,
+      "min": null,
+      "max": null,
+      "proposed_kes": null,
+      "basis": "QUOTE",
+      "meeting": "Confirm the exact meeting point with Mosety before travel.",
+      "steps": [
+        {
+          "minutes": 15,
+          "heading": "Check attendance and allocate boats",
+          "description": "Record attendance and verify the approved adult and boat allocation."
+        },
+        {
+          "minutes": 25,
+          "heading": "Observe wildlife",
+          "description": "Observe wildlife from the positions assigned by the captain."
+        },
+        {
+          "minutes": 25,
+          "heading": "Study freshwater habitats",
+          "description": "Compare freshwater habitats using the approved lesson outline."
+        },
+        {
+          "minutes": 15,
+          "heading": "Discuss observations",
+          "description": "Discuss observations without obstructing safe boat operation."
+        },
+        {
+          "minutes": 10,
+          "heading": "Return and check attendance",
+          "description": "Disembark by group and complete the headcount."
+        }
+      ],
+      "highlights": [
+        "Structured observation",
+        "Teacher briefing",
+        "Coordinated attendance"
+      ],
+      "included": [
+        "Approved boats and equipment",
+        "Agreed lesson outline and coordinator"
+      ],
+      "excluded": [
+        "School bus, meals or admissions",
+        "Teaching staff or childcare unless agreed"
+      ],
+      "faqs": [
+        {
+          "question": "Do teachers count toward capacity?",
+          "answer": "Yes. Count every passenger when requesting boats and jacket sizes."
+        },
+        {
+          "question": "When is my booking confirmed?",
+          "answer": "Mosety confirms the date, approved arrangements and complete price after reviewing your enquiry."
+        }
+      ],
+      "gallery_brief": "Lesson materials, equipment, meeting point, wildlife and consented participants only",
+      "seo_title": "Educational Wildlife Safari for Students | Mosety",
+      "meta_description": "Bring an age-appropriate lesson about freshwater habitats onto Lake Naivasha.",
+      "related_guides": [
+        "/plan-your-visit/getting-here/",
+        "/questions/",
+        "/prices/"
+      ],
+      "proposed_title": "Educational Wildlife Safari for Students",
+      "important_information": "Share children’s jacket sizing, supervision and emergency information privately. Confirm the written supervision plan.",
+      "attraction": "",
+      "approval_gate": "Require a written supervision plan, capacity, age and jacket sizing, emergency contacts and an approved quote."
+    }
+  },
+  {
+    "key": "M20",
+    "id": "mosety-t19",
+    "slug": "hotel-pickup-wildlife-boat-safari",
+    "title": "Lake Naivasha Wildlife Boat Safari with Hotel Pickup",
+    "category": "transfer",
+    "variant": "",
+    "rate": "",
+    "blocker": "Confirm insured vehicle and provider, eligible zones, lawful pickup permissions, vehicle capacity and a complete quote.",
+    "profile": {
+      "summary": "Arrange a road pickup from an eligible Naivasha hotel and continue to the boat meeting point.",
+      "description": "Give the team your hotel and access needs before choosing a departure. A confirmed road transfer would take the group to the booked landing, with a separate briefing before boarding. Review collection and return instructions in the final quote. Transfer time depends on the hotel, road conditions and the confirmed route.",
+      "minutes": 150,
+      "min": null,
+      "max": null,
+      "proposed_kes": null,
+      "basis": "QUOTE",
+      "meeting": "Confirm the exact meeting point with Mosety before travel.",
+      "steps": [
+        {
+          "minutes": 35,
+          "heading": "Collect guests in the approved zone",
+          "description": "Meet the authorized driver at the agreed hotel point."
+        },
+        {
+          "minutes": 10,
+          "heading": "Brief passengers at the landing",
+          "description": "Check in at the boat landing before boarding."
+        },
+        {
+          "minutes": 60,
+          "heading": "Take the wildlife boat ride",
+          "description": "Take the approved lake circuit with the skipper."
+        },
+        {
+          "minutes": 10,
+          "heading": "Disembark and meet the driver",
+          "description": "Check everyone has disembarked before coordinating the vehicle."
+        },
+        {
+          "minutes": 35,
+          "heading": "Return to the agreed drop-off",
+          "description": "Return to the confirmed accommodation or drop-off."
+        }
+      ],
+      "highlights": [
+        "Coordinated collection",
+        "Lake wildlife ride",
+        "Agreed return point"
+      ],
+      "included": [
+        "Approved round-trip road transfer",
+        "Boat, skipper and safety equipment"
+      ],
+      "excluded": [
+        "Unapproved pickup zones",
+        "Island admission or meals",
+        "Private jetty access unless confirmed"
+      ],
+      "faqs": [
+        {
+          "question": "Does the boat leave from the hotel?",
+          "answer": "The plan uses road transport to the confirmed landing. Ask about any separately authorized jetty option."
+        },
+        {
+          "question": "When is my booking confirmed?",
+          "answer": "Mosety confirms the date, approved arrangements and complete price after reviewing your enquiry."
+        }
+      ],
+      "gallery_brief": "Actual transfer vehicle, hotel collection reference, landing, safety briefing and boat",
+      "seo_title": "Lake Naivasha Wildlife Boat Safari with Hotel Pickup | Mosety",
+      "meta_description": "Arrange a road pickup from an eligible Naivasha hotel and continue to the boat meeting point.",
+      "related_guides": [
+        "/plan-your-visit/getting-here/",
+        "/questions/",
+        "/prices/"
+      ],
+      "proposed_title": "Lake Naivasha Wildlife Boat Safari with Hotel Pickup",
+      "important_information": "Give the exact accommodation, accessibility and luggage needs when requesting a date. Confirm road pickup separately from any jetty access.",
+      "attraction": "",
+      "approval_gate": "Confirm insured vehicle and provider, eligible zones, lawful pickup permissions, vehicle capacity and a complete quote."
+    }
+  }
+]

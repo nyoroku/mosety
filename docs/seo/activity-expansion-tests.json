@@ -1,0 +1,14 @@
+[
+  {
+    "django": "6.0.1",
+    "command": "python manage.py test --verbosity 1",
+    "exit": 0,
+    "result": "Found 87 test(s).\nSystem check identified no issues (0 silenced).\nCreating test database for alias 'default'...\n\n.......................................................................................\n----------------------------------------------------------------------\nRan 87 tests in 21.192s\n\nOK\nDestroying test database for alias 'default'..."
+  },
+  {
+    "django": "5.2.17",
+    "command": "python manage.py test --verbosity 1",
+    "exit": 0,
+    "result": "Found 87 test(s).\nSystem check identified no issues (0 silenced).\nCreating test database for alias 'default'...\n\n.......................................................................................\n----------------------------------------------------------------------\nRan 87 tests in 20.876s\n\nOK\nDestroying test database for alias 'default'..."
+  }
+]

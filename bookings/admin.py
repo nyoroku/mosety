@@ -20,4 +20,4 @@ class BookingLeadAdmin(admin.ModelAdmin):
     list_display = ("reference","tour","trip_date","party_size","status","utm_medium","first_confirmed_at")
     list_filter = ("status","utm_medium","trip_date")
     search_fields = ("reference",)
-    readonly_fields = ("reference","estimated_total","first_confirmed_at","utm_source","utm_medium","utm_campaign","utm_content","utm_term","created_at","consent_at")
+    readonly_fields = ("reference","estimated_total","option","quote_snapshot","request_key","first_confirmed_at","utm_source","utm_medium","utm_campaign","utm_content","utm_term","created_at","consent_at")

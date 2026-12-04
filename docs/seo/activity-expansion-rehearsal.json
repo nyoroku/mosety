@@ -1,0 +1,42 @@
+{
+  "catalogue": 20,
+  "expansion_briefs": 13,
+  "second_seed": "no duplicate rows",
+  "original_prices": 11,
+  "existing_bookings_preserved": true,
+  "original_tours": {
+    "/boat-rides/hippo-bird-safari/": {
+      "detail": 200,
+      "enquiry": 200
+    },
+    "/boat-rides/crescent-island/": {
+      "detail": 200,
+      "enquiry": 200
+    },
+    "/boat-rides/sunset-cruise/": {
+      "detail": 200,
+      "enquiry": 200
+    },
+    "/boat-rides/private-boat/": {
+      "detail": 200,
+      "enquiry": 200
+    },
+    "/boat-rides/family-boat-ride/": {
+      "detail": 200,
+      "enquiry": 200
+    },
+    "/boat-rides/photography-birding/": {
+      "detail": 200,
+      "enquiry": 200
+    },
+    "/boat-rides/groups-corporate/": {
+      "detail": 200,
+      "enquiry": 200
+    }
+  },
+  "public_sitemap_unchanged": true,
+  "sitemap_urls": 331,
+  "verified_existing_option_links": 3,
+  "ready_exports": 0,
+  "schema_rollback": "preserved original tours, rate rows and enquiries; integrity ok"
+}

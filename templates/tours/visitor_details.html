@@ -6,5 +6,5 @@
 {% else %}<p>Tell us about children, boarding assistance and equipment needs. Ask for the departure window, weather decision and cancellation terms before payment.</p>{% endif %}
 {% if tour.what_to_bring %}<h3>What to bring</h3><p>{{ tour.what_to_bring }}</p>{% endif %}
 {% if tour.primary_price_tier.mandatory_fees %}<h3>Mandatory charges</h3><p>{{ tour.primary_price_tier.mandatory_fees }}</p>{% endif %}
-{% if faqs %}<h3>Questions about this ride</h3>{% for faq in faqs %}<details><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>{% endfor %}{% endif %}
+{% if tour.structured_faqs or faqs %}<h3>Questions about this ride</h3>{% for faq in tour.structured_faqs %}<details><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>{% endfor %}{% for faq in faqs %}<details><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>{% endfor %}{% endif %}
 <a href="/questions/">More questions about riding on Lake Naivasha</a></section>

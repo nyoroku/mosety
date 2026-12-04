@@ -38,10 +38,16 @@ class TourPhoto(OptimizedImageMixin, models.Model):
     caption = models.CharField(max_length=250)
     rights = models.CharField(max_length=200, help_text="Owner or licence record")
     approved = models.BooleanField(default=False)
+    is_hero = models.BooleanField(default=False)
     position = models.PositiveIntegerField(default=0)
 
     class Meta:
         ordering = ["position", "pk"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["tour"], condition=models.Q(is_hero=True), name="one_activity_hero_per_tour"
+            )
+        ]
 
 
 class ActivityListing(models.Model):
@@ -71,6 +77,24 @@ class ActivityListing(models.Model):
     activity_id = models.SlugField(unique=True, help_text="Permanent identifier, e.g. mosety-t01")
     tour = models.OneToOneField(
         "tours.Tour", null=True, blank=True, on_delete=models.PROTECT, related_name="listing"
+    )
+    candidate_key = models.CharField(max_length=12, unique=True, null=True, blank=True)
+    candidate_slug = models.SlugField(max_length=150, unique=True, null=True, blank=True)
+    catalogue_scope = models.BooleanField(default=True)
+    candidate_profile = models.JSONField(default=dict, blank=True)
+    variant_of = models.ForeignKey(
+        "tours.Tour",
+        null=True,
+        blank=True,
+        on_delete=models.PROTECT,
+        related_name="activity_variants",
+    )
+    selected_rate = models.ForeignKey(
+        "tours.PriceTier",
+        null=True,
+        blank=True,
+        on_delete=models.PROTECT,
+        related_name="activity_listings",
     )
     title = models.CharField(max_length=180)
     short_description = models.CharField(max_length=255)
@@ -113,11 +137,20 @@ class ActivityListing(models.Model):
         site = SiteSettings.get_solo()
         base = site.base_url.rstrip("/")
         landing = base + tour.get_absolute_url() if tour else ""
-        tier = tour.primary_price_tier if tour else None
+        tier = self.selected_rate or (tour.primary_price_tier if tour else None)
+        from django.urls import reverse
+        from urllib.parse import urljoin
+
+        booking = base + reverse("book_tour_lead", kwargs={"slug": tour.slug}) if tour else ""
+        if self.selected_rate_id and booking:
+            booking += "?" + urlencode({"option": self.selected_rate_id})
         images = (
             [
-                base + photo.image.url
-                for photo in tour.gallery.filter(approved=True).exclude(rights="").exclude(alt="")
+                urljoin(base + "/", photo.image.url)
+                for photo in tour.gallery.filter(approved=True)
+                .exclude(rights="")
+                .exclude(alt="")
+                .order_by("-is_hero", "position", "pk")
                 if photo.image and photo.image.storage.exists(photo.image.name)
             ]
             if tour
@@ -129,22 +162,53 @@ class ActivityListing(models.Model):
             "utm_campaign": "mosety_tours",
             "utm_content": self.activity_id,
         }
+        if self.candidate_key and tour:
+            params.update(utm_campaign="mosety", utm_content=tour.slug)
+        try:
+            complete_price = tier.minimum_payable if tier else None
+        except ValueError:
+            complete_price = None
+        details = self.full_description
+        for label, text in (
+            ("Highlights", self.highlights),
+            ("Itinerary", self.itinerary),
+            ("Included", self.inclusions),
+            ("Excluded", self.exclusions),
+        ):
+            if text:
+                details += f"\n\n{label}\n{text}"
         return dict(
             activity_id=self.activity_id,
+            candidate_key=self.candidate_key or "",
             title=self.title,
             short_description=self.short_description,
-            full_description=self.full_description,
+            full_description=details,
             operator_name=site.business_name,
             category=self.category,
             landing_page_url=landing,
-            booking_url=f"{base}/book/{tour.slug}/" if tour else "",
+            booking_url=booking,
+            tracking_booking_url=(booking + ("&" if "?" in booking else "?") + urlencode(params))
+            if booking
+            else "",
             tracking_url=landing + "?" + urlencode(params) if landing else "",
             image_urls=images,
-            price=str(tier.amount_kes) if tier else "",
+            price=str(complete_price) if complete_price is not None else "",
+            base_price=format(tier.amount_kes, ".2f") if tier else "",
+            minimum_party=max(tier.min_guests, tier.tour.min_guests) if tier else None,
+            visitor_type=tier.get_resident_type_display() if tier else "",
+            charge_items=tier.charge_items if tier else [],
             currency="KES" if tier else "",
-            price_basis=tier.get_pricing_mode_display() if tier else "",
+            price_basis=(
+                "Minimum payable per booking"
+                if self.candidate_key
+                else tier.get_pricing_mode_display()
+            )
+            if tier
+            else "",
+            base_price_basis=tier.get_pricing_mode_display() if tier else "",
             mandatory_fees=self.mandatory_fees,
-            duration=tour.duration_minutes if tour else None,
+            duration=(tier.duration_minutes if tier else None)
+            or (tour.duration_minutes if tour else None),
             capacity=tour.max_guests if tour else None,
             location=tour.departure_location if tour else "",
             coordinates=[str(site.latitude), str(site.longitude)],
@@ -153,6 +217,7 @@ class ActivityListing(models.Model):
             inclusions=self.inclusions,
             exclusions=self.exclusions,
             availability=self.availability,
+            option_schedule=tier.departure_times if tier else [],
             booking_options=self.booking_options,
             cancellation_policy=tour.cancellation_policy if tour else "",
             related_attractions=self.attractions,
@@ -171,6 +236,8 @@ class ActivityListing(models.Model):
                 self.tour.safety_notes,
                 self.tour.child_policy,
                 self.tour.itinerary,
+                self.tour.structured_itinerary,
+                self.tour.structured_faqs,
                 self.tour.included,
                 self.tour.excluded,
             ]
@@ -178,6 +245,29 @@ class ActivityListing(models.Model):
 
     def problems(self):
         errors = []
+        if (
+            not self.catalogue_scope
+            or self.variant_of_id
+            or self.candidate_profile.get("overlap_slug")
+        ):
+            errors.append("This brief is out of scope or belongs to another product’s options.")
+        if self.candidate_key:
+            if len(self.full_description) > 16000:
+                errors.append("Keep the listing description within Google’s length limit.")
+            if not self.selected_rate_id:
+                errors.append("Select the approved rate for this product.")
+            if len(self.title) > 150 or (self.tour_id and self.title != self.tour.name):
+                errors.append(
+                    "The listing title must match the landing page and fit 150 characters."
+                )
+            if (
+                self.tour_id
+                and not self.tour.gallery.filter(approved=True, is_hero=True)
+                .exclude(rights="")
+                .exclude(alt="")
+                .exists()
+            ):
+                errors.append("Approve a rights-cleared hero for this candidate.")
         if self.blockers.strip():
             errors.append("Resolve recorded operational blockers.")
         if not self.tour_id or not self.tour.is_active or self.tour.noindex:
@@ -197,14 +287,18 @@ class ActivityListing(models.Model):
                 errors.append(
                     "Approve the public tour schedule, accessibility, safety and cancellation terms."
                 )
-            tier = self.tour.primary_price_tier
+            tier = self.selected_rate or self.tour.primary_price_tier
             if (
                 not tier
+                or tier.tour_id != self.tour_id
+                or tier.pk not in {r.pk for r in self.tour.active_rate_options}
                 or not tier.verified_on
                 or not tier.source_record.strip()
                 or not 0 <= (timezone.localdate() - tier.verified_on).days <= 90
             ):
                 errors.append("Record current dated price approval on the selected tier.")
+            if tier and self.candidate_key and not tier.charges_confirmed:
+                errors.append("Reconcile compulsory charges and confirm the total before export.")
             if tier and (
                 not tier.mandatory_fees
                 or self.mandatory_fees.strip() != tier.mandatory_fees.strip()
@@ -240,13 +334,30 @@ class ActivityListing(models.Model):
 
     def clean(self):
         super().clean()
+        from .expansion import validate_candidate_profile
+
+        if self.candidate_key:
+            validate_candidate_profile(self.candidate_profile)
+            if not self.candidate_slug:
+                raise ValidationError({"candidate_slug": "Supply a stable proposed slug."})
+        if self.selected_rate_id and self.selected_rate.tour_id != (
+            self.tour_id or self.variant_of_id
+        ):
+            raise ValidationError({"selected_rate": "The selected rate belongs to another tour."})
+        if self.variant_of_id and self.tour_id and self.variant_of_id == self.tour_id:
+            raise ValidationError({"variant_of": "Use a parent option or a standalone tour."})
         old = (
-            type(self).objects.filter(pk=self.pk).values("activity_id", "status").first()
+            type(self)
+            .objects.filter(pk=self.pk)
+            .values("activity_id", "status", "candidate_key")
+            .first()
             if self.pk
             else None
         )
         if old and self.activity_id != old["activity_id"]:
             raise ValidationError({"activity_id": "A listing ID is permanent."})
+        if old and old["candidate_key"] and old["candidate_key"] != self.candidate_key:
+            raise ValidationError({"candidate_key": "The candidate key is permanent."})
         previous = old["status"] if old else "draft"
         if previous != self.status and self.status not in self.TRANSITIONS[previous]:
             raise ValidationError({"status": "Choose the next permitted review stage."})
@@ -306,14 +417,27 @@ def eligible_records(records):
         robots = response.get("X-Robots-Tag", "") + " ".join(
             tag.get("content", "") for tag in soup.select("meta[name=robots]")
         )
+        if record.candidate_key and not soup.select_one(
+            f'[data-option-price="{record.selected_rate_id}"]'
+        ):
+            continue
         if canonical != [payload["landing_page_url"]] or "noindex" in robots.lower():
             continue
-        booking = client.get(urlsplit(payload["booking_url"]).path, secure=True)
+        from urllib.parse import urlparse
+
+        booking_url = urlparse(payload["tracking_booking_url"])
+        booking = client.get(
+            booking_url.path + ("?" + booking_url.query if booking_url.query else ""), secure=True
+        )
         if booking.status_code != 200:
             continue
         form = BeautifulSoup(booking.content, "html.parser")
         selected = form.select_one('select[name="tour"] option[selected]')
-        if selected and selected.get("value") == str(record.tour_id):
+        selected_option = form.select_one('select[name="option"] option[selected]')
+        option_ok = not record.selected_rate_id or (
+            selected_option and selected_option.get("value") == str(record.selected_rate_id)
+        )
+        if selected and selected.get("value") == str(record.tour_id) and option_ok:
             approved.append(record)
     return approved
 

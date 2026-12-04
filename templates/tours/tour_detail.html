@@ -75,7 +75,9 @@
         
         <!-- Hero Photo Container -->
         <div style="border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 16 / 10; background: var(--papyrus); position: relative; margin-bottom: 2.5rem;">
-          {% if tour.hero_image %}
+          {% if activity_hero %}
+          <img src="{{ activity_hero.image.url }}" {% if activity_hero.webp_mobile and activity_hero.webp_image and activity_hero.width > 480 %}srcset="{{ activity_hero.webp_mobile.url }} 480w, {{ activity_hero.webp_image.url }} {{ activity_hero.width }}w" sizes="(max-width: 700px) 95vw, 60vw"{% endif %} fetchpriority="high" width="{{ activity_hero.width }}" height="{{ activity_hero.height }}" alt="{{ activity_hero.alt }}" style="width:100%;height:100%;object-fit:cover">
+          {% elif tour.hero_image %}
           <img src="{% if tour.webp_image %}{{ tour.webp_image.url }}{% else %}{{ tour.hero_image.url }}{% endif %}" {% if tour.webp_mobile and tour.webp_image %}srcset="{{ tour.webp_mobile.url }} 480w, {{ tour.webp_image.url }} 1200w" sizes="(max-width: 700px) 95vw, 60vw"{% endif %} fetchpriority="high" width="960" height="600" alt="{{ tour.name }}" style="width: 100%; height: 100%; object-fit: cover;">
           {% else %}
           <img src="{% static 'images/gallery/naivasha-boat-passenger.jpeg' %}" alt="{{ tour.name }}" style="width: 100%; height: 100%; object-fit: cover;">
@@ -186,10 +188,11 @@
         </div>
 
         {% include 'tours/gallery.html' %}
+        {% include 'tours/structured_itinerary.html' %}
         {% include 'tours/rate_options.html' %}
         {% include 'tours/visitor_details.html' %}
         <!-- Itinerary / Timeline -->
-        {% if tour.itinerary %}
+        {% if tour.itinerary and not tour.structured_itinerary %}
         <div style="background: #ffffff; border-radius: 16px; border: 1px solid rgba(16, 39, 33, 0.08); padding: 1.75rem; margin-bottom: 2.5rem; box-shadow: var(--shadow-sm);">
           <h2 style="font-size: 1.25rem; color: var(--ink-forest); margin-bottom: 1.25rem; font-weight: 800;">
             Itinerary & Route

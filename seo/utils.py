@@ -205,12 +205,17 @@ def build_tour_schema(tour, site):
     }
     tier = tour.primary_price_tier
     if tier:
+        price = tier.amount_kes
+        basis = tour.pricing_mode_display.lower()
+        if tier.charges_confirmed:
+            price = tier.minimum_payable
+            basis = "minimum payable per booking"
         data['offers'] = {
             '@type': 'Offer', 'url': url,
-            'price': str(tier.amount_kes), 'priceCurrency': 'KES',
-            'description': f'{tier.label}: {tour.pricing_mode_display.lower()}. Availability confirmed by Mosety.',
+            'price': str(price), 'priceCurrency': 'KES',
+            'description': f'{tier.label}: {basis}. Availability confirmed by Mosety.',
             'priceSpecification': {'@type': 'UnitPriceSpecification',
-                'price': str(tier.amount_kes), 'priceCurrency': 'KES',
-                'unitText': tour.pricing_mode_display.lower()},
+                'price': str(price), 'priceCurrency': 'KES',
+                'unitText': basis},
         }
     return data

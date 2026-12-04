@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
@@ -29,6 +31,8 @@ class Tour(OptimizedImageMixin, SEOMixin, models.Model):
 
     highlights = models.TextField(blank=True, help_text="Newline-separated bullet points of what makes this ride special")
     itinerary = models.TextField(blank=True, help_text="Timeline overview of the experience")
+    structured_faqs = models.JSONField(default=list, blank=True, help_text="List question and answer objects.")
+    structured_itinerary = models.JSONField(default=list, blank=True, help_text='List steps in order with heading, minutes, location and description.')
 
     included = models.TextField(default="Full boat charter, licensed local captain, fuel, Coast Guard approved life vests")
     excluded = models.TextField(default="Sanctuary walking fees (if visiting Crescent Island), personal snacks, optional captain gratuities")
@@ -70,7 +74,7 @@ class Tour(OptimizedImageMixin, SEOMixin, models.Model):
             self.convert_to_webp(source_field_name='hero_image')
 
     def get_absolute_url(self):
-        return f"/boat-rides/{self.slug}/"
+        return reverse('tours:tour_detail', kwargs={'slug': self.slug})
 
     @property
     def duration_display(self):
@@ -86,13 +90,20 @@ class Tour(OptimizedImageMixin, SEOMixin, models.Model):
         return [line.strip() for line in self.highlights.splitlines() if line.strip()]
 
     @property
+    def requires_reviewed_rates(self):
+        listing = getattr(self, "listing", None)
+        return bool(listing and listing.candidate_key)
+
+    @property
     def active_rate_options(self):
         # Use the prefetch cache on catalog pages.
         today = timezone.localdate()
+        reviewed_only = self.requires_reviewed_rates
         return [tier for tier in self.price_tiers.all() if tier.is_active and tier.amount_kes > 0
+                  and (not reviewed_only or tier.quote_approved)
                 and (not tier.valid_from or tier.valid_from <= today)
                 and (not tier.valid_until or tier.valid_until >= today)
-                and ((self.is_private and tier.pricing_mode == "PER_BOAT")
+                and ((self.is_private and tier.pricing_mode in ("PER_BOAT", "PER_GROUP"))
                      or (self.is_shared and tier.pricing_mode == "PER_PERSON"))]
 
     @property
@@ -131,7 +142,7 @@ class Tour(OptimizedImageMixin, SEOMixin, models.Model):
         tier = self.primary_price_tier
         if tier and tier.pricing_mode == 'PER_PERSON':
             return "Per Person"
-        return "Per Boat"
+        return "Per Group" if tier and tier.pricing_mode == "PER_GROUP" else "Per Boat"
 
     @property
     def shared_tier(self):
@@ -145,6 +156,7 @@ class Tour(OptimizedImageMixin, SEOMixin, models.Model):
 class PriceTier(models.Model):
     PRICING_MODES = [
         ('PER_BOAT', 'Per Boat Charter'),
+        ('PER_GROUP', 'Per Group'),
         ('PER_PERSON', 'Per Person'),
     ]
     RESIDENT_TYPES = [
@@ -182,9 +194,45 @@ class PriceTier(models.Model):
     verified_on = models.DateField(null=True, blank=True)
     source_record = models.CharField(max_length=255, blank=True)
 
+    duration_minutes = models.PositiveIntegerField(null=True, blank=True)
+    departure_times = models.JSONField(default=list, blank=True, help_text="Approved local start times, such as [08:30]")
+    pickup_zones = models.JSONField(default=list, blank=True)
+    charge_items = models.JSONField(default=list, blank=True,
+        help_text='List name, amount (KES), basis (booking, boat or person), and included (true/false).')
+    charges_confirmed = models.BooleanField(default=False)
+    vessel_limit = models.PositiveIntegerField(null=True, blank=True)
+    max_boats = models.PositiveIntegerField(null=True, blank=True)
+    vehicle_capacity = models.PositiveIntegerField(null=True, blank=True)
+    min_age = models.PositiveSmallIntegerField(null=True, blank=True)
+    cancellation_terms = models.TextField(blank=True)
+    included_items = models.TextField(blank=True, help_text="One item per line")
+    excluded_items = models.TextField(blank=True, help_text="One item per line")
+
+    @property
+    def quote_approved(self):
+        return bool(self.charges_confirmed and self.verified_on and self.source_record.strip()
+                    and 0 <= (timezone.localdate() - self.verified_on).days <= 90)
+
+    @property
+    def minimum_payable(self):
+        from .pricing import charge_total
+        guests = max(self.min_guests, self.tour.min_guests)
+        multiplier = guests if self.pricing_mode == "PER_PERSON" else 1
+        boats = (guests + self.vessel_limit - 1) // self.vessel_limit if self.vessel_limit else 1
+        if self.pricing_mode == "PER_BOAT":
+            multiplier = boats
+        fees = charge_total(self.charge_items, guests, boats)
+        return (self.amount_kes * multiplier + fees).quantize(Decimal("0.01"))
+
     def clean(self):
         super().clean()
         from django.core.exceptions import ValidationError
+        from .pricing import charge_total, validate_rate_choices
+        try:
+            charge_total(self.charge_items, 1, 1)
+            validate_rate_choices(self)
+        except ValueError as exc:
+            raise ValidationError(str(exc)) from exc
         if self.amount_kes is not None and self.amount_kes <= 0:
             raise ValidationError({"amount_kes":"Enter a positive rate."})
         if self.amount_usd is not None and self.amount_usd <= 0:

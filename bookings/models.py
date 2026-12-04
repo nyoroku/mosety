@@ -206,6 +206,14 @@ class BookingLead(models.Model):
     estimated_total = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     currency = models.CharField(max_length=5, default="KES")
 
+    option = models.ForeignKey("tours.PriceTier", null=True, blank=True, on_delete=models.SET_NULL,
+        related_name="booking_leads")
+    request_key = models.UUIDField(null=True, blank=True, unique=True, editable=False)
+    quote_snapshot = models.JSONField(default=dict, blank=True, editable=False)
+    visitor_type = models.CharField(max_length=20, blank=True)
+    pickup_zone = models.CharField(max_length=100, blank=True)
+    child_ages = models.JSONField(default=list, blank=True)
+
     # Attribution / Marketing
     utm_source = models.CharField(max_length=100, blank=True)
     utm_medium = models.CharField(max_length=100, blank=True)
@@ -236,7 +244,7 @@ class BookingLead(models.Model):
         if not self.reference:
             prefix = "MOS"
             date_str = timezone.now().strftime("%y%m")
-            random_suffix = uuid.uuid4().hex[:4].upper()
+            random_suffix = uuid.uuid4().hex[:8].upper()
             self.reference = f"{prefix}-{date_str}-{random_suffix}"
         self.party_size = (self.adults or 1) + (self.children or 0)
         super().save(*args, **kwargs)

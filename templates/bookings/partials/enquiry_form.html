@@ -2,6 +2,7 @@
 
         <form action="/book/" hx-post="/book/" hx-target="#booking-form-wrapper" hx-swap="innerHTML" method="post" style="display: flex; flex-direction: column; gap: 1.5rem;">
           {% csrf_token %}
+          {{ form.request_key }}
 
           {% if form.errors %}
           <div style="background: #FDF2F2; border-left: 4px solid #E02424; padding: 1rem; border-radius: var(--radius-sm); font-size: 0.875rem; color: #9B1C1C;">
@@ -92,6 +93,18 @@
               {{ form.booking_type }}
             </div>
           </div>
+
+          {% if form.show_option_fields %}
+          <div class="enquiry-options">
+            <h2>Rate and arrangements</h2>
+            <p>If you request a specific option, Mosety checks the rate for your date and party before confirming.</p>
+            <p>{{ form.option.label_tag }} {{ form.option }}</p>
+            <p>{{ form.visitor_type.label_tag }} {{ form.visitor_type }}</p>
+            <p>{{ form.child_ages.label_tag }} {{ form.child_ages }}</p>
+            {% if form.pickup_zone.field.choices %}<p>{{ form.pickup_zone.label_tag }} {{ form.pickup_zone }}</p>{% endif %}
+            {% if form.extras.field.queryset %}<p>{{ form.extras.label_tag }} {{ form.extras }}</p>{% endif %}
+          </div>
+          {% endif %}
 
           <!-- Notes -->
           <div>
