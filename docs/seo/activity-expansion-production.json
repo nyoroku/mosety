@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Africa/Nairobi",
+  "application_release": "e8510b3bfc907c642ab4a0ac613c30f9c4adb531",
+  "previous_release": "c32b8efa8f8fbe7b166fe81383a07d54e67175ca",
+  "sqlite_backup": "/home/mosety/deploy-backups/mosety-activity-expansion-20261204T100110Z.sqlite3",
+  "sqlite_integrity": "ok",
+  "server_tests_passed": 87,
+  "database_migrations": "bookings/0008 and tours/0005 applied",
+  "migration_drift": "No changes detected",
+  "idempotent_seed_on_staging": true,
+  "in_scope_records": 20,
+  "private_expansion_drafts": 13,
+  "existing_rate_links": 3,
+  "original_rates": 11,
+  "booking_history_preserved_in_rehearsal": true,
+  "public_sitemap_routes_preserved": true,
+  "google_activities_ready_exports": 0,
+  "reload_status": 200,
+  "public_checks": {
+    "tour_statuses": {
+      "/boat-rides/hippo-bird-safari/": 200,
+      "/boat-rides/crescent-island/": 200,
+      "/boat-rides/sunset-cruise/": 200,
+      "/boat-rides/private-boat/": 200,
+      "/boat-rides/family-boat-ride/": 200,
+      "/boat-rides/photography-birding/": 200,
+      "/boat-rides/groups-corporate/": 200
+    },
+    "enquiry_statuses": {
+      "/book/hippo-bird-safari/": 200,
+      "/book/crescent-island/": 200,
+      "/book/sunset-cruise/": 200,
+      "/book/private-boat/": 200,
+      "/book/family-boat-ride/": 200,
+      "/book/photography-birding/": 200,
+      "/book/groups-corporate/": 200
+    },
+    "draft_statuses": {
+      "/boat-rides/sunrise-wildlife-cruise/": 404,
+      "/boat-rides/extended-wildlife-boat-safari/": 404,
+      "/boat-rides/crescent-island-return-boat-transfer/": 404,
+      "/boat-rides/hells-gate-cycling-boat-safari/": 404,
+      "/boat-rides/half-day-lake-crescent-island-safari/": 404,
+      "/boat-rides/fish-eagle-wetland-birding-tour/": 404,
+      "/boat-rides/private-wildlife-photography-charter/": 404,
+      "/boat-rides/guided-freshwater-fishing-adventure/": 404,
+      "/boat-rides/nature-freshwater-ecology-tour/": 404,
+      "/boat-rides/romantic-private-lake-cruise/": 404,
+      "/boat-rides/private-celebration-birthday-cruise/": 404,
+      "/boat-rides/educational-student-wildlife-safari/": 404,
+      "/boat-rides/hotel-pickup-wildlife-boat-safari/": 404
+    },
+    "sitemap_urls": 331,
+    "drafts_in_sitemap_or_catalogue": 0,
+    "anon_admin_redirect": 302,
+    "self_canonicals": 7,
+    "public_rate_option_selected": true
+  }
+}

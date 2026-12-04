@@ -26,7 +26,7 @@ Google’s partner documentation recommends short matching titles, gives a 150-c
 
 `tours/0005` adds candidate identifiers, scope, draft profiles, variant and selected-rate links, structured tour details, option restrictions and charges, and a unique optional gallery cover. Existing amounts, statuses, links and bookings are preserved. `bookings/0008` adds nullable option and idempotency references, a historical quote snapshot and enquiry details. New pricing uses Decimal. Ordered itinerary arrays have no missing step positions. Django validates the JSON and constraints where edited. No dependency installation is required.
 
-For rollback, archive the new draft edits and quote snapshots, restore the previous code and leave the additive fields until archived. On a disposable copy, reverse bookings to `0007` before reversing tours to `0004`. Do not restore a production database over newer enquiries. This implementation and its migration rehearsal have not been deployed.
+For rollback, archive the new draft edits and quote snapshots, restore the previous code and leave the additive fields until archived. On a disposable copy, reverse bookings to `0007` before reversing tours to `0004`. Preserve enquiries written after the production backup when planning any data recovery.
 
 ## Acceptance evidence
 
@@ -37,3 +37,7 @@ For rollback, archive the new draft edits and quote snapshots, restore the previ
 | Bookings and export | All 87 tests passed on Django 5.2.17 and 6.0.1. Fixtures cover enquiry pricing, restrictions, idempotency, and an approved listing’s copy and export fields. [Test results](activity-expansion-tests.json) |
 | Rift Gold gallery | Desktop and mobile checks passed for the cover, alt text and keyboard or native link navigation, including mobile with JavaScript turned off. [Browser results](activity-expansion-browser.json) |
 | Publication readiness | Zero records qualified for the ready-only download in the rehearsal. The review report records the remaining operational, pricing and media approvals. [Readiness report](activity-expansion-readiness.json) · [CSV](activity-expansion-ready.csv) · [JSON](activity-expansion-ready.json) |
+
+## Production release
+
+The activity expansion was deployed on 4 December 2026 to the Mosety PythonAnywhere application. All 87 tests passed on the server before migration. The deployment created and checked a SQLite backup, applied `tours/0005` and `bookings/0008`, staged the 13 drafts and reloaded the app. The server recorded 20 in-scope catalogue records, three links to existing rate options, seven public tours, 11 original rates and 331 sitemap URLs. Google Activities export remains empty pending the product and media reviews above. [Application commit](https://github.com/nyoroku/mosety/commit/e8510b3bfc907c642ab4a0ac613c30f9c4adb531) · [Production verification](activity-expansion-production.json)
