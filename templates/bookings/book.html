@@ -6,8 +6,8 @@
   <div class="site-container-narrow">
     
     <div style="text-align: center; margin-bottom: 2.5rem;">
-      <p class="eyebrow eyebrow-gold" style="justify-content: center;">Direct Lead Capture</p>
-      <h1 class="standard-h1" style="margin-bottom: 0.75rem;">Reserve Your Lake Naivasha Boat Ride</h1>
+      {% if not form.activity_plan %}<p class="eyebrow eyebrow-gold" style="justify-content: center;">Direct Lead Capture</p>{% endif %}
+      <h1 class="standard-h1" style="margin-bottom: 0.75rem;">{% if form.activity_plan %}Request an Activity Quote{% else %}Reserve Your Lake Naivasha Boat Ride{% endif %}</h1>
       <p class="lead-text" style="margin-inline: auto;">
         Send your date, preferred experience and passenger count. Mosety will confirm availability, the total price and cancellation terms before you book.
       </p>

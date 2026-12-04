@@ -27,11 +27,13 @@
         </p>
       </div>
 
-      <!-- Quick WhatsApp CTA -->
+      <div class="activity-plan-links" style="display: flex; flex-wrap: wrap; gap: .65rem;">
+      <a href="{% url 'tours:activity_plans' %}" class="btn btn-sm btn-outline">Compare activities and estimates</a>
       <a href="{{ whatsapp_book_url }}" target="_blank" rel="noopener" class="btn btn-sm btn-primary" style="white-space: nowrap;">
         <i data-lucide="message-circle" style="width: 16px; height: 16px;"></i>
         <span>Ask a Captain on WhatsApp</span>
       </a>
+      </div>
     </div>
 
     <!-- Category Filter Bar (GetYourGuide Pill Carousel) -->

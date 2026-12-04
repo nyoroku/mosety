@@ -3,6 +3,13 @@
         <form action="/book/" hx-post="/book/" hx-target="#booking-form-wrapper" hx-swap="innerHTML" method="post" style="display: flex; flex-direction: column; gap: 1.5rem;">
           {% csrf_token %}
           {{ form.request_key }}
+          {{ form.activity }}
+          {% if form.activity_plan %}
+          <div class="card growth-guide">
+            <h2>{{ form.activity_plan.title }}</h2>
+            <p>Mosety will confirm the full price and arrangements for your group before you book.</p>
+          </div>
+          {% endif %}
 
           {% if form.errors %}
           <div style="background: #FDF2F2; border-left: 4px solid #E02424; padding: 1rem; border-radius: var(--radius-sm); font-size: 0.875rem; color: #9B1C1C;">
@@ -40,6 +47,7 @@
             </div>
 
             <!-- Tour -->
+            {% if not form.activity_plan %}
             <div>
               <label for="id_tour" style="display: block; font-size: 0.875rem; font-weight: 700; color: var(--ink-forest); margin-bottom: 0.4rem;">
                 Select Experience *
@@ -47,6 +55,7 @@
               {{ form.tour }}
               {% if form.tour.errors %}<div style="color: red; font-size: 0.75rem;">{{ form.tour.errors.0 }}</div>{% endif %}
             </div>
+            {% endif %}
           </div>
 
           <div style="display: grid; grid-template-columns: 1fr; @media(min-width: 640px){ grid-template-columns: 1fr 1fr; } gap: 1.25rem;">
@@ -86,12 +95,14 @@
             </div>
 
             <!-- Booking Type -->
+            {% if not form.activity_plan %}
             <div>
               <label for="id_booking_type" style="display: block; font-size: 0.875rem; font-weight: 700; color: var(--ink-forest); margin-bottom: 0.4rem;">
                 Ride Type
               </label>
               {{ form.booking_type }}
             </div>
+            {% endif %}
           </div>
 
           {% if form.show_option_fields %}
@@ -117,7 +128,7 @@
           <!-- Submit Button -->
           <div style="margin-top: 0.5rem;">
             <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.05rem; padding-block: 0.95rem;">
-              <span>Submit Booking Request</span>
+              <span>{% if form.activity_plan %}Request a Quote{% else %}Submit Booking Request{% endif %}</span>
               <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
             </button>
             <p style="font-size: 0.75rem; color: var(--lake-sage); text-align: center; margin-top: 0.75rem;">

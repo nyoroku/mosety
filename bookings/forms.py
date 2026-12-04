@@ -22,6 +22,7 @@ class BookingLeadForm(forms.ModelForm):
     pickup_zone = forms.ChoiceField(choices=(), required=False)
     extras = forms.ModelMultipleChoiceField(queryset=AddOn.objects.none(), required=False)
     request_key = forms.UUIDField(required=False, widget=forms.HiddenInput)
+    activity = forms.CharField(max_length=12, required=False, widget=forms.HiddenInput)
 
 
     class Meta:
@@ -38,6 +39,12 @@ class BookingLeadForm(forms.ModelForm):
 
     def clean_children(self):
         return self.cleaned_data.get('children') or 0
+
+    def clean_activity(self):
+        activity = self.cleaned_data['activity']
+        if activity and self.activity_plan is None:
+            raise forms.ValidationError('Choose an available activity from the planning catalogue.')
+        return activity
 
     def clean_trip_date(self):
         day = self.cleaned_data["trip_date"]
@@ -89,10 +96,26 @@ class BookingLeadForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        activity = self.data.get('activity') if self.is_bound else self.initial.get('activity')
+        self.activity_plan = None
+        if activity and len(activity) <= 12:
+            from tours.activity_plans import get_activity_plans
+
+            self.activity_plan = next(iter(get_activity_plans(activity)), None)
         self.fields['tour'].queryset = Tour.objects.filter(is_active=True).order_by('sort_order')
         self.fields['tour'].empty_label = "Select a Lake Naivasha Experience"
+
+        if self.activity_plan:
+            for name in ('tour', 'option', 'extras', 'pickup_zone', 'booking_type'):
+                self.fields[name].disabled = True
+            self.fields['tour'].required = False
+            self.fields['preferred_time'].choices = [
+                ('Morning', 'Morning'), ('Afternoon', 'Afternoon'), ('Flexible', 'Flexible'),
+            ]
         
-        tour = self.data.get("tour") if self.is_bound else self.initial.get("tour")
+        tour = None if self.activity_plan else (
+            self.data.get('tour') if self.is_bound else self.initial.get('tour')
+        )
         tour_id = getattr(tour, "pk", tour)
         try:
             tour_id = int(tour_id or 0)

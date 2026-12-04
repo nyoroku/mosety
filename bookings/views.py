@@ -233,9 +233,12 @@ from tours.models import Tour as MosetyTour
 
 class BookLeadView(View):
     def get(self, request, *args, **kwargs):
-        tour_slug = kwargs.get('slug') or request.GET.get('tour')
+        activity = request.GET.get('activity')
+        tour_slug = None if activity else (kwargs.get('slug') or request.GET.get('tour'))
         from uuid import uuid4
         initial = {"request_key": uuid4()}
+        if activity:
+            initial['activity'] = activity
         selected_tour = None
         if tour_slug:
             selected_tour = MosetyTour.objects.filter(slug=tour_slug, is_active=True).first()
@@ -268,6 +271,10 @@ class BookLeadView(View):
             property_name = request.GET.get("property", "")[:120].strip()
             initial["notes"] = "Please confirm pickup options" + (f" from {property_name}." if property_name else " from my accommodation.")
         form = BookingLeadForm(initial=initial)
+        if activity and not form.activity_plan:
+            from django.http import Http404
+
+            raise Http404('This activity is unavailable.')
         site = SiteSettings.get_solo()
         return render(request, 'bookings/book.html', {
             'form': form,
@@ -306,6 +313,10 @@ class BookLeadView(View):
                 lead.estimated_total = quote["total_kes"]
                 lead.quote_snapshot = quote["snapshot"]
                 lead.option = quote["tier"]
+            if form.activity_plan:
+                key = form.cleaned_data['activity']
+                lead.notes = f'Activity enquiry [{key}] {form.activity_plan.title}\n{lead.notes}'.strip()
+                lead.quote_snapshot = {'planning_activity': key}
             lead.request_key = form.cleaned_data.get("request_key")
             from django.db import IntegrityError, transaction
             try:
@@ -322,12 +333,14 @@ class BookLeadView(View):
                     form.add_error(None, "This request was already used. Open a new enquiry to change the details.")
                     return self.form_errors(request, form, site)
                 lead = existing
-            wa_url = lead.build_whatsapp_continuation_url(site)
+            activity_name = form.activity_plan.title if form.activity_plan else None
+            wa_url = lead.build_whatsapp_continuation_url(site, activity_name=activity_name)
 
             context = {
                 'lead': lead,
                 'whatsapp_url': wa_url,
                 'site': site,
+                'activity_name': activity_name,
             }
             if request.headers.get('HX-Request'):
                 return render(request, 'bookings/partials/booking_success.html', context)

@@ -1,0 +1,15 @@
+{
+  "M08": {"kes": 5000, "unit": "per private boat", "scope": "Budget for a 90-minute private cruise. Confirm the earliest safe departure before arranging travel."},
+  "M09": {"kes": 6000, "unit": "per private boat", "scope": "Two hours on the private boat, with the route adapted to conditions."},
+  "M10": {"kes": 5000, "unit": "per private boat", "scope": "Return transport and the agreed waiting window. Crescent Island admission and a walking guide are separate."},
+  "M11": {"kes": 3200, "unit": "per person", "scope": "Budget for bicycle hire, cycling guidance and a shared boat with four guests. Park entry, the official cycling fee, road transport and meals are separate."},
+  "M12": {"kes": 9500, "unit": "per private boat", "scope": "Budget for the longer lake circuit and return boat. Sanctuary admission, a walking guide and meals are separate."},
+  "M13": {"kes": 7000, "unit": "per private boat", "scope": "Two-hour dedicated birding charter. Bring binoculars or ask about equipment when confirming."},
+  "M14": {"kes": 10000, "unit": "per private boat", "scope": "Budget for three hours on the boat. Bring your own camera gear. Specialist equipment and any required permissions are separate."},
+  "M15": {"kes": 8500, "unit": "per private boat", "scope": "Budget for the proposed boat and guide. Tackle and applicable permits are separate. Availability depends on fishing permission and local rules."},
+  "M16": {"kes": 5500, "unit": "per private boat", "scope": "Budget for a 90-minute interpretation trip. Confirm a guide and programme for your group before travel."},
+  "M17": {"kes": 6000, "unit": "per private boat for two", "scope": "Budget for the boat-only cruise. Drinks, decorations, photography and transport are separate."},
+  "M18": {"kes": 8000, "unit": "per private boat", "scope": "Budget for a two-hour private boat. Food, decorations, photography and shore arrangements are separate and require confirmation."},
+  "M19": {"kes": 1100, "unit": "per student", "scope": "Planning figure for a group of at least 10 students. Confirm headcount, adult supervision and any supervisor charges. Transport and meals are separate."},
+  "M20": {"kes": 7500, "unit": "per group", "scope": "Budget for a standard private boat ride and one return road vehicle from a nearby South Lake Road hotel. Confirm the hotel, vehicle size and transfer charge before travel."}
+}

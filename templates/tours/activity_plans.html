@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block meta_title %}{{ meta_title }}{% endblock %}
+{% block meta_description %}{{ meta_description }}{% endblock %}
+{% block extra_schema %}<script type="application/ld+json">{{ breadcrumb_schema }}</script>{% endblock %}
+{% block extra_css %}
+<style>
+  .activity-plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem; align-items: start; }
+  .activity-plan-card { padding: clamp(1.25rem, 3vw, 1.75rem); scroll-margin-top: 7rem; }
+  .activity-plan-card h2 { margin: 0.35rem 0 0.65rem; font-size: clamp(1.3rem, 2vw, 1.55rem); }
+  .activity-plan-price { margin-block: 1rem; padding-left: 0.9rem; border-left: 3px solid var(--rift-gold); }
+  .activity-plan-links { display: flex; gap: 0.75rem 1rem; align-items: center; flex-wrap: wrap; margin-block: 1rem; }
+  .activity-plan-details summary { cursor: pointer; color: var(--ink-forest); font-weight: 700; }
+  .activity-plan-details h3 { margin-top: 0.9rem; }
+  .activity-plan-details li { margin-bottom: 0.45rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="section-spacing" style="background: var(--ivory);">
+  <div class="site-container">
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> Activities</nav>
+    <header style="max-width: 48rem; margin-block: 1.5rem 2rem;">
+      <h1 class="standard-h1">Lake Naivasha Activities &amp; Prices</h1>
+      <p class="lead-text">Compare {{ activities|length }} ways to spend time on and around Lake Naivasha. See the price basis and what to budget for, then ask Mosety to confirm the total and availability for your date.</p>
+      <p>Planning estimates are provisional. Island admission, park fees, permits and transfers are called out where they may affect the final quote.</p>
+      <div class="activity-plan-links">
+        <a href="{% url 'tours:tour_list' %}" class="btn btn-outline">Browse guided boat rides</a>
+        <a href="{% url 'tours:prices' %}">Current boat ride rates</a>
+      </div>
+    </header>
+
+    <div class="activity-plan-grid">
+      {% for activity in activities %}
+      {% with option=activity.current_option %}
+      <article class="card activity-plan-card" id="{{ activity.listing.candidate_slug }}" data-activity="{{ activity.listing.candidate_key }}">
+        <p class="eyebrow eyebrow-gold">{{ activity.profile.minutes }} minutes</p>
+        <h2>{{ activity.title }}</h2>
+        <p>{{ activity.profile.summary }}</p>
+        <div class="activity-plan-price">
+          {% if option %}
+          <p><strong>Current boat rate · KES {{ option.amount_kes|floatformat:'-2'|intcomma }}</strong> {{ activity.estimate.unit }}</p>
+          {% else %}
+          <p><strong>Planning estimate · KES {{ activity.estimate.kes|intcomma }}</strong> {{ activity.estimate.unit }}</p>
+          {% endif %}
+          <p>{{ activity.estimate.scope }}</p>
+        </div>
+
+        <div class="activity-plan-links">
+          {% if option %}
+          <a href="{% url 'book_tour_lead' slug=activity.listing.variant_of.slug %}?option={{ option.pk }}" class="btn btn-sm btn-primary">Request this option</a>
+          {% else %}
+          <a href="{{ activity.enquiry_url }}" class="btn btn-sm btn-primary">Request a quote</a>
+          {% endif %}
+          {% if activity.tour_url %}<a href="{{ activity.tour_url }}">See the related boat ride</a>{% endif %}
+        </div>
+
+        <details class="activity-plan-details">
+          <summary>Itinerary, inclusions and FAQs</summary>
+          <p>{{ activity.profile.description }}</p>
+          <h3>Highlights</h3>
+          <ul>{% for highlight in activity.profile.highlights %}<li>{{ highlight }}</li>{% endfor %}</ul>
+          <h3>Sample itinerary</h3>
+          <ol>
+            {% for step in activity.profile.steps %}
+            <li><strong>{{ step.heading }}</strong>{% if step.minutes %} · {{ step.minutes }} min{% endif %}{% if step.description %}<br>{{ step.description }}{% endif %}</li>
+            {% endfor %}
+          </ol>
+          <h3>What to confirm in your quote</h3>
+          <ul>{% for item in activity.profile.included %}<li>{{ item }}</li>{% endfor %}</ul>
+          <h3>Separate or optional items</h3>
+          <ul>{% for item in activity.profile.excluded %}<li>{{ item }}</li>{% endfor %}</ul>
+          <p>{{ activity.profile.meeting }} {{ activity.profile.important_information }}</p>
+          <dl>{% for item in activity.profile.faqs %}<dt><strong>{{ item.question }}</strong></dt><dd>{{ item.answer }}</dd>{% endfor %}</dl>
+        </details>
+      </article>
+      {% endwith %}
+      {% endfor %}
+    </div>
+    <p style="margin-top: 2rem;">Planning a park visit? Check <a href="https://kws.go.ke/park/hells-gate-national-park/">Kenya Wildlife Service’s Hell’s Gate information</a> and the <a href="{% url 'content:crescent_island' %}">Crescent Island visit guide</a> before budgeting for admission.</p>
+  </div>
+</section>
+{% endblock %}

@@ -67,9 +67,17 @@ class ActivityAdmin(admin.ModelAdmin):
     @admin.display(description="Editorial preview")
     def candidate_preview(self, obj):
         if obj and obj.pk and obj.candidate_key:
+            from .activity_plans import public_estimates
+
+            preview_url = reverse('admin:tours_activitylisting_preview', args=[obj.pk])
+            if obj.catalogue_scope and obj.status != 'inactive' and obj.candidate_key in public_estimates():
+                return format_html(
+                    '<a href="{}">Open private activity brief</a> · <a href="{}#{}">View public planning entry</a>',
+                    preview_url, reverse('tours:activity_plans'), obj.candidate_slug,
+                )
             return format_html(
                 '<a href="{}">Open private activity brief</a>',
-                reverse("admin:tours_activitylisting_preview", args=[obj.pk]),
+                preview_url,
             )
         return "No expansion brief attached."
 

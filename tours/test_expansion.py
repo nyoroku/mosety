@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from PIL import Image
+from bs4 import BeautifulSoup
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -76,6 +77,43 @@ class ActivityExpansionTests(TestCase):
         self.assertIn("noindex", response["X-Robots-Tag"])
         with self.assertRaises(ValidationError):
             prepare_landing(ActivityListing.objects.get(candidate_key="M09"))
+
+    def test_all_thirteen_public_plans_have_prices_without_creating_offers(self):
+        response = self.client.get(reverse('tours:activity_plans'), {'utm_source': 'fixture'})
+        self.assertEqual(response.status_code, 200)
+        soup = BeautifulSoup(response.content, 'html.parser')
+        cards = soup.select('[data-activity]')
+        self.assertEqual([card['data-activity'] for card in cards], [f'M{n:02}' for n in range(8, 21)])
+        self.assertTrue(all('KES' in card.get_text() for card in cards))
+        self.assertIn('Current boat rate', soup.select_one('[data-activity="M09"]').get_text())
+        self.assertIn('Planning estimate', soup.select_one('[data-activity="M11"]').get_text())
+        self.assertTrue(soup.select_one('link[rel=canonical]')['href'].endswith('/activities/'))
+        self.assertContains(self.client.get('/sitemap.xml'), '/activities/</loc>')
+        self.assertEqual(eligible_records(ActivityListing.objects.all()), [])
+        self.assertEqual(Tour.objects.count(), 1)
+
+    def test_planning_enquiry_preserves_activity_without_creating_a_numeric_quote(self):
+        url = reverse('book_lead')
+        page = self.client.get(url, {'activity': 'M11'})
+        self.assertContains(page, 'Request an Activity Quote')
+        self.assertNotContains(page, 'name="tour"')
+        data = {
+            'activity': 'M11', 'request_key': page.context['form'].initial['request_key'],
+            'name': 'Example traveller', 'phone': '+254700123456',
+            'trip_date': self.day.isoformat(), 'preferred_time': 'Flexible', 'adults': 4,
+            'notes': 'Please advise on bike sizes.', 'tour': self.tour.pk, 'option': self.rate.pk,
+        }
+        response = self.client.post(url, data)
+        self.assertContains(response, 'Quote Request Received')
+        lead = BookingLead.objects.get()
+        self.assertIn('[M11]', lead.notes)
+        self.assertIsNone(lead.tour_id)
+        self.assertIsNone(lead.option_id)
+        self.assertIsNone(lead.estimated_total)
+        self.assertEqual(lead.quote_snapshot, {'planning_activity': 'M11'})
+        self.assertContains(self.client.post(url, data, HTTP_HX_REQUEST='true'), lead.reference)
+        self.assertEqual(BookingLead.objects.count(), 1)
+        self.assertEqual(self.client.get(url, {'activity': 'M99'}).status_code, 404)
 
     def test_candidate_slug_and_key_cannot_be_reused(self):
         existing = ActivityListing.objects.get(candidate_key="M18")

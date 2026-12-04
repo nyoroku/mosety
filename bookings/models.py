@@ -249,8 +249,8 @@ class BookingLead(models.Model):
         self.party_size = (self.adults or 1) + (self.children or 0)
         super().save(*args, **kwargs)
 
-    def build_whatsapp_continuation_url(self, site):
-        tour_name = self.tour.name if self.tour else "Lake Naivasha Boat Ride"
+    def build_whatsapp_continuation_url(self, site, *, activity_name=None):
+        tour_name = activity_name or (self.tour.name if self.tour else "Lake Naivasha Boat Ride")
         date_str = self.trip_date.strftime("%d %b %Y") if self.trip_date else "upcoming date"
         price_str = f"{self.currency} {self.estimated_total:,.0f}" if self.estimated_total else "pending confirmation"
 

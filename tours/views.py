@@ -10,6 +10,27 @@ from django.db.models import Prefetch, Q
 from seo.utils import build_breadcrumb_schema, build_faq_schema, render_json_ld, clean_canonical_url, build_tour_schema
 
 
+class ActivityPlansView(TemplateView):
+    template_name = 'tours/activity_plans.html'
+
+    def get_context_data(self, **kwargs):
+        from .activity_plans import get_activity_plans
+
+        context = super().get_context_data(**kwargs)
+        site = SiteSettings.get_solo()
+        canonical = clean_canonical_url(self.request)
+        context.update(
+            activities=get_activity_plans(),
+            canonical_url=canonical,
+            meta_title='Lake Naivasha Activities & Planning Prices | Mosety',
+            meta_description='Compare 13 Lake Naivasha activities, from early wildlife cruises to cycling, birding and hotel pickup. See KES planning prices and request a quote.',
+            breadcrumb_schema=render_json_ld(build_breadcrumb_schema([
+                {'name': 'Home', 'url': '/'}, {'name': 'Lake Naivasha activities', 'url': canonical},
+            ], site)),
+        )
+        return context
+
+
 class TourListView(ListView):
     model = Tour
     template_name = 'tours/tour_list.html'
