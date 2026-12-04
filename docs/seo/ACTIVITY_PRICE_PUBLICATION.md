@@ -25,3 +25,7 @@ Mosety’s verified rate card supplies the M09, M10 and M13 options and the boat
 | M20 Hotel pickup wildlife safari | 7,500 | Group | Standard private wildlife boat plus a return vehicle allowance from a nearby South Lake Road hotel. Confirm exact pickup and vehicle size. |
 
 Park entry and cycling charges depend on visitor category. The bike-based estimate separates those costs to avoid suggesting one all-inclusive price. The final quote must confirm permits, equipment, parking, safety, vehicle arrangements and the price payable for each service. [Kenya Wildlife Service](https://kws.go.ke/park/hells-gate-national-park/)
+
+## Production verification
+
+The release was deployed on 4 December 2026. All 89 tests passed locally and on PythonAnywhere. No migration was needed. The published collection shows 13 activities and provides a canonical URL in the XML sitemap. The seven established tours, their booking pages and the 11 existing price rows passed the server checks. All 13 public enquiry links returned HTTP 200. Keyboard and layout checks passed on desktop and mobile, including mobile with JavaScript turned off. [Published catalogue](https://www.mosetyboatridesnaivasha.co.ke/activities/) · [Application commit](https://github.com/nyoroku/mosety/commit/56b8197b091f8f03a3bb2a7a4bbb3f21565b9712) · [Production evidence](activity-public-estimates-production.json)

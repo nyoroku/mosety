@@ -1,0 +1,117 @@
+{
+  "release": "56b8197b091f8f03a3bb2a7a4bbb3f21565b9712",
+  "previous_release": "e8510b3bfc907c642ab4a0ac613c30f9c4adb531",
+  "date": "2026-12-04",
+  "timezone": "Africa/Nairobi",
+  "tests_passed_on_server": 89,
+  "migration_drift": "No changes detected",
+  "preserved_public_rates": 11,
+  "preserved_booking_history": true,
+  "current_rates": 3,
+  "planning_estimates": 10,
+  "google_ready": 0,
+  "reload_status": 200,
+  "live": {
+    "canonical": "https://www.mosetyboatridesnaivasha.co.ke/activities/",
+    "prices": {
+      "M08": {
+        "price": "Planning estimate \u00b7 KES 5,000",
+        "enquiry": "/book/?activity=M08"
+      },
+      "M09": {
+        "price": "Current boat rate \u00b7 KES 6,000",
+        "enquiry": "/book/hippo-bird-safari/?option=2"
+      },
+      "M10": {
+        "price": "Current boat rate \u00b7 KES 5,000",
+        "enquiry": "/book/crescent-island/?option=4"
+      },
+      "M11": {
+        "price": "Planning estimate \u00b7 KES 3,200",
+        "enquiry": "/book/?activity=M11"
+      },
+      "M12": {
+        "price": "Planning estimate \u00b7 KES 9,500",
+        "enquiry": "/book/?activity=M12"
+      },
+      "M13": {
+        "price": "Current boat rate \u00b7 KES 7,000",
+        "enquiry": "/book/photography-birding/?option=10"
+      },
+      "M14": {
+        "price": "Planning estimate \u00b7 KES 10,000",
+        "enquiry": "/book/?activity=M14"
+      },
+      "M15": {
+        "price": "Planning estimate \u00b7 KES 8,500",
+        "enquiry": "/book/?activity=M15"
+      },
+      "M16": {
+        "price": "Planning estimate \u00b7 KES 5,500",
+        "enquiry": "/book/?activity=M16"
+      },
+      "M17": {
+        "price": "Planning estimate \u00b7 KES 6,000",
+        "enquiry": "/book/?activity=M17"
+      },
+      "M18": {
+        "price": "Planning estimate \u00b7 KES 8,000",
+        "enquiry": "/book/?activity=M18"
+      },
+      "M19": {
+        "price": "Planning estimate \u00b7 KES 1,100",
+        "enquiry": "/book/?activity=M19"
+      },
+      "M20": {
+        "price": "Planning estimate \u00b7 KES 7,500",
+        "enquiry": "/book/?activity=M20"
+      }
+    },
+    "planning_enquiry_statuses": {
+      "M08": 200,
+      "M09": 200,
+      "M10": 200,
+      "M11": 200,
+      "M12": 200,
+      "M13": 200,
+      "M14": 200,
+      "M15": 200,
+      "M16": 200,
+      "M17": 200,
+      "M18": 200,
+      "M19": 200,
+      "M20": 200
+    },
+    "existing_tour_and_booking_statuses": {
+      "/boat-rides/hippo-bird-safari/": 200,
+      "/boat-rides/crescent-island/": 200,
+      "/boat-rides/sunset-cruise/": 200,
+      "/boat-rides/private-boat/": 200,
+      "/boat-rides/family-boat-ride/": 200,
+      "/boat-rides/photography-birding/": 200,
+      "/boat-rides/groups-corporate/": 200,
+      "/book/hippo-bird-safari/": 200,
+      "/book/crescent-island/": 200,
+      "/book/sunset-cruise/": 200,
+      "/book/private-boat/": 200,
+      "/book/family-boat-ride/": 200,
+      "/book/photography-birding/": 200,
+      "/book/groups-corporate/": 200
+    },
+    "sitemap_urls": 332,
+    "browser": [
+      {
+        "width": 390,
+        "javascript": false,
+        "overflow": false,
+        "keyboard_details_and_enquiry": "passed"
+      },
+      {
+        "width": 1440,
+        "javascript": true,
+        "overflow": false,
+        "keyboard_details_and_enquiry": "passed"
+      }
+    ]
+  }
+}

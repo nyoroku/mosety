@@ -41,3 +41,5 @@ For rollback, archive the new draft edits and quote snapshots, restore the previ
 ## Production release
 
 The activity expansion was deployed on 4 December 2026 to the Mosety PythonAnywhere application. All 87 tests passed on the server before migration. The deployment created and checked a SQLite backup, applied `tours/0005` and `bookings/0008`, staged the 13 drafts and reloaded the app. The server recorded 20 in-scope catalogue records, three links to existing rate options, seven public tours, 11 original rates and 331 sitemap URLs. Google Activities export remains empty pending the product and media reviews above. [Application commit](https://github.com/nyoroku/mosety/commit/e8510b3bfc907c642ab4a0ac613c30f9c4adb531) · [Production verification](activity-expansion-production.json)
+
+The owner subsequently approved showing all 13 briefs and planning prices on the public website. Their Google Activities readiness is managed separately. [Public catalogue](https://www.mosetyboatridesnaivasha.co.ke/activities/) · [Price and enquiry publication](ACTIVITY_PRICE_PUBLICATION.md)
